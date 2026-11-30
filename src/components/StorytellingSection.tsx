@@ -27,17 +27,17 @@ export const StorytellingSection: React.FC = () => {
   ];
 
   return (
-    <section id="story" className="py-24 md:py-32 border-b border-[#DADADA] bg-[#F7F7F5]">
+    <section id="story" className="py-24 md:py-32 border-b border-[#E5E0D7] bg-[#F7F4ED]">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Editorial Heading Block */}
         <div className="max-w-3xl mb-16 md:mb-24">
           <div className="inline-flex items-center gap-2 mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#315EFB]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#E53935]" />
             <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#777777]">
               Design & Architecture
             </span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[#171717] mb-6">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[#182B49] mb-6">
             More than just a card.
           </h2>
           <p className="text-base sm:text-lg text-[#777777] font-normal leading-relaxed">
@@ -49,7 +49,7 @@ export const StorytellingSection: React.FC = () => {
         {/* Storytelling Grid: Visual Close-Up & Principles */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left: Studio Product Macro Anatomy */}
-          <div className="lg:col-span-7 bg-[#111111] border border-black/40 rounded-3xl p-8 sm:p-12 relative overflow-hidden flex flex-col items-center justify-center min-h-[420px]">
+          <div className="lg:col-span-7 bg-[#182B49] border border-[#182B49] rounded-3xl p-8 sm:p-12 relative overflow-hidden flex flex-col items-center justify-center min-h-[420px]">
             {/* Ambient Lighting & Blueprint Lines */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(49,94,251,0.1),_transparent_60%)] pointer-events-none" />
             <div className="absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
@@ -93,14 +93,14 @@ export const StorytellingSection: React.FC = () => {
             {principles.map((item) => (
               <div
                 key={item.num}
-                className="group p-6 rounded-2xl bg-white border border-[#DADADA] hover:border-[#171717] transition-all duration-300"
+                className="group p-6 rounded-2xl bg-white border border-[#E5E0D7] hover:border-[#182B49] transition-all duration-300"
               >
                 <div className="flex items-start gap-4">
-                  <span className="text-sm font-mono font-medium text-[#315EFB] pt-0.5">
+                  <span className="text-sm font-mono font-medium text-[#E53935] pt-0.5">
                     {item.num}
                   </span>
                   <div>
-                    <h3 className="text-lg font-medium text-[#171717] mb-2 flex items-center gap-2">
+                    <h3 className="text-lg font-medium text-[#182B49] mb-2 flex items-center gap-2">
                       <span>{item.title}</span>
                     </h3>
                     <p className="text-sm text-[#777777] leading-relaxed">

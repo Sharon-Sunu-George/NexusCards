@@ -1,17 +1,18 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { useStore } from "@/context/StoreContext";
-import { Search, X, ArrowRight, Tag, CreditCard, Cpu } from "lucide-react";
-import { PRODUCTS } from "@/data/products";
+import { Search, X, ArrowRight, CreditCard, Cpu } from "lucide-react";
+import { ALL_CATALOG_PRODUCTS } from "@/data/products";
 
 export const SearchModal: React.FC = () => {
-  const { isSearchOpen, setIsSearchOpen, setActiveQuickView } = useStore();
+  const { isSearchOpen, setIsSearchOpen } = useStore();
   const [query, setQuery] = useState("");
 
   if (!isSearchOpen) return null;
 
-  const filteredProducts = PRODUCTS.filter(
+  const filteredProducts = ALL_CATALOG_PRODUCTS.filter(
     (p) =>
       p.name.toLowerCase().includes(query.toLowerCase()) ||
       p.tagline.toLowerCase().includes(query.toLowerCase()) ||
@@ -27,27 +28,27 @@ export const SearchModal: React.FC = () => {
         onClick={() => setIsSearchOpen(false)}
       />
 
-      <div className="relative w-full max-w-2xl bg-[#F7F7F5] border border-[#DADADA] rounded-2xl shadow-2xl overflow-hidden z-10">
+      <div className="relative w-full max-w-2xl bg-[#F7F4ED] border border-[#E5E0D7] rounded-2xl shadow-2xl overflow-hidden z-10">
         {/* Search Input Bar */}
-        <div className="p-4 sm:p-6 border-b border-[#DADADA] flex items-center gap-3 bg-white">
+        <div className="p-4 sm:p-6 border-b border-[#E5E0D7] flex items-center gap-3 bg-white">
           <Search className="w-5 h-5 text-[#777777] shrink-0" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search cards, finishes, NFC tags, collections..."
-            className="w-full bg-transparent text-[#171717] placeholder-[#777777] text-base focus:outline-none"
+            className="w-full bg-transparent text-[#182B49] placeholder-[#777777] text-base focus:outline-none"
             autoFocus
           />
           {query && (
             <button
               onClick={() => setQuery("")}
-              className="p-1 rounded-full text-[#777777] hover:text-[#171717]"
+              className="p-1 rounded-full text-[#777777] hover:text-[#182B49]"
             >
               <X className="w-4 h-4" />
             </button>
           )}
-          <kbd className="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono text-[#777777] bg-[#F7F7F5] border border-[#DADADA] rounded">
+          <kbd className="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono text-[#777777] bg-[#F7F4ED] border border-[#E5E0D7] rounded">
             ESC
           </kbd>
         </div>
@@ -60,30 +61,22 @@ export const SearchModal: React.FC = () => {
               Quick Navigation
             </h4>
             <div className="flex flex-wrap gap-2">
-              <a
-                href="#cards"
+              <Link
+                href="/cards"
                 onClick={() => setIsSearchOpen(false)}
-                className="px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-[#DADADA] text-[#171717] hover:border-[#171717] flex items-center gap-1.5 transition-colors"
+                className="px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-[#E5E0D7] text-[#182B49] hover:border-[#182B49] flex items-center gap-1.5 transition-colors"
               >
-                <CreditCard className="w-3.5 h-3.5 text-[#315EFB]" />
-                <span>Cards Category</span>
-              </a>
-              <a
-                href="#nfc"
+                <CreditCard className="w-3.5 h-3.5 text-[#182B49]" />
+                <span>Cards Collection</span>
+              </Link>
+              <Link
+                href="/nfc"
                 onClick={() => setIsSearchOpen(false)}
-                className="px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-[#DADADA] text-[#171717] hover:border-[#171717] flex items-center gap-1.5 transition-colors"
+                className="px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-[#E5E0D7] text-[#182B49] hover:border-[#182B49] flex items-center gap-1.5 transition-colors"
               >
-                <Cpu className="w-3.5 h-3.5 text-[#315EFB]" />
+                <Cpu className="w-3.5 h-3.5 text-[#182B49]" />
                 <span>NFC Technology</span>
-              </a>
-              <a
-                href="#featured"
-                onClick={() => setIsSearchOpen(false)}
-                className="px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-[#DADADA] text-[#171717] hover:border-[#171717] flex items-center gap-1.5 transition-colors"
-              >
-                <Tag className="w-3.5 h-3.5 text-[#315EFB]" />
-                <span>Featured Collection</span>
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -100,20 +93,18 @@ export const SearchModal: React.FC = () => {
             ) : (
               <div className="grid grid-cols-1 gap-2">
                 {filteredProducts.map((p) => (
-                  <div
+                  <Link
+                    href={`/products/${p.id}`}
+                    onClick={() => setIsSearchOpen(false)}
                     key={p.id}
-                    onClick={() => {
-                      setActiveQuickView(p);
-                      setIsSearchOpen(false);
-                    }}
-                    className="p-3 bg-white border border-[#DADADA] rounded-xl flex items-center justify-between hover:border-[#315EFB] cursor-pointer group transition-all"
+                    className="p-3 bg-white border border-[#E5E0D7] rounded-xl flex items-center justify-between hover:border-[#182B49] group transition-all"
                   >
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-medium text-[#171717] group-hover:text-[#315EFB] transition-colors">
+                        <span className="text-sm font-medium text-[#182B49] group-hover:text-[#E53935] transition-colors">
                           {p.name}
                         </span>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#F7F7F5] border border-[#DADADA] text-[#777777]">
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#F7F4ED] border border-[#E5E0D7] text-[#777777]">
                           {p.category}
                         </span>
                       </div>
@@ -123,14 +114,15 @@ export const SearchModal: React.FC = () => {
                     </div>
 
                     <div className="flex items-center gap-3">
-                      <span className="font-mono text-sm font-medium text-[#171717]">
+                      <span className="font-mono text-sm font-medium text-[#182B49]">
                         ${p.price}
                       </span>
-                      <div className="w-7 h-7 rounded-full bg-[#F7F7F5] border border-[#DADADA] flex items-center justify-center group-hover:bg-[#315EFB] group-hover:text-white transition-colors">
+                      <span className="text-[9px] text-[#777777]">Illustrative</span>
+                      <div className="w-7 h-7 rounded-full bg-[#F7F4ED] border border-[#E5E0D7] flex items-center justify-center group-hover:bg-[#182B49] group-hover:text-white transition-colors">
                         <ArrowRight className="w-3.5 h-3.5" />
                       </div>
                     </div>
-                  </div>
+                  </Link>
                 ))}
               </div>
             )}
@@ -138,7 +130,7 @@ export const SearchModal: React.FC = () => {
         </div>
 
         {/* Footer info */}
-        <div className="p-4 bg-white/70 border-t border-[#DADADA] text-center text-xs text-[#777777]">
+        <div className="p-4 bg-white/70 border-t border-[#E5E0D7] text-center text-xs text-[#777777]">
           Showing live prototype catalog items for client presentation
         </div>
       </div>

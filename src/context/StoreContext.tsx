@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect } from "react";
-import { Product, PRODUCTS } from "@/data/products";
+import { Product } from "@/data/products";
 
 export interface CartItem {
   product: Product;
@@ -9,9 +9,18 @@ export interface CartItem {
   quantity: number;
 }
 
+interface AddToCartOptions {
+  openCart?: boolean;
+}
+
 interface StoreContextType {
   cart: CartItem[];
-  addToCart: (product: Product, finish?: string, quantity?: number) => void;
+  addToCart: (
+    product: Product,
+    finish?: string,
+    quantity?: number,
+    options?: AddToCartOptions
+  ) => void;
   removeFromCart: (productId: string, finish: string) => void;
   updateQuantity: (productId: string, finish: string, quantity: number) => void;
   clearCart: () => void;
@@ -20,25 +29,31 @@ interface StoreContextType {
   isSearchOpen: boolean;
   setIsSearchOpen: (open: boolean) => void;
   activeQuickView: Product | null;
-  setActiveQuickView: (product: Product | null) => void;
+  activeQuickViewFinish: string | null;
+  setActiveQuickView: (product: Product | null, finish?: string) => void;
   cartCount: number;
   cartSubtotal: number;
 }
 
 const StoreContext = createContext<StoreContextType | undefined>(undefined);
 
-export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Prepopulate with 1 item so the bag feels real, yet interactive
-  const [cart, setCart] = useState<CartItem[]>([
-    {
-      product: PRODUCTS[0],
-      finish: "Space Black",
-      quantity: 1,
-    },
-  ]);
+export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => {
+  const [cart, setCart] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [activeQuickView, setActiveQuickView] = useState<Product | null>(null);
+  const [activeQuickView, setActiveQuickViewState] = useState<Product | null>(
+    null
+  );
+  const [activeQuickViewFinish, setActiveQuickViewFinish] = useState<
+    string | null
+  >(null);
+
+  const setActiveQuickView = (product: Product | null, finish?: string) => {
+    setActiveQuickViewState(product);
+    setActiveQuickViewFinish(product ? finish || product.defaultFinish : null);
+  };
 
   // Close with Escape key
   useEffect(() => {
@@ -53,11 +68,17 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  const addToCart = (product: Product, finish?: string, quantity = 1) => {
+  const addToCart = (
+    product: Product,
+    finish?: string,
+    quantity = 1,
+    options: AddToCartOptions = { openCart: true }
+  ) => {
     const selectedFinish = finish || product.defaultFinish;
     setCart((prev) => {
       const existing = prev.find(
-        (item) => item.product.id === product.id && item.finish === selectedFinish
+        (item) =>
+          item.product.id === product.id && item.finish === selectedFinish
       );
       if (existing) {
         return prev.map((item) =>
@@ -68,7 +89,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
       return [...prev, { product, finish: selectedFinish, quantity }];
     });
-    setIsCartOpen(true);
+    if (options.openCart !== false) {
+      setIsCartOpen(true);
+    }
   };
 
   const removeFromCart = (productId: string, finish: string) => {
@@ -79,7 +102,11 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     );
   };
 
-  const updateQuantity = (productId: string, finish: string, quantity: number) => {
+  const updateQuantity = (
+    productId: string,
+    finish: string,
+    quantity: number
+  ) => {
     if (quantity <= 0) {
       removeFromCart(productId, finish);
       return;
@@ -114,6 +141,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         isSearchOpen,
         setIsSearchOpen,
         activeQuickView,
+        activeQuickViewFinish,
         setActiveQuickView,
         cartCount,
         cartSubtotal,
