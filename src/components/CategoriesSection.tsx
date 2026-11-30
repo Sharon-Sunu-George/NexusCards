@@ -41,7 +41,7 @@ export const CategoriesSection: React.FC = () => {
               <div className="relative w-full max-w-[280px] sm:max-w-[320px]">
                 {/* Background card peek */}
                 <div className="absolute -top-4 -left-4 w-full opacity-40 transform -rotate-3">
-                  <CardVisual finish="Titanium Silver" size="sm" />
+                  <CardVisual finish="Brushed Silver" size="sm" />
                 </div>
                 {/* Foreground primary card */}
                 <div className="relative z-10 transform group-hover:-translate-y-2 group-hover:rotate-1 transition-transform duration-500">
@@ -52,7 +52,7 @@ export const CategoriesSection: React.FC = () => {
               {/* Material label pill */}
               <div className="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[10px] font-mono text-zinc-300 flex items-center gap-1.5">
                 <Layers className="w-3 h-3 text-[#315EFB]" />
-                <span>Stainless Steel &bull; Titanium Grade 5</span>
+                <span>Matte &amp; Brushed Finishes</span>
               </div>
             </div>
 
@@ -99,7 +99,7 @@ export const CategoriesSection: React.FC = () => {
               {/* Connectivity badge */}
               <div className="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[10px] font-mono text-zinc-300 flex items-center gap-1.5">
                 <Radio className="w-3 h-3 text-[#315EFB]" />
-                <span>Contactless 13.56 MHz Standard</span>
+                <span>Contactless Tap Interaction</span>
               </div>
             </div>
 

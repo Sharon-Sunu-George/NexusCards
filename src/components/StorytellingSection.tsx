@@ -56,33 +56,33 @@ export const StorytellingSection: React.FC = () => {
 
             {/* Premium Card Macro Render */}
             <div className="relative z-10 w-full max-w-[440px] transform -rotate-1 hover:rotate-0 transition-transform duration-700">
-              <CardVisual finish="Raw Titanium" size="hero" elevation="high" />
+              <CardVisual finish="Brushed Silver" size="hero" elevation="high" />
             </div>
 
-            {/* Technical Detail Overlays */}
+            {/* Design Detail Overlays */}
             <div className="relative z-10 w-full mt-8 grid grid-cols-2 sm:grid-cols-3 gap-4 pt-6 border-t border-white/10 text-zinc-400">
               <div>
                 <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-400 block">
-                  Material
+                  Surface
                 </span>
                 <span className="text-xs text-zinc-200 font-medium">
-                  Grade 5 Titanium
+                  Matte &amp; Brushed
                 </span>
               </div>
               <div>
                 <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-400 block">
-                  Interface
+                  Interaction
                 </span>
                 <span className="text-xs text-zinc-200 font-medium">
-                  ISO/IEC 14443-A
+                  Contactless Tap
                 </span>
               </div>
               <div className="col-span-2 sm:col-span-1">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-400 block">
-                  Power
+                  Purpose
                 </span>
                 <span className="text-xs text-zinc-200 font-medium">
-                  Passive Energy Tap
+                  Everyday Identity
                 </span>
               </div>
             </div>

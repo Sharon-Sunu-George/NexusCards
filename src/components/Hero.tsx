@@ -10,7 +10,7 @@ export const Hero: React.FC = () => {
 
   const finishes = [
     { label: "Space Black", color: "#19191B" },
-    { label: "Raw Titanium", color: "#7E8287" },
+    { label: "Brushed Silver", color: "#7E8287" },
     { label: "Matte Gold", color: "#B89B6A" },
   ];
 
@@ -30,7 +30,7 @@ export const Hero: React.FC = () => {
             <div className="inline-flex items-center gap-2 mb-6">
               <span className="w-2 h-2 rounded-full bg-[#315EFB] animate-pulse" />
               <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#777777]">
-                Nexus Hardware &bull; Series 01
+                NexusCards &bull; Cards &amp; NFC
               </span>
             </div>
 
@@ -63,15 +63,15 @@ export const Hero: React.FC = () => {
               </a>
             </div>
 
-            {/* Micro Details / Trust Indicators */}
+            {/* Micro Details / Design Highlights */}
             <div className="pt-8 border-t border-[#DADADA] flex flex-wrap items-center gap-6 text-xs text-[#777777]">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#315EFB]" />
-                <span>Solid Metal & Ceramic Craftsmanship</span>
+                <span>Tactile Finishes &amp; Minimalist Form</span>
               </div>
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-[#315EFB]" />
-                <span>Universal Contactless Compatibility</span>
+                <span>Thoughtful Contactless Design</span>
               </div>
             </div>
           </div>
@@ -106,7 +106,7 @@ export const Hero: React.FC = () => {
             {/* Hero Interactive Finish Selector */}
             <div className="mt-8 flex items-center gap-3 bg-white border border-[#DADADA] rounded-full px-4 py-2 shadow-sm">
               <span className="text-[11px] font-mono uppercase text-[#777777] tracking-wider pr-1">
-                Finish:
+                Concept Finish:
               </span>
               {finishes.map((f) => (
                 <button

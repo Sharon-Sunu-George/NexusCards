@@ -71,7 +71,7 @@ export const ProductQuickViewModal: React.FC = () => {
 
           {/* Finish badge indicator */}
           <div className="mt-8 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-mono text-zinc-300">
-            Previewing: {selectedFinish || activeQuickView.defaultFinish}
+            Concept Preview: {selectedFinish || activeQuickView.defaultFinish}
           </div>
         </div>
 
@@ -96,7 +96,7 @@ export const ProductQuickViewModal: React.FC = () => {
             <div className="text-xl font-mono font-medium text-[#171717] mt-1 mb-4">
               ${activeQuickView.price}{" "}
               <span className="text-xs font-normal text-[#777777]">
-                USD (Illustrative price)
+                USD (Illustrative prototype pricing)
               </span>
             </div>
 
@@ -108,7 +108,7 @@ export const ProductQuickViewModal: React.FC = () => {
             {activeQuickView.finishes.length > 1 && (
               <div className="mb-6">
                 <div className="text-xs font-medium text-[#171717] mb-2 flex justify-between">
-                  <span>Select Material Finish</span>
+                  <span>Conceptual Finish Options</span>
                   <span className="text-[#777777] font-normal">
                     {selectedFinish}
                   </span>
@@ -141,7 +141,7 @@ export const ProductQuickViewModal: React.FC = () => {
             {/* Specifications snapshot */}
             <div className="border-t border-[#DADADA] pt-4 mb-6 space-y-1.5">
               <h5 className="text-[11px] font-mono uppercase tracking-wider text-[#777777] mb-2">
-                Physical Specifications
+                Design &amp; Intended Use
               </h5>
               {activeQuickView.specs.map((spec) => (
                 <div
@@ -206,12 +206,12 @@ export const ProductQuickViewModal: React.FC = () => {
             <div className="flex items-center justify-center gap-4 mt-4 text-[11px] text-[#777777]">
               <span className="flex items-center gap-1">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#315EFB]" />
-                Zero Battery Architecture
+                Minimalist Form
               </span>
               <span>&bull;</span>
               <span className="flex items-center gap-1">
                 <Zap className="w-3.5 h-3.5 text-[#315EFB]" />
-                Universal NFC Standard
+                Contactless Sharing
               </span>
             </div>
           </div>

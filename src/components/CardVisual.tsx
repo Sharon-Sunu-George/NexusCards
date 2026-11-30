@@ -26,6 +26,7 @@ export const CardVisual: React.FC<CardVisualProps> = ({
   // Finish color schemes
   const getFinishStyles = () => {
     switch (finish) {
+      case "Brushed Silver":
       case "Raw Titanium":
       case "Titanium Silver":
         return {
@@ -108,7 +109,7 @@ export const CardVisual: React.FC<CardVisualProps> = ({
             <path d="M15.5 21.5a12 12 0 0 1 0-19" />
           </svg>
           <span className="text-[10px] tracking-[0.2em] font-mono text-zinc-400 uppercase">
-            NFC 13.56MHz
+            Contactless
           </span>
         </div>
 

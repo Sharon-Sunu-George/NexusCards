@@ -35,7 +35,7 @@ export const SearchModal: React.FC = () => {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search cards, titanium finishes, NFC tags, collections..."
+            placeholder="Search cards, finishes, NFC tags, collections..."
             className="w-full bg-transparent text-[#171717] placeholder-[#777777] text-base focus:outline-none"
             autoFocus
           />
