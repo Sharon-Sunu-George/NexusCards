@@ -27,9 +27,9 @@ export const NfcTagVisual: React.FC<NfcTagVisualProps> = ({
           body: "from-[#F7F4ED] via-[#EAE6DD] to-[#D8D3C7]",
           inner: "bg-[#F2EFE8] border-black/10",
           border: "border-black/15",
-          text: "text-[#182B49]",
-          sub: "text-[#777777]",
-          wave: "text-[#E53935]",
+          text: "text-nexus-navy",
+          sub: "text-nexus-muted",
+          wave: "text-nexus-red",
         };
       case "Midnight Navy":
         return {
@@ -38,7 +38,7 @@ export const NfcTagVisual: React.FC<NfcTagVisualProps> = ({
           border: "border-white/20",
           text: "text-white",
           sub: "text-slate-300",
-          wave: "text-[#E53935]",
+          wave: "text-nexus-red",
         };
       case "Signal Crimson":
         return {
@@ -56,7 +56,7 @@ export const NfcTagVisual: React.FC<NfcTagVisualProps> = ({
           border: "border-white/30",
           text: "text-white",
           sub: "text-zinc-200",
-          wave: "text-[#182B49]",
+          wave: "text-nexus-navy",
         };
       case "Obsidian Matte":
       default:
@@ -66,7 +66,7 @@ export const NfcTagVisual: React.FC<NfcTagVisualProps> = ({
           border: "border-white/20",
           text: "text-white",
           sub: "text-zinc-400",
-          wave: "text-[#E53935]",
+          wave: "text-nexus-red",
         };
     }
   };
@@ -94,7 +94,7 @@ export const NfcTagVisual: React.FC<NfcTagVisualProps> = ({
         <div
           className={`relative w-32 h-36 rounded-xl bg-gradient-to-tr ${palette.body} border ${palette.border} p-4 flex flex-col items-center justify-between shadow-xl`}
         >
-          <div className="w-2 h-2 rounded-full bg-[#E53935] self-end" />
+          <div className="w-2 h-2 rounded-full bg-nexus-red self-end" />
           <div className="flex flex-col items-center text-center">
             {renderWave("w-6 h-6 mb-2")}
             <span className={`text-[10px] tracking-[0.2em] font-semibold uppercase ${palette.text}`}>
@@ -106,7 +106,7 @@ export const NfcTagVisual: React.FC<NfcTagVisualProps> = ({
           </div>
           <div className="w-10 h-[2px] bg-current opacity-20 rounded-full" />
         </div>
-        <div className="w-36 h-3 rounded-b-lg bg-[#292929]/80 border-t border-white/10 shadow-md" />
+        <div className="w-36 h-3 rounded-b-lg bg-nexus-charcoal/80 border-t border-white/10 shadow-md" />
       </div>
     );
   }
@@ -128,7 +128,7 @@ export const NfcTagVisual: React.FC<NfcTagVisualProps> = ({
               </span>
             </div>
           </div>
-          <span className="w-2 h-2 rounded-full bg-[#E53935]" />
+          <span className="w-2 h-2 rounded-full bg-nexus-red" />
         </div>
       </div>
     );
@@ -164,7 +164,7 @@ export const NfcTagVisual: React.FC<NfcTagVisualProps> = ({
     <div className={`relative flex items-center justify-center select-none ${className}`}>
       {/* Outer subtle wireless radio pulses */}
       <div
-        className="absolute inset-0 rounded-full border border-[#E53935]/20 animate-ping opacity-30"
+        className="absolute inset-0 rounded-full border border-nexus-red/20 animate-ping opacity-30"
         style={{ animationDuration: "3s" }}
       />
       <div className="absolute -inset-4 rounded-full border border-[#182B49]/10" />

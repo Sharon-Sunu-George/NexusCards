@@ -19,10 +19,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const isNfc = product.category === "NFC Technology";
 
   return (
-    <article className="group bg-white border border-[#E5E0D7] rounded-xl p-4 flex flex-col justify-between hover:border-[#182B49]/40 transition-colors duration-200">
+    <article className="nx-card nx-card-hover group p-4 flex flex-col justify-between">
       <div>
         {/* Product Image Stage */}
-        <div className="relative w-full aspect-[4/3] bg-[#E7E5E1] rounded-lg overflow-hidden flex items-center justify-center p-4 mb-4">
+        <div className="relative w-full aspect-[4/3] bg-nexus-soft rounded-nx-sm ring-1 ring-inset ring-nexus-navy/[0.04] overflow-hidden flex items-center justify-center p-4 mb-4">
           <Link
             href={`/products/${product.id}`}
             aria-label={`View ${product.name}`}
@@ -50,12 +50,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
           {/* Selective Signal Red Badge or Category Indicator */}
           {product.badge ? (
-            <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white border border-[#E5E0D7] text-[10px] font-mono uppercase tracking-wider text-[#E53935] pointer-events-none">
+            <span className="nx-pill absolute top-3 left-3 border-nexus-red/25 text-nexus-red pointer-events-none">
               {product.badge}
             </span>
           ) : (
             product.collectionTag && (
-              <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/90 border border-[#E5E0D7] text-[10px] font-mono uppercase tracking-wider text-[#777777] pointer-events-none">
+              <span className="nx-pill absolute top-3 left-3 bg-white/90 pointer-events-none">
                 {product.collectionTag}
               </span>
             )
@@ -66,7 +66,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             type="button"
             onClick={() => setActiveQuickView(product, selectedFinish)}
             aria-label={`Quick view ${product.name}`}
-            className="hidden sm:flex absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-white border border-[#E5E0D7] text-[#182B49] opacity-0 group-hover:opacity-100 items-center justify-center transition-opacity hover:border-[#182B49]"
+            className="hidden sm:flex absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-white border border-nexus-border text-nexus-navy opacity-0 group-hover:opacity-100 items-center justify-center transition-all shadow-nx-xs hover:border-nexus-navy hover:bg-nexus-bg"
           >
             <Eye className="w-3.5 h-3.5" />
           </button>
@@ -74,18 +74,18 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
         {/* Name & Illustrative Price */}
         <div className="flex items-baseline justify-between gap-2 mb-1.5">
-          <h3 className="text-sm sm:text-base font-medium text-[#182B49] group-hover:text-[#E53935] transition-colors leading-snug">
+          <h3 className="text-sm sm:text-base font-medium tracking-tight text-nexus-navy group-hover:text-nexus-red transition-colors leading-snug">
             <Link href={`/products/${product.id}`}>{product.name}</Link>
           </h3>
           <div className="text-right shrink-0">
-            <span className="text-sm font-mono font-medium text-[#292929]">
+            <span className="text-sm font-mono font-medium tabular-nums text-nexus-charcoal">
               ${product.price}
             </span>
           </div>
         </div>
 
         {/* Concise Description */}
-        <p className="text-xs text-[#777777] leading-relaxed line-clamp-2 mb-3.5">
+        <p className="text-xs text-nexus-muted leading-relaxed line-clamp-2 mb-3.5">
           {product.tagline}
         </p>
 
@@ -101,39 +101,39 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
                   onClick={() => setSelectedFinish(finish.name)}
                   title={finish.name}
                   aria-label={`Select ${finish.name} finish for ${product.name}`}
-                  className={`w-5 h-5 rounded-full border flex items-center justify-center transition-all ${
+                  className={`w-5 h-5 rounded-full border flex items-center justify-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nexus-navy focus-visible:ring-offset-1 ${
                     isSelected
-                      ? "border-[#182B49] ring-1 ring-[#182B49]"
-                      : "border-[#E5E0D7] hover:border-[#182B49]/60"
+                      ? "border-nexus-navy ring-1 ring-nexus-navy"
+                      : "border-nexus-border hover:border-nexus-navy/60"
                   }`}
                 >
                   <span
-                    className="w-3.5 h-3.5 rounded-full border border-black/15"
+                    className="w-3.5 h-3.5 rounded-full border border-nexus-navy/15"
                     style={{ backgroundColor: finish.hex }}
                   />
                 </button>
               );
             })}
           </div>
-          <span className="text-[11px] text-[#777777] truncate">
+          <span className="text-[11px] text-nexus-muted truncate">
             {selectedFinish}
           </span>
         </div>
       </div>
 
       {/* Actions */}
-      <div className="pt-3 border-t border-[#E5E0D7] flex items-center gap-2">
+      <div className="pt-3 border-t border-nexus-border flex items-center gap-2">
         <button
           type="button"
           onClick={() => addToCart(product, selectedFinish, 1)}
-          className="flex-1 py-2.5 px-3 rounded-lg bg-[#182B49] hover:bg-[#112038] text-white text-[11px] font-medium tracking-wide uppercase flex items-center justify-center gap-1.5 transition-colors"
+          className="nx-btn nx-btn-primary flex-1 py-2.5 px-3"
         >
           <ShoppingBag className="w-3.5 h-3.5" />
           <span>Add to Bag</span>
         </button>
         <Link
           href={`/products/${product.id}`}
-          className="py-2.5 px-3 rounded-lg bg-[#F7F4ED] hover:bg-white border border-[#E5E0D7] text-[#182B49] text-[11px] font-medium transition-colors"
+          className="nx-btn nx-btn-secondary bg-nexus-bg py-2.5 px-3"
         >
           View
         </Link>

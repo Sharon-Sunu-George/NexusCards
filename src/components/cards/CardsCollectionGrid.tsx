@@ -77,7 +77,7 @@ export const CardsCollectionGrid: React.FC = () => {
   };
 
   return (
-    <section id="collection-grid" className="border-b border-[#E5E0D7] bg-[#F7F4ED]">
+    <section id="collection-grid" className="border-b border-nexus-border bg-nexus-bg">
       <SmartToolbar
         searchQuery={searchQuery}
         onSearchChange={(val) => {
@@ -101,17 +101,17 @@ export const CardsCollectionGrid: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-10 md:py-12">
         {visibleItems.length === 0 ? (
-          <div className="bg-white border border-[#E5E0D7] rounded-2xl py-16 px-6 text-center max-w-md mx-auto">
-            <h2 className="text-lg font-medium text-[#182B49] mb-2">
+          <div className="nx-card rounded-2xl py-16 px-6 text-center max-w-md mx-auto">
+            <h2 className="text-lg font-medium text-nexus-navy mb-2">
               No matching cards found
             </h2>
-            <p className="text-sm text-[#777777] mb-6">
+            <p className="text-sm text-nexus-muted mb-6">
               Try adjusting your search term, category filter, or price range.
             </p>
             <button
               type="button"
               onClick={handleResetFilters}
-              className="px-5 py-2.5 rounded-lg bg-[#182B49] hover:bg-[#112038] text-white text-xs font-medium uppercase tracking-wider transition-colors"
+              className="nx-btn nx-btn-primary px-5 py-2.5"
             >
               Reset Filters
             </button>
@@ -129,7 +129,7 @@ export const CardsCollectionGrid: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setVisibleLimit((prev) => prev + PAGE_SIZE)}
-                  className="px-7 py-3 rounded-xl bg-white hover:bg-[#182B49] text-[#182B49] hover:text-white border border-[#E5E0D7] hover:border-[#182B49] text-xs font-medium tracking-wider uppercase transition-colors"
+                  className="nx-btn nx-btn-secondary px-7 py-3 hover:bg-nexus-navy hover:text-white"
                 >
                   Load More Cards ({filteredAndSorted.length - visibleItems.length} remaining)
                 </button>
@@ -138,7 +138,7 @@ export const CardsCollectionGrid: React.FC = () => {
           </>
         )}
 
-        <p className="mt-10 text-center text-[11px] font-mono text-[#777777]">
+        <p className="nx-eyebrow mt-10 text-center">
           Conceptual card editions and illustrative pricing for client review.
         </p>
       </div>

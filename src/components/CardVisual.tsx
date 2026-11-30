@@ -138,7 +138,7 @@ export const CardVisual: React.FC<CardVisualProps> = ({
                 CARDS
               </span>
             </div>
-            <div className="w-2 h-2 rounded-full bg-[#E53935]" />
+            <div className="w-2 h-2 rounded-full bg-nexus-red" />
           </div>
         </>
       )}
@@ -175,7 +175,7 @@ export const CardVisual: React.FC<CardVisualProps> = ({
                 <span
                   key={idx}
                   className={`w-1 h-1 rounded-full ${
-                    idx === 4 ? "bg-[#E53935]" : "bg-white/60"
+                    idx === 4 ? "bg-nexus-red" : "bg-white/60"
                   }`}
                 />
               ))}
@@ -199,7 +199,7 @@ export const CardVisual: React.FC<CardVisualProps> = ({
             <span className={`text-[9px] font-mono tracking-[0.22em] uppercase opacity-70 ${current.text}`}>
               STUDIO
             </span>
-            <div className="w-2 h-2 rounded-full bg-[#E53935]" />
+            <div className="w-2 h-2 rounded-full bg-nexus-red" />
           </div>
 
           {/* Center custom monogram frame */}

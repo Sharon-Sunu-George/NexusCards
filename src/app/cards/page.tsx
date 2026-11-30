@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function CardsPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F4ED] text-[#292929]">
+    <div className="min-h-screen flex flex-col bg-nexus-bg text-nexus-charcoal">
       <Navbar />
 
       <main className="flex-1">

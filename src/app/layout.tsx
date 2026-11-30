@@ -28,7 +28,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} scroll-smooth`}>
-      <body className="min-h-screen bg-[#F7F4ED] text-[#292929] antialiased selection:bg-[#182B49] selection:text-white">
+      <body className="min-h-screen bg-nexus-bg text-nexus-charcoal antialiased selection:bg-nexus-navy selection:text-white">
         <Providers>{children}</Providers>
       </body>
     </html>

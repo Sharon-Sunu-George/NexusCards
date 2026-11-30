@@ -12,9 +12,9 @@ export const CardsFeaturedBanner: React.FC = () => {
   const highlightedProduct = CARDS_COLLECTION[1]; // Metal Edition
 
   return (
-    <section className="py-12 md:py-16 border-b border-[#E5E0D7] bg-[#F7F4ED]">
+    <section className="py-12 md:py-16 border-b border-nexus-border bg-nexus-bg">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="bg-[#182B49] text-white rounded-2xl p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="bg-nexus-navy text-white rounded-3xl border border-nexus-navy-deep shadow-nx-md p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-5 flex items-center justify-center">
             <div className="w-full max-w-[340px]">
               <CardVisual
@@ -29,23 +29,23 @@ export const CardsFeaturedBanner: React.FC = () => {
 
           <div className="lg:col-span-7 flex flex-col justify-center">
             <div className="inline-flex items-center gap-2 mb-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#E53935]" />
-              <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-slate-300">
+              <span className="w-1.5 h-1.5 rounded-full bg-nexus-red" />
+              <span className="nx-eyebrow text-white/60">
                 Highlighted Collection Item
               </span>
             </div>
 
             <div className="flex flex-wrap items-baseline gap-4 mb-3">
-              <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-white">
+              <h2 className="nx-display text-2xl sm:text-3xl font-medium text-white">
                 {highlightedProduct.name}
               </h2>
-              <span className="text-base font-mono text-slate-200">
+              <span className="text-base font-mono tabular-nums text-white/80">
                 ${highlightedProduct.price}{" "}
-                <span className="text-xs text-slate-300">(Illustrative)</span>
+                <span className="text-xs text-white/60">(Illustrative)</span>
               </span>
             </div>
 
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mb-6">
+            <p className="text-sm sm:text-base text-white/70 leading-relaxed max-w-xl mb-6 text-pretty">
               {highlightedProduct.description}
             </p>
 
@@ -59,7 +59,7 @@ export const CardsFeaturedBanner: React.FC = () => {
                     1
                   )
                 }
-                className="px-6 py-3 rounded-lg bg-white hover:bg-[#F7F4ED] text-[#182B49] text-xs font-medium tracking-wider uppercase inline-flex items-center gap-2 transition-colors"
+                className="nx-btn nx-btn-inverse px-6 py-3"
               >
                 <ShoppingBag className="w-3.5 h-3.5" />
                 <span>Add to Bag</span>
@@ -67,7 +67,7 @@ export const CardsFeaturedBanner: React.FC = () => {
 
               <Link
                 href={`/products/${highlightedProduct.id}`}
-                className="px-6 py-3 rounded-lg bg-transparent hover:bg-white/10 text-white border border-white/25 text-xs font-medium tracking-wider uppercase inline-flex items-center gap-2 transition-colors"
+                className="nx-btn nx-btn-outline-inverse px-6 py-3"
               >
                 <span>View Product</span>
                 <ArrowRight className="w-3.5 h-3.5" />

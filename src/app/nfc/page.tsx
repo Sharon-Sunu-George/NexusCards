@@ -13,30 +13,28 @@ export const metadata: Metadata = {
 
 export default function NfcPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F4ED] text-[#292929]">
+    <div className="min-h-screen flex flex-col bg-nexus-bg text-nexus-charcoal">
       <Navbar />
 
       <main className="flex-1">
-        <section className="pt-10 pb-8 md:pt-12 md:pb-10 border-b border-[#E5E0D7] bg-[#F7F4ED]">
+        <section className="pt-10 pb-8 md:pt-12 md:pb-10 border-b border-nexus-border bg-nexus-bg">
           <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
                 <div className="inline-flex items-center gap-2 mb-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#E53935]" />
-                  <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#777777]">
-                    COLLECTION / 02
-                  </span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-nexus-red" />
+                  <span className="nx-eyebrow">COLLECTION / 02</span>
                 </div>
-                <h1 className="text-3xl sm:text-4xl font-medium tracking-tight text-[#182B49] mb-2">
+                <h1 className="nx-display text-3xl sm:text-4xl font-medium text-nexus-navy mb-2">
                   Explore NFC
                 </h1>
-                <p className="text-sm sm:text-base text-[#777777] max-w-xl">
+                <p className="text-sm sm:text-base text-nexus-muted max-w-xl text-pretty">
                   Discover smart tags, desk stands, wearables, and studio kits
                   designed for everyday contactless moments.
                 </p>
               </div>
 
-              <div className="text-[11px] font-mono text-[#777777] md:text-right">
+              <div className="nx-eyebrow md:text-right">
                 Illustrative Prototype Catalogue
               </div>
             </div>
@@ -46,21 +44,21 @@ export default function NfcPage() {
         <NfcCollectionGrid />
 
         {/* Cross-collection CTA */}
-        <section className="py-14 md:py-20 bg-[#F7F4ED]">
+        <section className="py-14 md:py-20 bg-nexus-bg">
           <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
               <div>
-                <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-[#182B49] mb-1.5">
+                <h2 className="nx-display text-2xl sm:text-3xl font-medium text-nexus-navy mb-1.5">
                   Looking for Physical Cards?
                 </h2>
-                <p className="text-sm text-[#777777]">
+                <p className="text-sm text-nexus-muted text-pretty">
                   Browse our full collection of signature, metal, minimal, and custom card concepts.
                 </p>
               </div>
 
               <Link
                 href="/cards"
-                className="shrink-0 inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-[#182B49] hover:bg-[#112038] text-white text-xs font-medium tracking-wider uppercase transition-colors group"
+                className="nx-btn nx-btn-primary shrink-0 px-6 py-3.5 group"
               >
                 <span>Explore Cards</span>
                 <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
