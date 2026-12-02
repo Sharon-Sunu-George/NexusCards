@@ -1040,7 +1040,7 @@ function ActionSearchBar({
                         </div>
                       )}
                       {section.rows.map((row) => {
-                        const index = flatRows.indexOf(row);
+                        const index = sections.flatMap((s) => s.rows).indexOf(row);
                         const status =
                           running?.key === row.key ? running.phase : undefined;
                         return (

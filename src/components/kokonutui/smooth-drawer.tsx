@@ -277,11 +277,10 @@ export default function SmoothDrawer({
 
   return (
     <Drawer
-      activeSnapPoint={snapPoints[expanded ? 1 : 0]}
-      fadeFromIndex={0}
       onOpenChange={handleOpenChange}
+      onSnapPointChange={(point) => setSnap(point === 1)}
       open={isOpen}
-      setActiveSnapPoint={(point) => setSnap(point === 1)}
+      snapPoint={snapPoints[expanded ? 1 : 0]}
       snapPoints={snapPoints}
     >
       <DrawerTrigger render={<Button className="h-10 rounded-lg px-4" variant="outline" />}>{triggerLabel}</DrawerTrigger>
