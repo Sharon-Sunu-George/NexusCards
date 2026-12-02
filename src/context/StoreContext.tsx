@@ -11,6 +11,7 @@ export interface CartItem {
 
 interface AddToCartOptions {
   openCart?: boolean;
+  replaceQuantity?: boolean;
 }
 
 interface StoreContextType {
@@ -83,7 +84,12 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({
       if (existing) {
         return prev.map((item) =>
           item.product.id === product.id && item.finish === selectedFinish
-            ? { ...item, quantity: item.quantity + quantity }
+            ? {
+                ...item,
+                quantity: options.replaceQuantity
+                  ? quantity
+                  : item.quantity + quantity,
+              }
             : item
         );
       }

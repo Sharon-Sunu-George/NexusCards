@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import { useStore } from "@/context/StoreContext";
 import { X, Trash2, Plus, Minus, ArrowRight, ShoppingBag } from "lucide-react";
@@ -17,10 +17,8 @@ export const CartDrawer: React.FC = () => {
     cartSubtotal,
     cartCount,
   } = useStore();
-  const [checkoutNotice, setCheckoutNotice] = useState(false);
 
   const handleClose = () => {
-    setCheckoutNotice(false);
     setIsCartOpen(false);
   };
 
@@ -192,27 +190,15 @@ export const CartDrawer: React.FC = () => {
                 </p>
               </div>
 
-              {checkoutNotice && (
-                <div
-                  role="status"
-                  className="bg-nexus-bg border border-nexus-navy/30 rounded-lg p-3.5 text-xs text-nexus-navy leading-relaxed"
-                >
-                  <p className="font-medium mb-1">Checkout not implemented</p>
-                  <p className="text-nexus-muted">
-                    This is a client presentation prototype. No payment or order submission is enabled.
-                  </p>
-                </div>
-              )}
-
               <div className="space-y-2">
-                <button
-                  type="button"
-                  onClick={() => setCheckoutNotice(true)}
-                  className="nx-btn nx-btn-primary w-full py-3.5 px-4"
+                <Link
+                  href="/checkout"
+                  onClick={handleClose}
+                  className="nx-btn nx-btn-primary w-full py-3.5 px-4 hover:border-[#B8502D] hover:bg-[#B8502D]"
                 >
                   <span>Proceed to Checkout</span>
                   <ArrowRight className="w-4 h-4" />
-                </button>
+                </Link>
 
                 <button
                   type="button"

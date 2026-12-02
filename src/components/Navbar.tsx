@@ -10,9 +10,11 @@ export const Navbar: React.FC = () => {
   const { cartCount, setIsCartOpen, setIsSearchOpen } = useStore();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const lastScrollY = useRef(0);
   const ticking = useRef(false);
   const pathname = usePathname();
+  const hideTopbarSearch = pathname === "/cards" || pathname === "/nfc";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -21,6 +23,7 @@ export const Navbar: React.FC = () => {
       window.requestAnimationFrame(() => {
         const currentY = window.scrollY;
         const delta = currentY - lastScrollY.current;
+        setScrolled(currentY > 24);
         if (currentY <= 80) {
           setHidden(false);
         } else if (delta > 4) {
@@ -47,25 +50,65 @@ export const Navbar: React.FC = () => {
 
   return (
     <>
+      {/* Persistent Top-Left Geometric SVG Logo Anchor */}
+      <Link
+        href="/"
+        aria-label="NexusCards Home"
+        className={`fixed left-6 top-5 z-50 flex items-center gap-2.5 select-none transition-all duration-200 sm:left-8 lg:left-12 ${
+          scrolled || headerHidden
+            ? "rounded-full border border-[#1E1D1B]/10 bg-[#F9F7F2]/85 px-3.5 py-1.5 shadow-nx-xs backdrop-blur-md"
+            : "py-1"
+        }`}
+      >
+        <svg
+          width="24"
+          height="18"
+          viewBox="0 0 24 18"
+          fill="none"
+          aria-hidden="true"
+          className="shrink-0"
+        >
+          <rect
+            x="1"
+            y="1"
+            width="22"
+            height="16"
+            rx="3"
+            stroke="#1E1D1B"
+            strokeWidth="1.6"
+          />
+          <path
+            d="M14.5 6.5a3.5 3.5 0 0 1 0 5"
+            stroke="#B8502D"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+          <path
+            d="M17 4.5a6.5 6.5 0 0 1 0 9"
+            stroke="#B8502D"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+          <circle cx="7" cy="9" r="1.5" fill="#1E1D1B" />
+        </svg>
+        <span className="flex items-center">
+          <span className="text-base sm:text-lg font-bold tracking-[0.16em] text-[#1E1D1B]">
+            NEXUS
+          </span>
+          <span className="ml-1 text-base sm:text-lg font-light tracking-[0.22em] text-[#736E66]">
+            CARDS
+          </span>
+        </span>
+      </Link>
+
       <header
         className={`sticky top-0 z-40 w-full bg-nexus-bg/95 supports-[backdrop-filter]:bg-nexus-bg/85 backdrop-blur-md border-b border-nexus-border transition-[transform,opacity] duration-[250ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
           headerHidden ? "-translate-y-full opacity-0" : "translate-y-0 opacity-100"
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
-          {/* Left: NEXUSCARDS Typographic Wordmark */}
-          <Link
-            href="/"
-            className="flex items-center group select-none cursor-pointer rounded-sm"
-          >
-            <span className="text-lg sm:text-xl font-bold tracking-[0.16em] text-nexus-navy group-hover:opacity-90 transition-opacity">
-              NEXUS
-            </span>
-            <span className="text-lg sm:text-xl font-light tracking-[0.22em] text-nexus-muted ml-1 group-hover:text-nexus-navy transition-colors">
-              CARDS
-            </span>
-            <span className="w-1.5 h-1.5 rounded-full bg-nexus-red ml-2 inline-block" />
-          </Link>
+          {/* Spacer for persistent fixed logo */}
+          <div className="w-40 sm:w-44" aria-hidden="true" />
 
           {/* Center: Editorial Nav Links (Desktop) */}
           <nav className="hidden md:flex items-center space-x-9">
@@ -90,17 +133,19 @@ export const Navbar: React.FC = () => {
 
           {/* Right: Search & Shopping Bag */}
           <div className="flex items-center space-x-2 sm:space-x-3">
-            <button
-              type="button"
-              onClick={() => setIsSearchOpen(true)}
-              className="p-2.5 rounded-full text-nexus-navy hover:bg-nexus-navy/5 transition-colors flex items-center gap-2 group"
-              aria-label="Search"
-            >
-              <Search className="w-4 h-4 text-nexus-muted group-hover:text-nexus-navy transition-colors" />
-              <span className="hidden lg:inline-block text-xs text-nexus-muted group-hover:text-nexus-navy font-mono">
-                Search
-              </span>
-            </button>
+            {!hideTopbarSearch && (
+              <button
+                type="button"
+                onClick={() => setIsSearchOpen(true)}
+                className="p-2.5 rounded-full text-nexus-navy hover:bg-nexus-navy/5 transition-colors flex items-center gap-2 group"
+                aria-label="Search"
+              >
+                <Search className="w-4 h-4 text-nexus-muted group-hover:text-nexus-navy transition-colors" />
+                <span className="hidden lg:inline-block text-xs text-nexus-muted group-hover:text-nexus-navy font-mono">
+                  Search
+                </span>
+              </button>
+            )}
 
             <button
               type="button"

@@ -2,7 +2,16 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Minus, Plus, ShoppingBag } from "lucide-react";
+import { useRouter } from "next/navigation";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Minus,
+  Plus,
+  ShoppingBag,
+  Star,
+} from "lucide-react";
 import { Product } from "@/data/products";
 import { useStore } from "@/context/StoreContext";
 import { CardVisual } from "@/components/CardVisual";
@@ -12,10 +21,85 @@ interface ProductDetailsProps {
   product: Product;
 }
 
+interface ReviewItem {
+  id: string;
+  name: string;
+  role: string;
+  finish: string;
+  rating: number;
+  comment: string;
+}
+
 export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
+  const router = useRouter();
   const [selectedFinish, setSelectedFinish] = useState(product.defaultFinish);
   const [quantity, setQuantity] = useState(1);
   const { addToCart } = useStore();
+
+  const [reviews, setReviews] = useState<ReviewItem[]>([
+    {
+      id: "rev-1",
+      name: "Rohan Kapoor",
+      role: "Product Lead",
+      finish: product.defaultFinish,
+      rating: 5,
+      comment:
+        "The matte finish feels substantial in hand and reads reliably on both iPhone and Android without needing any app.",
+    },
+    {
+      id: "rev-2",
+      name: "Maya Lin",
+      role: "Creative Director",
+      finish: product.finishes[1]?.name ?? product.defaultFinish,
+      rating: 5,
+      comment:
+        "Clean typography and zero clutter. Clients immediately ask about it when I tap to share my portfolio.",
+    },
+    {
+      id: "rev-3",
+      name: "Daniel Brooks",
+      role: "Founder",
+      finish: product.defaultFinish,
+      rating: 5,
+      comment:
+        "Instant tap response and crisp edges. Updating links after conferences has been effortless.",
+    },
+  ]);
+  const [showReviewForm, setShowReviewForm] = useState(false);
+  const [revName, setRevName] = useState("");
+  const [revRole, setRevRole] = useState("");
+  const [revFinish, setRevFinish] = useState(product.defaultFinish);
+  const [revRating, setRevRating] = useState(5);
+  const [revComment, setRevComment] = useState("");
+
+  const handleBuyNow = () => {
+    addToCart(product, selectedFinish, quantity, {
+      openCart: false,
+      replaceQuantity: true,
+    });
+    router.push("/checkout");
+  };
+
+  const handleReviewSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!revName.trim() || !revComment.trim()) return;
+    setReviews((prev) => [
+      {
+        id: `rev-${Date.now()}`,
+        name: revName.trim(),
+        role: revRole.trim() || "Verified Buyer",
+        finish: revFinish,
+        rating: revRating,
+        comment: revComment.trim(),
+      },
+      ...prev,
+    ]);
+    setRevName("");
+    setRevRole("");
+    setRevComment("");
+    setRevRating(5);
+    setShowReviewForm(false);
+  };
 
   const collectionHref =
     product.category === "NFC Technology"
@@ -152,10 +236,19 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
                 <button
                   type="button"
                   onClick={() => addToCart(product, selectedFinish, quantity)}
-                  className="nx-btn nx-btn-primary flex-1 h-12"
+                  className="nx-btn flex-1 h-12 border border-[#1E1D1B] bg-transparent text-[#1E1D1B] hover:bg-[#1E1D1B] hover:text-[#F9F7F2]"
                 >
                   <ShoppingBag className="w-4 h-4" />
                   <span>Add to Bag</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleBuyNow}
+                  className="nx-btn flex-1 h-12 border border-[#B8502D] bg-[#B8502D] text-[#F9F7F2] hover:border-[#9B4123] hover:bg-[#9B4123]"
+                >
+                  <span>Buy Now</span>
+                  <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
               <dl className="mt-6 border-t border-nexus-border pt-5 space-y-2.5">
@@ -174,6 +267,169 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
             </div>
           </section>
         </div>
+
+        {/* Editorial Product Reviews Section */}
+        <section className="mt-16 border-t border-[#1E1D1B]/10 pt-14 md:mt-20 md:pt-16">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left Summary Panel */}
+            <div className="lg:col-span-4">
+              <div className="rounded-nx-lg border border-[#1E1D1B]/10 bg-[#EFECE6] p-6 sm:p-8">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-[#736E66]">
+                  Reviews &amp; Impressions
+                </p>
+                <div className="mt-3 flex items-baseline gap-2">
+                  <span className="nx-display text-4xl font-medium text-[#1E1D1B]">
+                    4.9
+                  </span>
+                  <span className="font-mono text-sm text-[#736E66]">/ 5</span>
+                </div>
+
+                <div className="mt-2 flex items-center gap-1 text-[#B8502D]">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className="h-4 w-4 fill-current" />
+                  ))}
+                </div>
+
+                <p className="mt-3 text-xs text-[#736E66]">
+                  Based on {reviews.length} verified prototype impressions
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => setShowReviewForm((prev) => !prev)}
+                  className="nx-btn nx-btn-primary mt-6 w-full py-3 text-xs hover:border-[#B8502D] hover:bg-[#B8502D]"
+                >
+                  {showReviewForm ? "Close Review Form" : "Write a Review"}
+                </button>
+              </div>
+            </div>
+
+            {/* Right Review List & Inline Form */}
+            <div className="lg:col-span-8 space-y-6">
+              {showReviewForm && (
+                <form
+                  onSubmit={handleReviewSubmit}
+                  className="rounded-nx-lg border border-[#1E1D1B]/12 bg-white p-6 space-y-4"
+                >
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                      <label className="mb-1 block text-xs font-medium text-[#1E1D1B]">
+                        Name
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={revName}
+                        onChange={(e) => setRevName(e.target.value)}
+                        placeholder="Alex Mercer"
+                        className="nx-input w-full px-3 py-2 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-xs font-medium text-[#1E1D1B]">
+                        Role / Title
+                      </label>
+                      <input
+                        type="text"
+                        value={revRole}
+                        onChange={(e) => setRevRole(e.target.value)}
+                        placeholder="Design Director"
+                        className="nx-input w-full px-3 py-2 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-xs font-medium text-[#1E1D1B]">
+                        Finish Purchased
+                      </label>
+                      <select
+                        value={revFinish}
+                        onChange={(e) => setRevFinish(e.target.value)}
+                        className="nx-input w-full px-3 py-2 text-sm"
+                      >
+                        {product.finishes.map((f) => (
+                          <option key={f.name} value={f.name}>
+                            {f.name}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-xs font-medium text-[#1E1D1B]">
+                        Rating
+                      </label>
+                      <div className="flex items-center gap-1.5 pt-1.5">
+                        {[1, 2, 3, 4, 5].map((num) => (
+                          <button
+                            key={num}
+                            type="button"
+                            onClick={() => setRevRating(num)}
+                            aria-label={`Rate ${num} stars`}
+                            className="p-0.5 text-[#B8502D]"
+                          >
+                            <Star
+                              className={`h-5 w-5 ${
+                                num <= revRating ? "fill-current" : "opacity-30"
+                              }`}
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-xs font-medium text-[#1E1D1B]">
+                      Your Impression
+                    </label>
+                    <textarea
+                      required
+                      rows={3}
+                      value={revComment}
+                      onChange={(e) => setRevComment(e.target.value)}
+                      placeholder="Share your thoughts on finish quality and tap experience..."
+                      className="nx-input w-full px-3 py-2 text-sm"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="nx-btn nx-btn-accent px-6 py-2.5 text-xs"
+                  >
+                    Submit Review
+                  </button>
+                </form>
+              )}
+
+              <div className="divide-y divide-[#1E1D1B]/10">
+                {reviews.map((rev) => (
+                  <article key={rev.id} className="py-6 first:pt-0">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <span className="text-sm font-medium text-[#1E1D1B]">
+                          {rev.name}
+                        </span>
+                        <span className="mx-2 text-[#736E66]">·</span>
+                        <span className="text-xs text-[#736E66]">{rev.role}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="rounded-full border border-[#1E1D1B]/10 bg-[#EFECE6] px-2.5 py-0.5 font-mono text-[10px] text-[#1E1D1B]">
+                          {rev.finish}
+                        </span>
+                        <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#B8502D]">
+                          <Check className="h-3 w-3" />
+                          Verified
+                        </span>
+                      </div>
+                    </div>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#3B3834]">
+                      {rev.comment}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
     </main>
   );

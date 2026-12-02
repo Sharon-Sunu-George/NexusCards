@@ -2,12 +2,14 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useStore } from "@/context/StoreContext";
-import { X, Check, ShoppingBag, ShieldCheck, Zap } from "lucide-react";
+import { ArrowRight, X, Check, ShoppingBag, ShieldCheck, Zap } from "lucide-react";
 import { CardVisual } from "./CardVisual";
 import { NfcTagVisual } from "./NfcTagVisual";
 
 export const ProductQuickViewModal: React.FC = () => {
+  const router = useRouter();
   const {
     activeQuickView,
     activeQuickViewFinish,
@@ -44,6 +46,15 @@ export const ProductQuickViewModal: React.FC = () => {
       setActiveQuickView(null);
       setIsCartOpen(true);
     }, 450);
+  };
+
+  const handleBuyNow = () => {
+    addToCart(activeQuickView, selectedFinish, quantity, {
+      openCart: false,
+      replaceQuantity: true,
+    });
+    setActiveQuickView(null);
+    router.push("/checkout");
   };
 
   return (
@@ -206,22 +217,27 @@ export const ProductQuickViewModal: React.FC = () => {
               <button
                 onClick={handleAddToCart}
                 disabled={addedNotice}
-                className={`nx-btn flex-1 h-12 ${addedNotice
-                    ? "nx-btn-accent"
-                    : "nx-btn-primary"
-                  }`}
+                className="nx-btn h-12 px-4 border border-[#1E1D1B] bg-transparent text-[#1E1D1B] hover:bg-[#1E1D1B] hover:text-[#F9F7F2]"
               >
                 {addedNotice ? (
                   <>
                     <Check className="w-4 h-4" />
-                    <span>Added to Bag</span>
+                    <span>Added</span>
                   </>
                 ) : (
                   <>
                     <ShoppingBag className="w-4 h-4" />
-                    <span>Add to Bag &bull; ${activeQuickView.price * quantity}</span>
+                    <span>Add</span>
                   </>
                 )}
+              </button>
+
+              <button
+                onClick={handleBuyNow}
+                className="nx-btn flex-1 h-12 border border-[#B8502D] bg-[#B8502D] text-[#F9F7F2] hover:border-[#9B4123] hover:bg-[#9B4123]"
+              >
+                <span>Buy Now · ${activeQuickView.price * quantity}</span>
+                <ArrowRight className="w-4 h-4" />
               </button>
             </div>
 
