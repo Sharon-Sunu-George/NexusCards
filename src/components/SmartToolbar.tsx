@@ -41,44 +41,36 @@ export const SmartToolbar: React.FC<SmartToolbarProps> = ({
   totalCount,
   visibleCount,
 }) => {
-  const [isVisible, setIsVisible] = useState(true);
+  const [navHidden, setNavHidden] = useState(false);
   const lastScrollY = useRef(0);
   const ticking = useRef(false);
 
   useEffect(() => {
-    lastScrollY.current = window.scrollY;
-
     const handleScroll = () => {
       if (ticking.current) return;
       ticking.current = true;
-
       window.requestAnimationFrame(() => {
         const currentY = window.scrollY;
         const delta = currentY - lastScrollY.current;
-
-        if (currentY <= 120) {
-          setIsVisible(true);
-        } else if (delta > 10) {
-          setIsVisible(false);
-        } else if (delta < -10) {
-          setIsVisible(true);
+        if (currentY <= 80) {
+          setNavHidden(false);
+        } else if (delta > 4) {
+          setNavHidden(true);
+        } else if (delta < -4) {
+          setNavHidden(false);
         }
-
         lastScrollY.current = currentY;
         ticking.current = false;
       });
     };
-
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
     <div
-      className={`sticky top-20 z-30 bg-nexus-bg/95 supports-[backdrop-filter]:bg-nexus-bg/80 backdrop-blur-md border-b border-nexus-border transition-all duration-300 ${
-        isVisible
-          ? "translate-y-0 opacity-100"
-          : "-translate-y-full opacity-0 pointer-events-none"
+      className={`sticky z-30 bg-[#F9F7F2] border-b border-[#1E1D1B]/10 transition-[top] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        navHidden ? "top-0" : "top-20"
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-3.5 space-y-3">
@@ -168,7 +160,7 @@ export const SmartToolbar: React.FC<SmartToolbarProps> = ({
                 onClick={() => onCategoryChange(cat)}
                 className={`shrink-0 px-3.5 py-1.5 text-xs font-medium rounded-lg border transition-colors flex items-center gap-1.5 ${
                   isSelected
-                    ? "bg-nexus-navy text-white border-nexus-navy"
+                    ? "bg-nexus-red text-white border-nexus-red"
                     : "bg-white text-nexus-muted border-nexus-border hover:text-nexus-navy hover:border-nexus-navy/40"
                 }`}
               >

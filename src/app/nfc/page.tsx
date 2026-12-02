@@ -8,7 +8,7 @@ import { NfcCollectionGrid } from "@/components/nfc/NfcCollectionGrid";
 export const metadata: Metadata = {
   title: "Explore NFC Technology — NexusCards",
   description:
-    "Explore smart tags, desk stands, wearables, and studio kits in the NexusCards NFC collection.",
+    "Explore smart tags and studio kits in the NexusCards NFC collection.",
 };
 
 export default function NfcPage() {
@@ -29,13 +29,13 @@ export default function NfcPage() {
                   Explore NFC
                 </h1>
                 <p className="text-sm sm:text-base text-nexus-muted max-w-xl text-pretty">
-                  Discover smart tags, desk stands, wearables, and studio kits
-                  designed for everyday contactless moments.
+                  Discover smart tags and studio kits designed for everyday
+                  contactless moments.
                 </p>
               </div>
 
               <div className="nx-eyebrow md:text-right">
-                Illustrative Prototype Catalogue
+                iOS &amp; Android Compatible
               </div>
             </div>
           </div>

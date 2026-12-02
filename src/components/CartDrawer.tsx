@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { useStore } from "@/context/StoreContext";
 import { X, Trash2, Plus, Minus, ArrowRight, ShoppingBag } from "lucide-react";
@@ -19,11 +19,10 @@ export const CartDrawer: React.FC = () => {
   } = useStore();
   const [checkoutNotice, setCheckoutNotice] = useState(false);
 
-  useEffect(() => {
-    if (!isCartOpen) {
-      setCheckoutNotice(false);
-    }
-  }, [isCartOpen]);
+  const handleClose = () => {
+    setCheckoutNotice(false);
+    setIsCartOpen(false);
+  };
 
   if (!isCartOpen) return null;
 
@@ -32,7 +31,7 @@ export const CartDrawer: React.FC = () => {
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-nexus-navy/40 backdrop-blur-sm transition-opacity duration-300"
-        onClick={() => setIsCartOpen(false)}
+        onClick={handleClose}
       />
 
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-6 sm:pl-10">
@@ -48,7 +47,7 @@ export const CartDrawer: React.FC = () => {
             </div>
             <button
               type="button"
-              onClick={() => setIsCartOpen(false)}
+              onClick={handleClose}
               className="p-2 rounded-full hover:bg-nexus-navy/5 text-nexus-muted hover:text-nexus-navy transition-colors"
               aria-label="Close cart"
             >
@@ -71,7 +70,7 @@ export const CartDrawer: React.FC = () => {
                 </p>
                 <Link
                   href="/cards"
-                  onClick={() => setIsCartOpen(false)}
+                  onClick={handleClose}
                   className="nx-btn nx-btn-primary rounded-full px-5 py-2.5"
                 >
                   Explore Cards
@@ -86,12 +85,17 @@ export const CartDrawer: React.FC = () => {
                   {/* Micro Visual representation */}
                   <Link
                     href={`/products/${item.product.id}`}
-                    onClick={() => setIsCartOpen(false)}
+                    onClick={handleClose}
                     aria-label={`View ${item.product.name}`}
                     className="w-20 h-20 rounded-lg bg-nexus-navy overflow-hidden flex items-center justify-center shrink-0 p-1 border border-nexus-navy/10"
                   >
                     {item.product.category === "NFC Technology" ? (
-                      <NfcTagVisual size="sm" className="scale-[0.55]" />
+                      <NfcTagVisual
+                        size="sm"
+                        formFactor={item.product.nfcFormFactor}
+                        finish={item.finish}
+                        className="scale-[0.55]"
+                      />
                     ) : (
                       <CardVisual
                         finish={item.finish}
@@ -109,9 +113,9 @@ export const CartDrawer: React.FC = () => {
                         <h4 className="text-sm font-medium text-nexus-navy">
                           <Link
                             href={`/products/${item.product.id}`}
-                            onClick={() => setIsCartOpen(false)}
+                            onClick={handleClose}
                           >
-                          {item.product.name}
+                            {item.product.name}
                           </Link>
                         </h4>
                         <span className="text-sm font-mono font-medium tabular-nums text-nexus-navy">
@@ -177,14 +181,14 @@ export const CartDrawer: React.FC = () => {
 
           {/* Footer summary */}
           {cart.length > 0 && (
-            <div className="p-6 border-t border-nexus-border bg-white space-y-4">
+            <div className="p-6 border-t border-[#1E1D1B]/10 bg-[#EFECE6] space-y-4">
               <div className="space-y-1.5 text-xs">
-                <div className="flex justify-between text-sm font-medium text-nexus-navy">
-                  <span>Subtotal (Illustrative)</span>
+                <div className="flex justify-between text-sm font-medium text-[#1E1D1B]">
+                  <span>Subtotal</span>
                   <span className="font-mono tabular-nums">${cartSubtotal}</span>
                 </div>
-                <p className="text-[11px] text-nexus-muted">
-                  Illustrative prototype pricing only. No taxes, shipping, or payment processing included.
+                <p className="text-[11px] text-[#736E66]">
+                  Prototype bag summary. No payment or order submission is enabled.
                 </p>
               </div>
 
@@ -212,7 +216,7 @@ export const CartDrawer: React.FC = () => {
 
                 <button
                   type="button"
-                  onClick={() => setIsCartOpen(false)}
+                  onClick={handleClose}
                   className="nx-btn nx-btn-secondary bg-transparent w-full py-2.5 px-4"
                 >
                   Continue Shopping

@@ -23,7 +23,7 @@ export const CardsHero: React.FC = () => {
           </div>
 
           <div className="nx-eyebrow md:text-right">
-            Illustrative Prototype Catalogue
+            Business Card Collection
           </div>
         </div>
       </div>

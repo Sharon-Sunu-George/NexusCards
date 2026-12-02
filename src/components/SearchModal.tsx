@@ -14,11 +14,17 @@ export const SearchModal: React.FC = () => {
 
   const filteredProducts = ALL_CATALOG_PRODUCTS.filter(
     (p) =>
-      p.name.toLowerCase().includes(query.toLowerCase()) ||
-      p.tagline.toLowerCase().includes(query.toLowerCase()) ||
-      p.category.toLowerCase().includes(query.toLowerCase()) ||
-      p.material.toLowerCase().includes(query.toLowerCase())
+      p.nfcFormFactor !== "stand" &&
+      p.nfcFormFactor !== "band" &&
+      (p.name.toLowerCase().includes(query.toLowerCase()) ||
+        p.tagline.toLowerCase().includes(query.toLowerCase()) ||
+        p.category.toLowerCase().includes(query.toLowerCase()) ||
+        p.material.toLowerCase().includes(query.toLowerCase()))
   );
+
+  const displayedProducts = query.trim()
+    ? filteredProducts
+    : filteredProducts.slice(0, 6);
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto p-4 sm:p-6 md:p-20 flex justify-center items-start">
@@ -92,7 +98,7 @@ export const SearchModal: React.FC = () => {
               </p>
             ) : (
               <div className="grid grid-cols-1 gap-2">
-                {filteredProducts.map((p) => (
+                {displayedProducts.map((p) => (
                   <Link
                     href={`/products/${p.id}`}
                     onClick={() => setIsSearchOpen(false)}

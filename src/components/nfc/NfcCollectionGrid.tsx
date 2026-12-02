@@ -12,8 +12,6 @@ import {
 const NFC_CATEGORIES = [
   "All NFC",
   "Smart Tags",
-  "Desk Stands",
-  "Wearables",
   "Studio Kits",
 ];
 const PAGE_SIZE = 12;
@@ -29,6 +27,9 @@ export const NfcCollectionGrid: React.FC = () => {
     const query = searchQuery.trim().toLowerCase();
 
     const filtered = NFC_COLLECTION.filter((item) => {
+      if (item.nfcFormFactor === "stand" || item.nfcFormFactor === "band") {
+        return false;
+      }
       if (activeCategory !== "All NFC" && item.collectionTag !== activeCategory) {
         return false;
       }
@@ -90,7 +91,7 @@ export const NfcCollectionGrid: React.FC = () => {
           setSearchQuery(val);
           setVisibleLimit(PAGE_SIZE);
         }}
-        searchPlaceholder="Search 100+ NFC tags, stands, wearables..."
+        searchPlaceholder="Search NFC tags & kits..."
         categories={NFC_CATEGORIES}
         activeCategory={activeCategory}
         onCategoryChange={handleCategoryChange}

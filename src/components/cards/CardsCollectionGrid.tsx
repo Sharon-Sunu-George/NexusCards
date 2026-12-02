@@ -84,7 +84,7 @@ export const CardsCollectionGrid: React.FC = () => {
           setSearchQuery(val);
           setVisibleLimit(PAGE_SIZE);
         }}
-        searchPlaceholder="Search 100+ card concepts..."
+        searchPlaceholder="Search business cards..."
         categories={CARD_CATEGORIES}
         activeCategory={activeCategory}
         onCategoryChange={handleCategoryChange}

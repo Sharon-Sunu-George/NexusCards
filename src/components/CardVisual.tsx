@@ -96,7 +96,7 @@ export const CardVisual: React.FC<CardVisualProps> = ({
 
   const renderWaveIcon = () => (
     <svg
-      className={`w-4 h-4 ${current.accent} opacity-75`}
+      className={`${size === "hero" ? "w-5 h-5" : "w-4 h-4"} ${current.accent} opacity-80`}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -121,8 +121,9 @@ export const CardVisual: React.FC<CardVisualProps> = ({
             : `0 12px 28px -10px ${current.shadowColor}`,
       }}
     >
-      {/* Subtle surface lighting */}
+      {/* Subtle surface lighting & slow diagonal sheen */}
       <div className="absolute inset-0 pointer-events-none opacity-35 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-white/25 via-transparent to-transparent" />
+      <div className="nx-sheen pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/15 to-transparent" />
 
       {/* VARIANT 1: SIGNATURE — Minimal dark card with clean corner typography */}
       {variant === "signature" && (
@@ -131,6 +132,16 @@ export const CardVisual: React.FC<CardVisualProps> = ({
             {renderWaveIcon()}
             {renderChip()}
           </div>
+          {size === "hero" && (
+            <div className="relative z-10 my-auto">
+              <div className={`text-xs font-medium tracking-wide ${current.accent}`}>
+                Elena Vance
+              </div>
+              <div className={`text-[10px] tracking-wider opacity-70 ${current.text}`}>
+                Managing Partner
+              </div>
+            </div>
+          )}
           <div className="relative z-10 flex items-end justify-between pt-2">
             <div className="flex items-center tracking-[0.18em]">
               <span className={`font-semibold ${current.accent}`}>NEXUS</span>

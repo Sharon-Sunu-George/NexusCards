@@ -12,32 +12,50 @@ interface ProductCardProps {
   product: Product;
 }
 
+const MAX_VISIBLE_SWATCHES = 4;
+
 export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const { setActiveQuickView, addToCart } = useStore();
   const [selectedFinish, setSelectedFinish] = useState(product.defaultFinish);
 
   const isNfc = product.category === "NFC Technology";
+  const isEcosystem = product.category === "Ecosystem";
+  const visibleFinishes = product.finishes.slice(0, MAX_VISIBLE_SWATCHES);
+  const extraFinishCount = Math.max(0, product.finishes.length - MAX_VISIBLE_SWATCHES);
 
   return (
-    <article className="nx-card nx-card-hover group p-4 flex flex-col justify-between">
+    <article className="nx-card nx-card-hover group flex flex-col justify-between p-4 hover:border-nexus-red">
       <div>
-        {/* Product Image Stage */}
-        <div className="relative w-full aspect-[4/3] bg-nexus-soft rounded-nx-sm ring-1 ring-inset ring-nexus-navy/[0.04] overflow-hidden flex items-center justify-center p-4 mb-4">
+        {/* Studio Product Stage */}
+        <div className="relative mb-4 flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-nx-sm bg-nexus-soft p-4">
           <Link
             href={`/products/${product.id}`}
             aria-label={`View ${product.name}`}
-            className="w-full h-full flex items-center justify-center"
+            className="flex h-full w-full items-center justify-center"
           >
             {isNfc ? (
-              <div className="scale-[0.78] group-hover:scale-[0.83] transition-transform duration-300">
+              <div className="scale-[0.8] transition-transform duration-500 ease-[var(--nx-ease)] group-hover:scale-[0.84]">
                 <NfcTagVisual
                   size="sm"
                   formFactor={product.nfcFormFactor}
                   finish={selectedFinish}
                 />
               </div>
+            ) : isEcosystem ? (
+              <div className="relative flex w-full items-center justify-center transition-transform duration-500 ease-[var(--nx-ease)] group-hover:scale-[1.03]">
+                <div className="-mr-8 -rotate-6 scale-[0.52]">
+                  <CardVisual finish={selectedFinish} size="sm" />
+                </div>
+                <div className="z-10 -ml-4 scale-[0.56]">
+                  <NfcTagVisual
+                    size="sm"
+                    finish="Obsidian Matte"
+                    formFactor="disc"
+                  />
+                </div>
+              </div>
             ) : (
-              <div className="w-full flex items-center justify-center scale-[0.78] sm:scale-[0.74] lg:scale-[0.70] group-hover:scale-[0.76] transition-transform duration-300">
+              <div className="flex w-full items-center justify-center scale-[0.76] transition-transform duration-500 ease-[var(--nx-ease)] group-hover:scale-[0.8] sm:scale-[0.72]">
                 <CardVisual
                   finish={selectedFinish}
                   variant={product.visualVariant}
@@ -48,51 +66,33 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             )}
           </Link>
 
-          {/* Selective Signal Red Badge or Category Indicator */}
           {product.badge ? (
-            <span className="nx-pill absolute top-3 left-3 border-nexus-red/25 text-nexus-red pointer-events-none">
+            <span className="nx-pill pointer-events-none absolute left-3 top-3 border-nexus-border bg-nexus-soft text-nexus-navy">
               {product.badge}
             </span>
           ) : (
             product.collectionTag && (
-              <span className="nx-pill absolute top-3 left-3 bg-white/90 pointer-events-none">
+              <span className="nx-pill pointer-events-none absolute left-3 top-3 bg-white/90">
                 {product.collectionTag}
               </span>
             )
           )}
 
-          {/* Quick View Trigger */}
           <button
             type="button"
             onClick={() => setActiveQuickView(product, selectedFinish)}
             aria-label={`Quick view ${product.name}`}
-            className="hidden sm:flex absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-white border border-nexus-border text-nexus-navy opacity-0 group-hover:opacity-100 items-center justify-center transition-all shadow-nx-xs hover:border-nexus-navy hover:bg-nexus-bg"
+            className="absolute bottom-2.5 right-2.5 hidden items-center gap-1.5 rounded-full border border-nexus-border bg-[#F9F7F2]/95 px-2.5 py-1 text-[11px] font-medium text-nexus-navy opacity-0 shadow-nx-xs transition-all duration-150 hover:border-nexus-navy hover:bg-white group-hover:opacity-100 sm:flex"
           >
-            <Eye className="w-3.5 h-3.5" />
+            <Eye className="h-3 w-3" />
+            <span>Quick View</span>
           </button>
         </div>
 
-        {/* Name & Illustrative Price */}
-        <div className="flex items-baseline justify-between gap-2 mb-1.5">
-          <h3 className="text-sm sm:text-base font-medium tracking-tight text-nexus-navy group-hover:text-nexus-red transition-colors leading-snug">
-            <Link href={`/products/${product.id}`}>{product.name}</Link>
-          </h3>
-          <div className="text-right shrink-0">
-            <span className="text-sm font-mono font-medium tabular-nums text-nexus-charcoal">
-              ${product.price}
-            </span>
-          </div>
-        </div>
-
-        {/* Concise Description */}
-        <p className="text-xs text-nexus-muted leading-relaxed line-clamp-2 mb-3.5">
-          {product.tagline}
-        </p>
-
-        {/* Finish Swatches */}
-        <div className="flex items-center justify-between gap-2 mb-4">
-          <div className="flex items-center gap-1.5">
-            {product.finishes.map((finish) => {
+        {/* Swatches Above Title (Bellroy-style) */}
+        <div className="mb-2.5 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-0.5">
+            {visibleFinishes.map((finish) => {
               const isSelected = selectedFinish === finish.name;
               return (
                 <button
@@ -101,42 +101,62 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
                   onClick={() => setSelectedFinish(finish.name)}
                   title={finish.name}
                   aria-label={`Select ${finish.name} finish for ${product.name}`}
-                  className={`w-5 h-5 rounded-full border flex items-center justify-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nexus-navy focus-visible:ring-offset-1 ${
-                    isSelected
-                      ? "border-nexus-navy ring-1 ring-nexus-navy"
-                      : "border-nexus-border hover:border-nexus-navy/60"
-                  }`}
+                  className="-mx-1.5 flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nexus-navy sm:-mx-1 sm:h-9 sm:w-9"
                 >
                   <span
-                    className="w-3.5 h-3.5 rounded-full border border-nexus-navy/15"
-                    style={{ backgroundColor: finish.hex }}
-                  />
+                    className={`flex h-4 w-4 items-center justify-center rounded-full border transition-all ${
+                      isSelected
+                        ? "border-nexus-red ring-1 ring-nexus-red ring-offset-1"
+                        : "border-nexus-border hover:border-nexus-navy/60"
+                    }`}
+                  >
+                    <span
+                      className="h-3 w-3 rounded-full border border-black/10"
+                      style={{ backgroundColor: finish.hex }}
+                    />
+                  </span>
                 </button>
               );
             })}
+            {extraFinishCount > 0 && (
+              <Link
+                href={`/products/${product.id}`}
+                className="ml-1 text-[11px] font-medium text-nexus-muted hover:text-nexus-navy"
+              >
+                +{extraFinishCount}
+              </Link>
+            )}
           </div>
-          <span className="text-[11px] text-nexus-muted truncate">
+          <span className="truncate text-[11px] text-nexus-muted">
             {selectedFinish}
           </span>
         </div>
+
+        {/* Title & Price */}
+        <div className="mb-1 flex items-baseline justify-between gap-2">
+          <h3 className="text-sm font-semibold leading-snug tracking-tight text-nexus-navy transition-colors group-hover:text-nexus-red sm:text-base">
+            <Link href={`/products/${product.id}`}>{product.name}</Link>
+          </h3>
+          <span className="shrink-0 font-mono text-sm font-medium tabular-nums text-nexus-charcoal">
+            ${product.price}
+          </span>
+        </div>
+
+        <p className="mb-4 line-clamp-2 text-xs leading-relaxed text-nexus-muted">
+          {product.tagline}
+        </p>
       </div>
 
-      {/* Actions */}
-      <div className="pt-3 border-t border-nexus-border flex items-center gap-2">
+      {/* Single Clean Action */}
+      <div className="border-t border-nexus-border pt-3">
         <button
           type="button"
           onClick={() => addToCart(product, selectedFinish, 1)}
-          className="nx-btn nx-btn-primary flex-1 py-2.5 px-3"
+          className="nx-btn nx-btn-primary w-full px-3 py-2.5 hover:border-nexus-red hover:bg-nexus-red"
         >
-          <ShoppingBag className="w-3.5 h-3.5" />
+          <ShoppingBag className="h-3.5 w-3.5" />
           <span>Add to Bag</span>
         </button>
-        <Link
-          href={`/products/${product.id}`}
-          className="nx-btn nx-btn-secondary bg-nexus-bg py-2.5 px-3"
-        >
-          View
-        </Link>
       </div>
     </article>
   );

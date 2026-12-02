@@ -65,13 +65,15 @@ export const ProductQuickViewModal: React.FC = () => {
         </button>
 
         {/* Product Visual Stage (Left) */}
-        <div className="bg-nexus-navy p-8 md:p-12 flex flex-col items-center justify-center relative overflow-hidden min-h-[340px]">
-          {/* Ambient lighting effect */}
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent pointer-events-none" />
+        <div className="bg-[#EFECE6] p-8 md:p-12 flex flex-col items-center justify-center relative overflow-hidden min-h-[340px] border-b md:border-b-0 md:border-r border-[#1E1D1B]/8">
 
           {activeQuickView.category === "NFC Technology" ? (
             <div className="scale-110 sm:scale-125 transition-transform">
-              <NfcTagVisual size="lg" />
+              <NfcTagVisual
+                size="lg"
+                formFactor={activeQuickView.nfcFormFactor}
+                finish={selectedFinish || activeQuickView.defaultFinish}
+              />
             </div>
           ) : (
             <div className="w-full max-w-[320px] sm:max-w-[360px] transition-transform duration-500">
@@ -86,8 +88,8 @@ export const ProductQuickViewModal: React.FC = () => {
           )}
 
           {/* Finish badge indicator */}
-          <div className="mt-8 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-mono text-white/80">
-            Concept Preview: {selectedFinish || activeQuickView.defaultFinish}
+          <div className="mt-8 px-3 py-1 rounded-full bg-[#F9F7F2] border border-[#1E1D1B]/10 text-[11px] font-mono text-[#1E1D1B]">
+            {selectedFinish || activeQuickView.defaultFinish}
           </div>
         </div>
 

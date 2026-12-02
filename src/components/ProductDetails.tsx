@@ -42,10 +42,14 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
         </Link>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-start">
-          <div className="relative min-h-[360px] sm:min-h-[480px] bg-nexus-navy rounded-3xl border border-nexus-navy-deep flex items-center justify-center overflow-hidden p-8 sm:p-12 shadow-nx-md">
+          <div className="relative min-h-[360px] sm:min-h-[480px] bg-nexus-soft rounded-nx-lg border border-nexus-border flex items-center justify-center overflow-hidden p-8 sm:p-12">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent pointer-events-none" />
             {product.category === "NFC Technology" ? (
-              <NfcTagVisual size="lg" />
+              <NfcTagVisual
+                size="lg"
+                formFactor={product.nfcFormFactor}
+                finish={selectedFinish}
+              />
             ) : (
               <div className="w-full max-w-[440px]">
                 <CardVisual
@@ -58,7 +62,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
               </div>
             )}
             <span className="absolute bottom-5 left-5 px-3 py-1 rounded-full bg-nexus-navy/70 backdrop-blur-md border border-white/15 text-[10px] font-mono text-white/80">
-              Concept preview
+              {selectedFinish}
             </span>
           </div>
 
@@ -85,14 +89,14 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
                 ${product.price} {product.currency}
               </p>
               <p className="text-xs text-nexus-muted mt-1">
-                Illustrative prototype pricing
+                {product.material}
               </p>
             </div>
 
             <div className="border-t border-nexus-border pt-6">
               <div className="flex items-baseline justify-between gap-3 mb-3">
                 <h2 className="text-sm font-medium tracking-tight text-nexus-navy">
-                  Conceptual finish options
+                  Finish
                 </h2>
                 <span className="text-xs text-nexus-muted">{selectedFinish}</span>
               </div>
@@ -154,10 +158,19 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
                   <span>Add to Bag</span>
                 </button>
               </div>
-              <p className="text-[11px] text-nexus-muted leading-relaxed mt-4">
-                Product details and finish options are conceptual and subject
-                to confirmation.
-              </p>
+              <dl className="mt-6 border-t border-nexus-border pt-5 space-y-2.5">
+                {product.specs.map((spec) => (
+                  <div
+                    key={spec.label}
+                    className="flex items-baseline justify-between gap-4 text-xs"
+                  >
+                    <dt className="text-nexus-muted">{spec.label}</dt>
+                    <dd className="font-mono font-medium text-nexus-navy text-right">
+                      {spec.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </section>
         </div>

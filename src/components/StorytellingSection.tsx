@@ -2,7 +2,6 @@
 
 import React from "react";
 import { CardVisual } from "./CardVisual";
-import { Sparkles, Radio, CheckCircle2 } from "lucide-react";
 
 export const StorytellingSection: React.FC = () => {
   const principles = [
@@ -10,104 +9,72 @@ export const StorytellingSection: React.FC = () => {
       num: "01",
       title: "Thoughtful Design",
       desc: "Products presented with attention to form and detail.",
-      icon: Sparkles,
     },
     {
       num: "02",
       title: "Modern Connectivity",
       desc: "Exploring the possibilities of NFC technology.",
-      icon: Radio,
     },
     {
       num: "03",
       title: "Everyday Utility",
       desc: "Technology designed to have a practical place in everyday life.",
-      icon: CheckCircle2,
     },
   ];
 
   return (
-    <section id="story" className="py-24 md:py-32 border-b border-nexus-border bg-nexus-bg">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <section id="story" className="bg-white py-20 md:py-28">
+      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
         {/* Editorial Heading Block */}
-        <div className="max-w-3xl mb-16 md:mb-24">
-          <div className="inline-flex items-center gap-2 mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-nexus-red" />
-            <span className="nx-eyebrow">Design &amp; Architecture</span>
+        <div className="mb-12 max-w-2xl md:mb-16">
+          <div className="mb-3 inline-flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-nexus-red" />
+            <span className="nx-eyebrow">Design</span>
           </div>
-          <h2 className="nx-display text-3xl sm:text-4xl lg:text-5xl font-medium text-nexus-navy mb-6">
+          <h2 className="nx-display mb-4 text-3xl font-medium text-nexus-navy sm:text-4xl lg:text-5xl">
             More than just a card.
           </h2>
-          <p className="text-base sm:text-lg text-nexus-muted font-normal leading-relaxed text-pretty">
-            Thoughtful design meets modern connectivity. Discover products that bring
-            together physical identity and digital interaction.
+          <p className="max-w-xl text-base font-normal leading-relaxed text-nexus-navy/75 text-pretty sm:text-lg">
+            Thoughtful design meets modern connectivity. Discover products that
+            bring together physical identity and digital interaction.
           </p>
         </div>
 
-        {/* Storytelling Grid: Visual Close-Up & Principles */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left: Studio Product Macro Anatomy */}
-          <div className="lg:col-span-7 bg-nexus-navy border border-nexus-navy rounded-3xl p-8 sm:p-12 relative overflow-hidden flex flex-col items-center justify-center min-h-[420px] shadow-nx-md">
-            {/* Ambient Lighting & Blueprint Lines */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(229,57,53,0.10),_transparent_60%)] pointer-events-none" />
-            <div className="absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
-
-            {/* Premium Card Macro Render */}
-            <div className="relative z-10 w-full max-w-[440px] transform -rotate-1 hover:rotate-0 transition-transform duration-700">
-              <CardVisual finish="Brushed Silver" size="hero" elevation="high" />
-            </div>
-
-            {/* Design Detail Overlays */}
-            <div className="relative z-10 w-full mt-8 grid grid-cols-2 sm:grid-cols-3 gap-4 pt-6 border-t border-white/10 text-white/55">
-              <div>
-                <span className="text-[10px] font-mono uppercase tracking-widest text-white/55 block">
-                  Surface
-                </span>
-                <span className="text-xs text-white/90 font-medium">
-                  Matte &amp; Brushed
-                </span>
-              </div>
-              <div>
-                <span className="text-[10px] font-mono uppercase tracking-widest text-white/55 block">
-                  Interaction
-                </span>
-                <span className="text-xs text-white/90 font-medium">
-                  Contactless Tap
-                </span>
-              </div>
-              <div className="col-span-2 sm:col-span-1">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-white/55 block">
-                  Purpose
-                </span>
-                <span className="text-xs text-white/90 font-medium">
-                  Everyday Identity
-                </span>
-              </div>
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-16">
+          {/* Left: navy product study with red ring */}
+          <div className="relative flex min-h-[420px] items-center justify-center overflow-hidden rounded-[32px] bg-nexus-navy p-6 shadow-nx-md sm:p-10 lg:col-span-7">
+            <div className="pointer-events-none absolute h-[300px] w-[300px] rounded-full border-[20px] border-nexus-red sm:h-[440px] sm:w-[440px] sm:border-[24px]" />
+            <div className="relative z-10 w-full max-w-[320px] -rotate-1 transform transition-transform duration-700 hover:rotate-0 sm:max-w-[360px]">
+              <CardVisual
+                finish="Brushed Silver"
+                size="hero"
+                elevation="high"
+              />
             </div>
           </div>
 
-          {/* Right: Three Brand Principles */}
-          <div className="lg:col-span-5 flex flex-col justify-center space-y-8">
-            {principles.map((item) => (
-              <div
-                key={item.num}
-                className="nx-card group p-6 rounded-2xl hover:border-nexus-navy hover:shadow-nx-sm"
-              >
-                <div className="flex items-start gap-4">
-                  <span className="text-sm font-mono font-medium tabular-nums text-nexus-red pt-0.5">
+          {/* Right: open principles list */}
+          <div className="lg:col-span-5">
+            <div className="divide-y divide-nexus-soft">
+              {principles.map((item) => (
+                <div
+                  key={item.num}
+                  className="flex gap-5 py-7 first:pt-0 last:pb-0"
+                >
+                  <span className="font-mono text-sm font-medium tabular-nums text-nexus-red">
                     {item.num}
                   </span>
                   <div>
-                    <h3 className="text-lg font-medium tracking-tight text-nexus-navy mb-2 flex items-center gap-2">
-                      <span>{item.title}</span>
+                    <h3 className="mb-2 text-lg font-medium tracking-tight text-nexus-navy sm:text-xl">
+                      {item.title}
                     </h3>
-                    <p className="text-sm text-nexus-muted leading-relaxed">
+                    <p className="text-sm leading-relaxed text-nexus-navy/70">
                       {item.desc}
                     </p>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>
