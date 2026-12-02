@@ -9,10 +9,10 @@ import { Search, ShoppingBag, Menu, X, ArrowUpRight } from "lucide-react";
 export const Navbar: React.FC = () => {
   const { cartCount, setIsCartOpen, setIsSearchOpen } = useStore();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const pathname = usePathname();
   const [hidden, setHidden] = useState(false);
   const lastScrollY = useRef(0);
   const ticking = useRef(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -36,28 +36,20 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => {
-    lastScrollY.current = window.scrollY;
-    const frame = window.requestAnimationFrame(() => setHidden(false));
-    return () => window.cancelAnimationFrame(frame);
-  }, [pathname]);
-
   const headerHidden = hidden && !mobileMenuOpen;
-
-  const isHome = pathname === "/";
 
   const navLinks = [
     { label: "Home", href: "/", activeMatch: "/" },
-    { label: "Cards", href: isHome ? "#cards" : "/cards", activeMatch: "/cards" },
-    { label: "NFC", href: isHome ? "#nfc" : "/nfc", activeMatch: "/nfc" },
-    { label: "About", href: "/#story", activeMatch: null },
+    { label: "Cards", href: "/cards", activeMatch: "/cards" },
+    { label: "NFC", href: "/nfc", activeMatch: "/nfc" },
+    { label: "How It Works", href: "/#story", activeMatch: null },
   ];
 
   return (
     <>
       <header
-        className={`sticky top-0 z-40 w-full bg-nexus-bg/95 supports-[backdrop-filter]:bg-nexus-bg/80 backdrop-blur-md border-b border-nexus-border transition-transform duration-300 ease-in-out ${
-          headerHidden ? "-translate-y-full" : "translate-y-0"
+        className={`sticky top-0 z-40 w-full bg-nexus-bg/95 supports-[backdrop-filter]:bg-nexus-bg/85 backdrop-blur-md border-b border-nexus-border transition-[transform,opacity] duration-[250ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
+          headerHidden ? "-translate-y-full opacity-0" : "translate-y-0 opacity-100"
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 h-20 flex items-center justify-between">

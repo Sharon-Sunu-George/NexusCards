@@ -1,129 +1,223 @@
 "use client";
 
 import React, { useState } from "react";
-import { LegacyCardVisual } from "./LegacyCardVisual";
-import { NfcTagVisual } from "./NfcTagVisual";
-import { ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, QrCode, RefreshCw, Smartphone, Wifi, Zap } from "lucide-react";
+import CardFlip from "@/components/kokonutui/card-flip";
+
+const HEADLINE_WORDS = ["Physical", "cards", "and", "NFC,", "built", "for"];
+
+const MARQUEE_ITEMS = [
+  "Space Black",
+  "Brushed Silver",
+  "Midnight Navy",
+  "Obsidian Matte",
+  "NFC Discs",
+];
 
 export const Hero: React.FC = () => {
-  const [activeFinish, setActiveFinish] = useState<string>("Space Black");
+  const [sheen, setSheen] = useState({ x: 50, y: 30, active: false });
 
-  const finishes = [
-    { label: "Space Black", color: "#19191B" },
-    { label: "Brushed Silver", color: "#7E8287" },
-    { label: "Matte Gold", color: "#B89B6A" },
-  ];
+  const handleStageMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setSheen({
+      x: ((e.clientX - rect.left) / rect.width) * 100,
+      y: ((e.clientY - rect.top) / rect.height) * 100,
+      active: true,
+    });
+  };
 
   return (
-    <section
-      id="hero"
-      className="relative pt-12 pb-24 md:pt-20 md:pb-32 overflow-hidden border-b border-nexus-border"
-    >
-      {/* Subtle Studio Background Vignette */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-[radial-gradient(circle_at_center,_rgba(24,43,73,0.05),_transparent_70%)] pointer-events-none" />
+    <>
+      <section
+        id="hero"
+        className="flex min-h-[calc(100svh-5rem-2.5rem)] flex-col justify-between bg-nexus-bg pt-6 pb-5 sm:pt-8 sm:pb-6 lg:pt-8"
+      >
+        <div className="mx-auto my-auto w-full max-w-7xl px-6 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            {/* Left 5 cols: Larger Editorial Headline & CTAs */}
+            <div className="nx-scroll-headline lg:col-span-5">
+              <p className="mb-3 font-mono text-xs uppercase tracking-widest text-nexus-red">
+                Business Cards &amp; NFC Hardware
+              </p>
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Column: Typography & Intent */}
-          <div className="lg:col-span-6 flex flex-col justify-center text-left">
-            {/* Minimal Brand Identifier Label */}
-            <div className="inline-flex items-center gap-2 mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-nexus-red animate-pulse" />
-              <span className="nx-eyebrow">NexusCards &bull; Cards &amp; NFC</span>
-            </div>
+              <h1 className="nx-display text-[clamp(2.25rem,4vw,3.75rem)] font-medium leading-[1.04] tracking-[-0.035em] text-nexus-navy">
+                {HEADLINE_WORDS.map((word, idx) => (
+                  <React.Fragment key={word}>
+                    <span
+                      className="nx-word-in"
+                      style={{ animationDelay: `${idx * 55}ms` }}
+                    >
+                      {word}
+                    </span>{" "}
+                  </React.Fragment>
+                ))}
+                <span className="relative inline-block whitespace-nowrap text-nexus-red">
+                  <span
+                    className="nx-word-in"
+                    style={{ animationDelay: `${HEADLINE_WORDS.length * 55}ms` }}
+                  >
+                    one-tap sharing.
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="nx-underline-draw absolute -bottom-1 left-0 h-[2px] w-full bg-nexus-red"
+                  />
+                </span>
+              </h1>
 
-            {/* Main Headline */}
-            <h1 className="nx-display text-4xl sm:text-5xl lg:text-6xl font-medium text-nexus-navy leading-[1.05] mb-6">
-              Make Every Connection Count.
-            </h1>
+              <div className="nx-fade-up">
+                <p className="mt-5 max-w-md text-base leading-relaxed text-nexus-charcoal/80">
+                  Hand over brushed metal or matte polymer. One tap opens your
+                  contact card, portfolio, or studio links on iOS and Android.
+                </p>
 
-            {/* Supporting Text */}
-            <p className="text-base sm:text-lg text-nexus-muted font-normal leading-relaxed max-w-xl mb-10 text-pretty">
-              Discover thoughtfully designed cards and smart NFC technology, built
-              for the way we connect today.
-            </p>
-
-            {/* CTAs */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-12">
-              <a
-                href="#cards"
-                className="nx-btn nx-btn-primary px-7 py-4 group"
-              >
-                <span>Explore Cards</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </a>
-
-              <a href="#nfc" className="nx-btn nx-btn-secondary px-7 py-4">
-                <span>Explore NFC</span>
-              </a>
-            </div>
-
-            {/* Micro Details / Design Highlights */}
-            <div className="pt-8 border-t border-nexus-border flex flex-wrap items-center gap-6 text-xs text-nexus-muted">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-nexus-navy" />
-                <span>Tactile Finishes &amp; Minimalist Form</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-nexus-red" />
-                <span>Thoughtful Contactless Design</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: Studio-Lit Product Hero Composition */}
-          <div className="lg:col-span-6 flex flex-col items-center justify-center">
-            <div className="relative w-full max-w-lg aspect-[1.15/1] flex items-center justify-center">
-              {/* Studio soft shadow base */}
-              <div className="absolute -bottom-6 w-3/4 h-12 bg-nexus-navy/15 blur-2xl rounded-full pointer-events-none" />
-
-              {/* Secondary Element: Floating Companion NFC Smart Puck */}
-              <div className="absolute -bottom-4 -left-2 sm:left-4 z-20">
-                <div className="transform -rotate-6 hover:rotate-0 transition-transform duration-500">
-                  <NfcTagVisual size="sm" />
+                <div className="mt-7 flex flex-wrap items-center gap-4">
+                  <Link
+                    href="/cards"
+                    className="nx-btn nx-btn-accent group px-6 py-3.5 text-xs"
+                  >
+                    <span>Shop Business Cards</span>
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                  <Link
+                    href="/nfc"
+                    className="nx-btn border border-nexus-navy bg-transparent px-6 py-3.5 text-xs text-nexus-navy hover:bg-nexus-navy hover:text-nexus-bg"
+                  >
+                    <span>Explore NFC Chips</span>
+                  </Link>
                 </div>
               </div>
-
-              {/* Primary Element: Tangible Nexus Metallic Card in 3D perspective */}
-              <div className="relative z-10 w-full max-w-[420px] transition-transform duration-700 transform hover:scale-[1.02]">
-                <LegacyCardVisual
-                  finish={activeFinish}
-                  size="hero"
-                  elevation="high"
-                />
-              </div>
-
-              {/* Subtle NFC signal aura */}
-              <div className="absolute -top-6 -right-6 w-32 h-32 rounded-full border border-nexus-navy/15 pointer-events-none" />
-              <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full border border-nexus-red/10 pointer-events-none" />
             </div>
 
-            {/* Hero Interactive Finish Selector */}
-            <div className="mt-8 flex flex-wrap justify-center items-center gap-2 sm:gap-3 bg-white border border-nexus-border rounded-full px-4 py-2 shadow-nx-sm">
-              <span className="nx-eyebrow pr-1">Concept Finish:</span>
-              {finishes.map((f) => (
-                <button
-                  key={f.label}
-                  type="button"
-                  aria-pressed={activeFinish === f.label}
-                  onClick={() => setActiveFinish(f.label)}
-                  className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-all ${
-                    activeFinish === f.label
-                      ? "bg-nexus-navy text-white shadow-nx-xs"
-                      : "text-nexus-muted hover:text-nexus-navy hover:bg-nexus-bg"
-                  }`}
-                >
-                  <span
-                    className="w-2.5 h-2.5 rounded-full border border-nexus-navy/20"
-                    style={{ backgroundColor: f.color }}
-                  />
-                  <span>{f.label}</span>
-                </button>
-              ))}
+            {/* Right 7 cols: Stone Architectural Stage + CardFlip */}
+            <div className="lg:col-span-7 lg:pl-4">
+              <div
+                onMouseMove={handleStageMove}
+                onMouseLeave={() => setSheen((s) => ({ ...s, active: false }))}
+                className="ml-auto flex w-full max-w-[560px] flex-col items-center justify-center rounded-2xl border border-[rgba(30,29,27,0.08)] bg-[#EFECE6] p-6 sm:p-10 lg:p-12"
+              >
+                <CardFlip
+                  axis="y"
+                  defaultFlipped={false}
+                  className="aspect-[1.586/1] w-full max-w-[420px]"
+                  front={
+                    <div className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-xl border border-white/15 bg-[#1E1D1B] p-6 text-[#F9F7F2] shadow-sm">
+                      {/* Inset hairline border & cursor-reactive matte sheen */}
+                      <div className="pointer-events-none absolute inset-[6px] rounded-[9px] border border-white/10" />
+                      <div
+                        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+                        style={{
+                          opacity: sheen.active ? 1 : 0.35,
+                          background: `radial-gradient(circle at ${sheen.x}% ${sheen.y}%, rgba(255,255,255,0.12), transparent 55%)`,
+                        }}
+                      />
+
+                      <div className="relative z-10 flex items-start justify-between">
+                        <div className="flex items-center gap-3">
+                          {/* Brushed metallic hardware chip */}
+                          <div className="grid h-7 w-9 grid-cols-2 grid-rows-3 gap-[1px] rounded-[4px] border border-white/25 bg-gradient-to-br from-zinc-300/80 to-zinc-500/80 p-[2px]">
+                            <div className="border border-black/20" />
+                            <div className="border border-black/20" />
+                            <div className="border border-black/20" />
+                            <div className="border border-black/20" />
+                            <div className="border border-black/20" />
+                            <div className="border border-black/20" />
+                          </div>
+                          <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#F9F7F2]">
+                            NEXUS
+                          </span>
+                        </div>
+                        <Wifi className="h-5 w-5 rotate-90 text-[#B8502D]" />
+                      </div>
+
+                      <div className="relative z-10 flex items-end justify-between gap-2">
+                        <div>
+                          <div className="text-xs font-medium tracking-wide text-[#F9F7F2]">
+                            Elena Vance
+                          </div>
+                          <div className="text-[10px] tracking-wider text-[#F9F7F2]/60">
+                            Managing Partner
+                          </div>
+                        </div>
+                        <span className="font-mono text-[9px] uppercase tracking-widest text-[#F9F7F2]/45">
+                          NTAG216 · STAINLESS / MATTE
+                        </span>
+                      </div>
+                    </div>
+                  }
+                  back={
+                    <div className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-xl border border-white/15 bg-[#1E1D1B] p-6 text-[#F9F7F2] shadow-sm">
+                      <div className="pointer-events-none absolute inset-[6px] rounded-[9px] border border-white/10" />
+
+                      <div className="relative z-10 flex items-center justify-between">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F9F7F2]/55">
+                          TAP OR SCAN TO CONNECT
+                        </span>
+                        <Wifi className="h-4 w-4 rotate-90 text-[#B8502D]" />
+                      </div>
+
+                      <div className="relative z-10 flex items-end justify-between">
+                        <span className="font-mono text-xs tracking-wide text-[#F9F7F2]/80">
+                          nexuscards.co/elena
+                        </span>
+                        <div className="rounded-md border border-white/15 bg-white/[0.06] p-2">
+                          <QrCode className="h-10 w-10 text-[#F9F7F2]/85" strokeWidth={1.5} />
+                        </div>
+                      </div>
+                    </div>
+                  }
+                />
+
+                <p className="mt-5 text-center font-mono text-[11px] text-[#736E66]">
+                  Click or drag card to flip · Physical &amp; Digital Preview
+                </p>
+              </div>
             </div>
           </div>
         </div>
+
+        {/* Readable 3-Column Benefits Strip */}
+        <div className="mx-auto mt-6 w-full max-w-7xl border-t border-nexus-border px-6 pt-4 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 gap-3 text-sm text-nexus-charcoal sm:grid-cols-3 sm:gap-6">
+            <div className="flex items-center gap-2">
+              <Smartphone className="h-4 w-4 shrink-0 text-nexus-red" />
+              <span>Works on iPhone &amp; Android</span>
+            </div>
+            <div className="flex items-center gap-2 sm:justify-center">
+              <Zap className="h-4 w-4 shrink-0 text-nexus-red" />
+              <span>No app needed</span>
+            </div>
+            <div className="flex items-center gap-2 sm:justify-end">
+              <RefreshCw className="h-4 w-4 shrink-0 text-nexus-red" />
+              <span>Update links anytime</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Thin Charcoal Marquee Band */}
+      <div className="nx-marquee-wrap overflow-hidden bg-nexus-navy py-2.5 text-nexus-bg">
+        <div className="nx-marquee-track">
+          {[0, 1].map((dup) => (
+            <div
+              key={dup}
+              aria-hidden={dup === 1}
+              className="flex shrink-0 items-center gap-6 pr-6 font-mono text-xs uppercase tracking-widest"
+            >
+              {MARQUEE_ITEMS.map((item) => (
+                <React.Fragment key={`${dup}-${item}`}>
+                  <span>{item}</span>
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 rounded-full bg-nexus-red"
+                  />
+                </React.Fragment>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
-    </section>
+    </>
   );
 };

@@ -110,9 +110,13 @@ export const Footer: React.FC = () => {
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-nexus-muted gap-4">
           <div>&copy; 2026 NexusCards. All rights reserved.</div>
           <div className="flex items-center space-x-6">
-            <span>Client Presentation Prototype</span>
+            <Link href="/cards" className="hover:text-nexus-navy transition-colors">
+              Cards
+            </Link>
             <span>&bull;</span>
-            <span>Illustrative Mockups</span>
+            <Link href="/nfc" className="hover:text-nexus-navy transition-colors">
+              NFC Hardware
+            </Link>
           </div>
         </div>
       </div>

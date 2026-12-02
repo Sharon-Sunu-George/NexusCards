@@ -84,7 +84,7 @@ export const CardsCollectionGrid: React.FC = () => {
           setSearchQuery(val);
           setVisibleLimit(PAGE_SIZE);
         }}
-        searchPlaceholder="Search 100+ card concepts..."
+        searchPlaceholder="Search business cards..."
         categories={CARD_CATEGORIES}
         activeCategory={activeCategory}
         onCategoryChange={handleCategoryChange}
@@ -118,7 +118,7 @@ export const CardsCollectionGrid: React.FC = () => {
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
               {visibleItems.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}

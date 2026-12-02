@@ -12,8 +12,6 @@ import {
 const NFC_CATEGORIES = [
   "All NFC",
   "Smart Tags",
-  "Desk Stands",
-  "Wearables",
   "Studio Kits",
 ];
 const PAGE_SIZE = 12;
@@ -29,6 +27,9 @@ export const NfcCollectionGrid: React.FC = () => {
     const query = searchQuery.trim().toLowerCase();
 
     const filtered = NFC_COLLECTION.filter((item) => {
+      if (item.nfcFormFactor === "stand" || item.nfcFormFactor === "band") {
+        return false;
+      }
       if (activeCategory !== "All NFC" && item.collectionTag !== activeCategory) {
         return false;
       }
@@ -90,7 +91,7 @@ export const NfcCollectionGrid: React.FC = () => {
           setSearchQuery(val);
           setVisibleLimit(PAGE_SIZE);
         }}
-        searchPlaceholder="Search 100+ NFC tags, stands, wearables..."
+        searchPlaceholder="Search NFC tags & kits..."
         categories={NFC_CATEGORIES}
         activeCategory={activeCategory}
         onCategoryChange={handleCategoryChange}
@@ -124,7 +125,7 @@ export const NfcCollectionGrid: React.FC = () => {
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
               {visibleItems.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}

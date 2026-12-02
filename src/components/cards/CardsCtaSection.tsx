@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react";
 
 export const CardsCtaSection: React.FC = () => {
   return (
-    <section className="py-14 md:py-20 bg-nexus-bg">
+    <section className="bg-[#EFECE6] py-14 md:py-20">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>

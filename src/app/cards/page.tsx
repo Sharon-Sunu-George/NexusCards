@@ -3,7 +3,6 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CardsHero } from "@/components/cards/CardsHero";
 import { CardsCollectionGrid } from "@/components/cards/CardsCollectionGrid";
-import { CardsFeaturedBanner } from "@/components/cards/CardsFeaturedBanner";
 import { CardsCtaSection } from "@/components/cards/CardsCtaSection";
 
 export const metadata: Metadata = {
@@ -20,7 +19,6 @@ export default function CardsPage() {
       <main className="flex-1">
         <CardsHero />
         <CardsCollectionGrid />
-        <CardsFeaturedBanner />
         <CardsCtaSection />
       </main>
 
