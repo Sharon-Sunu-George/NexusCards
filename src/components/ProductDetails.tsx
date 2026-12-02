@@ -115,27 +115,28 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
         : "Back to NexusCards";
 
   return (
-    <main className="flex-1">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-8 md:py-12">
+    <main className="flex-1 pb-20 sm:pb-12">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-5 sm:py-8 md:py-12">
         <Link
           href={collectionHref}
-          className="inline-flex items-center gap-2 text-xs font-medium text-nexus-muted hover:text-nexus-navy transition-colors mb-8"
+          className="inline-flex items-center gap-2 text-xs font-medium text-nexus-muted hover:text-nexus-navy transition-colors mb-4 sm:mb-8"
         >
           <ArrowLeft className="w-4 h-4" />
           {collectionLabel}
         </Link>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-start">
-          <div className="relative min-h-[360px] sm:min-h-[480px] bg-nexus-soft rounded-nx-lg border border-nexus-border flex items-center justify-center overflow-hidden p-8 sm:p-12">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent pointer-events-none" />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-16 items-start">
+          <div className="relative max-h-[220px] sm:max-h-none sm:min-h-[480px] bg-[#EFECE6] rounded-nx-lg border border-[#1E1D1B]/10 flex items-center justify-center overflow-hidden py-4 px-4 sm:p-10">
             {product.category === "NFC Technology" ? (
-              <NfcTagVisual
-                size="lg"
-                formFactor={product.nfcFormFactor}
-                finish={selectedFinish}
-              />
+              <div className="scale-[0.78] sm:scale-100">
+                <NfcTagVisual
+                  size="lg"
+                  formFactor={product.nfcFormFactor}
+                  finish={selectedFinish}
+                />
+              </div>
             ) : (
-              <div className="w-full max-w-[440px]">
+              <div className="w-full max-w-[270px] sm:max-w-[440px]">
                 <CardVisual
                   finish={selectedFinish}
                   variant={product.visualVariant}
@@ -145,12 +146,12 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
                 />
               </div>
             )}
-            <span className="absolute bottom-5 left-5 px-3 py-1 rounded-full bg-nexus-navy/70 backdrop-blur-md border border-white/15 text-[10px] font-mono text-white/80">
+            <span className="absolute bottom-3 left-3 sm:bottom-5 sm:left-5 px-3 py-1 rounded-full bg-[#F9F7F2]/90 border border-[#1E1D1B]/10 text-[10px] font-mono text-[#1E1D1B]">
               {selectedFinish}
             </span>
           </div>
 
-          <section className="py-2 lg:py-8">
+          <section className="space-y-3.5 sm:space-y-6 py-1 lg:py-8">
             <div className="flex items-center gap-2 mb-3">
               <span className="nx-eyebrow text-nexus-navy font-semibold">
                 {product.category}
@@ -207,9 +208,9 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
               </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-nexus-border">
-              <div className="flex flex-col sm:flex-row gap-3">
-                <div className="nx-input flex items-center justify-between h-12 px-2">
+            <div className="pt-4 sm:pt-6 border-t border-nexus-border">
+              <div className="flex flex-col gap-3">
+                <div className="nx-input flex items-center justify-between h-11 sm:h-12 px-2 w-full sm:w-36">
                   <button
                     type="button"
                     onClick={() =>
@@ -233,23 +234,25 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
                   </button>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => addToCart(product, selectedFinish, quantity)}
-                  className="nx-btn flex-1 h-12 border border-[#1E1D1B] bg-transparent text-[#1E1D1B] hover:bg-[#1E1D1B] hover:text-[#F9F7F2]"
-                >
-                  <ShoppingBag className="w-4 h-4" />
-                  <span>Add to Bag</span>
-                </button>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => addToCart(product, selectedFinish, quantity)}
+                    className="nx-btn h-12 border border-[#1E1D1B] bg-transparent text-[#1E1D1B] hover:bg-[#1E1D1B] hover:text-[#F9F7F2]"
+                  >
+                    <ShoppingBag className="w-4 h-4" />
+                    <span>Add to Bag</span>
+                  </button>
 
-                <button
-                  type="button"
-                  onClick={handleBuyNow}
-                  className="nx-btn flex-1 h-12 border border-[#B8502D] bg-[#B8502D] text-[#F9F7F2] hover:border-[#9B4123] hover:bg-[#9B4123]"
-                >
-                  <span>Buy Now</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+                  <button
+                    type="button"
+                    onClick={handleBuyNow}
+                    className="nx-btn h-12 border border-[#B8502D] bg-[#B8502D] text-[#F9F7F2] hover:border-[#9B4123] hover:bg-[#9B4123]"
+                  >
+                    <span>Buy Now</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
               <dl className="mt-6 border-t border-nexus-border pt-5 space-y-2.5">
                 {product.specs.map((spec) => (
@@ -430,6 +433,27 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
             </div>
           </div>
         </section>
+      </div>
+
+      {/* Minimal Sticky Mobile Bottom Bar */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#1E1D1B]/10 bg-[#F9F7F2]/95 px-4 py-3 backdrop-blur-md sm:hidden">
+        <div className="grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onClick={() => addToCart(product, selectedFinish, quantity)}
+            className="nx-btn h-11 border border-[#1E1D1B] bg-transparent text-[#1E1D1B]"
+          >
+            <ShoppingBag className="w-3.5 h-3.5" />
+            <span>Add to Bag</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleBuyNow}
+            className="nx-btn h-11 border border-[#B8502D] bg-[#B8502D] text-[#F9F7F2]"
+          >
+            <span>Buy Now · ${product.price * quantity}</span>
+          </button>
+        </div>
       </div>
     </main>
   );

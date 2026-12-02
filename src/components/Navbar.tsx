@@ -50,65 +50,58 @@ export const Navbar: React.FC = () => {
 
   return (
     <>
-      {/* Persistent Top-Left Geometric SVG Logo Anchor */}
-      <Link
-        href="/"
-        aria-label="NexusCards Home"
-        className={`fixed left-6 top-5 z-50 flex items-center gap-2.5 select-none transition-all duration-200 sm:left-8 lg:left-12 ${
-          scrolled || headerHidden
-            ? "rounded-full border border-[#1E1D1B]/10 bg-[#F9F7F2]/85 px-3.5 py-1.5 shadow-nx-xs backdrop-blur-md"
-            : "py-1"
-        }`}
-      >
-        <svg
-          width="24"
-          height="18"
-          viewBox="0 0 24 18"
-          fill="none"
-          aria-hidden="true"
-          className="shrink-0"
-        >
-          <rect
-            x="1"
-            y="1"
-            width="22"
-            height="16"
-            rx="3"
-            stroke="#1E1D1B"
-            strokeWidth="1.6"
-          />
-          <path
-            d="M14.5 6.5a3.5 3.5 0 0 1 0 5"
-            stroke="#B8502D"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-          <path
-            d="M17 4.5a6.5 6.5 0 0 1 0 9"
-            stroke="#B8502D"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-          <circle cx="7" cy="9" r="1.5" fill="#1E1D1B" />
-        </svg>
-        <span className="flex items-center">
-          <span className="text-base sm:text-lg font-bold tracking-[0.16em] text-[#1E1D1B]">
-            NEXUS
-          </span>
-          <span className="ml-1 text-base sm:text-lg font-light tracking-[0.22em] text-[#736E66]">
-            CARDS
-          </span>
-        </span>
-      </Link>
-
       <header
         className={`sticky top-0 z-40 w-full bg-nexus-bg/95 supports-[backdrop-filter]:bg-nexus-bg/85 backdrop-blur-md border-b border-nexus-border transition-[transform,opacity] duration-[250ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
           headerHidden ? "-translate-y-full opacity-0" : "translate-y-0 opacity-100"
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
-          {/* Spacer for persistent fixed logo */}
-          <div className="w-40 sm:w-44" aria-hidden="true" />
+          {/* Left: Geometric SVG Logo + NEXUS CARDS */}
+          <Link
+            href="/"
+            aria-label="NexusCards Home"
+            className="flex items-center gap-2.5 select-none"
+          >
+            <svg
+              width="24"
+              height="18"
+              viewBox="0 0 24 18"
+              fill="none"
+              aria-hidden="true"
+              className="shrink-0"
+            >
+              <rect
+                x="1"
+                y="1"
+                width="22"
+                height="16"
+                rx="3"
+                stroke="#1E1D1B"
+                strokeWidth="1.6"
+              />
+              <path
+                d="M14.5 6.5a3.5 3.5 0 0 1 0 5"
+                stroke="#B8502D"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+              <path
+                d="M17 4.5a6.5 6.5 0 0 1 0 9"
+                stroke="#B8502D"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+              <circle cx="7" cy="9" r="1.5" fill="#1E1D1B" />
+            </svg>
+            <span className="flex items-center">
+              <span className="text-base sm:text-lg font-bold tracking-[0.16em] text-[#1E1D1B]">
+                NEXUS
+              </span>
+              <span className="ml-1 text-base sm:text-lg font-light tracking-[0.22em] text-[#736E66]">
+                CARDS
+              </span>
+            </span>
+          </Link>
 
           {/* Center: Editorial Nav Links (Desktop) */}
           <nav className="hidden md:flex items-center space-x-9">

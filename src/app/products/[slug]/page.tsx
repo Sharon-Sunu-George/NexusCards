@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -14,7 +15,7 @@ export function generateStaticParams() {
   return ALL_CATALOG_PRODUCTS.map((product) => ({ slug: product.id }));
 }
 
-export default async function ProductPage({
+async function ProductContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -26,10 +27,26 @@ export default async function ProductPage({
     notFound();
   }
 
+  return <ProductDetails key={product.id} product={product} />;
+}
+
+export default function ProductPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   return (
     <div className="min-h-screen flex flex-col bg-nexus-bg text-nexus-charcoal">
       <Navbar />
-      <ProductDetails key={product.id} product={product} />
+      <Suspense
+        fallback={
+          <main className="flex-1 mx-auto w-full max-w-7xl px-6 py-12 sm:px-8 lg:px-12">
+            <div className="h-[320px] rounded-nx-lg bg-[#EFECE6] animate-pulse" />
+          </main>
+        }
+      >
+        <ProductContent params={params} />
+      </Suspense>
       <Footer />
     </div>
   );
