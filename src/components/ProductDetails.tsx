@@ -7,8 +7,6 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
-  Minus,
-  Plus,
   ShoppingBag,
   Star,
 } from "lucide-react";
@@ -16,6 +14,7 @@ import { Product } from "@/data/products";
 import { useStore } from "@/context/StoreContext";
 import { CardVisual } from "@/components/CardVisual";
 import { NfcTagVisual } from "@/components/NfcTagVisual";
+import { Stepper } from "@/components/watermelon/stepper";
 
 interface ProductDetailsProps {
   product: Product;
@@ -192,11 +191,10 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
                     type="button"
                     onClick={() => setSelectedFinish(finish.name)}
                     aria-pressed={selectedFinish === finish.name}
-                    className={`h-10 px-3 rounded-nx-sm border text-xs font-medium flex items-center gap-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nexus-navy focus-visible:ring-offset-1 ${
-                      selectedFinish === finish.name
-                        ? "border-nexus-navy bg-white text-nexus-navy shadow-nx-xs ring-1 ring-nexus-navy"
-                        : "border-nexus-border bg-white/60 text-nexus-muted hover:border-nexus-navy/40"
-                    }`}
+                    className={`h-10 px-3 rounded-nx-sm border text-xs font-medium flex items-center gap-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nexus-navy focus-visible:ring-offset-1 ${selectedFinish === finish.name
+                      ? "border-nexus-navy bg-white text-nexus-navy shadow-nx-xs ring-1 ring-nexus-navy"
+                      : "border-nexus-border bg-white/60 text-nexus-muted hover:border-nexus-navy/40"
+                      }`}
                   >
                     <span
                       className="w-3.5 h-3.5 rounded-full border border-nexus-navy/20"
@@ -210,29 +208,12 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
 
             <div className="pt-4 sm:pt-6 border-t border-nexus-border">
               <div className="flex flex-col gap-3">
-                <div className="nx-input flex items-center justify-between h-11 sm:h-12 px-2 w-full sm:w-36">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setQuantity((current) => Math.max(1, current - 1))
-                    }
-                    aria-label="Decrease quantity"
-                    className="p-2 text-nexus-muted hover:text-nexus-navy"
-                  >
-                    <Minus className="w-4 h-4" />
-                  </button>
-                  <span className="px-3 text-sm font-mono font-medium text-nexus-navy">
-                    {quantity}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setQuantity((current) => current + 1)}
-                    aria-label="Increase quantity"
-                    className="p-2 text-nexus-muted hover:text-nexus-navy"
-                  >
-                    <Plus className="w-4 h-4" />
-                  </button>
-                </div>
+                <Stepper
+                  value={quantity}
+                  min={1}
+                  max={99}
+                  onChange={setQuantity}
+                />
 
                 <div className="grid grid-cols-2 gap-2.5">
                   <button
@@ -370,9 +351,8 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
                             className="p-0.5 text-[#B8502D]"
                           >
                             <Star
-                              className={`h-5 w-5 ${
-                                num <= revRating ? "fill-current" : "opacity-30"
-                              }`}
+                              className={`h-5 w-5 ${num <= revRating ? "fill-current" : "opacity-30"
+                                }`}
                             />
                           </button>
                         ))}

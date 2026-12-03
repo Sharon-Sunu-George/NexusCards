@@ -2,10 +2,12 @@
 
 import React from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "motion/react";
 import { useStore } from "@/context/StoreContext";
-import { X, Trash2, Plus, Minus, ArrowRight, ShoppingBag } from "lucide-react";
+import { X, Trash2, ArrowRight, ShoppingBag } from "lucide-react";
 import { CardVisual } from "./CardVisual";
 import { NfcTagVisual } from "./NfcTagVisual";
+import { Stepper } from "@/components/watermelon/stepper";
 
 export const CartDrawer: React.FC = () => {
   const {
@@ -22,18 +24,28 @@ export const CartDrawer: React.FC = () => {
     setIsCartOpen(false);
   };
 
-  if (!isCartOpen) return null;
-
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden">
-      {/* Backdrop */}
-      <div
-        className="fixed inset-0 bg-nexus-navy/40 backdrop-blur-sm transition-opacity duration-300"
-        onClick={handleClose}
-      />
+    <AnimatePresence>
+      {isCartOpen && (
+        <div className="fixed inset-0 z-50 overflow-hidden">
+          {/* Backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 bg-nexus-navy/40 backdrop-blur-sm"
+            onClick={handleClose}
+          />
 
-      <div className="fixed inset-y-0 right-0 max-w-full flex pl-6 sm:pl-10">
-        <div className="w-screen max-w-md bg-nexus-bg border-l border-nexus-border shadow-nx-lg flex flex-col justify-between">
+          <div className="fixed inset-y-0 right-0 max-w-full flex pl-6 sm:pl-10">
+            <motion.div
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", stiffness: 360, damping: 34 }}
+              className="w-screen max-w-md bg-nexus-bg border-l border-nexus-border shadow-nx-lg flex flex-col justify-between"
+            >
           {/* Header */}
           <div className="p-6 border-b border-nexus-border flex items-center justify-between bg-nexus-bg">
             <div className="flex items-center space-x-2">
@@ -75,11 +87,17 @@ export const CartDrawer: React.FC = () => {
                 </Link>
               </div>
             ) : (
-              cart.map((item) => (
-                <div
-                  key={`${item.product.id}-${item.finish}`}
-                  className="nx-card p-4 flex gap-4 hover:border-nexus-navy/30"
-                >
+              <AnimatePresence initial={false}>
+                {cart.map((item) => (
+                  <motion.div
+                    layout
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, x: 24 }}
+                    transition={{ duration: 0.2 }}
+                    key={`${item.product.id}-${item.finish}`}
+                    className="nx-card p-4 flex gap-4 hover:border-nexus-navy/30"
+                  >
                   {/* Micro Visual representation */}
                   <Link
                     href={`/products/${item.product.id}`}
@@ -126,39 +144,15 @@ export const CartDrawer: React.FC = () => {
                     </div>
 
                     <div className="flex items-center justify-between pt-2">
-                      <div className="flex items-center border border-nexus-border rounded-md bg-nexus-bg overflow-hidden">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            updateQuantity(
-                              item.product.id,
-                              item.finish,
-                              item.quantity - 1
-                            )
-                          }
-                          className="p-1.5 hover:bg-nexus-navy/5 text-nexus-muted transition-colors"
-                          aria-label="Decrease quantity"
-                        >
-                          <Minus className="w-3 h-3" />
-                        </button>
-                        <span className="px-2.5 text-xs font-mono font-medium text-nexus-navy">
-                          {item.quantity}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            updateQuantity(
-                              item.product.id,
-                              item.finish,
-                              item.quantity + 1
-                            )
-                          }
-                          className="p-1.5 hover:bg-nexus-navy/5 text-nexus-muted transition-colors"
-                          aria-label="Increase quantity"
-                        >
-                          <Plus className="w-3 h-3" />
-                        </button>
-                      </div>
+                      <Stepper
+                        size="sm"
+                        value={item.quantity}
+                        min={1}
+                        max={99}
+                        onChange={(nextQty) =>
+                          updateQuantity(item.product.id, item.finish, nextQty)
+                        }
+                      />
 
                       <button
                         type="button"
@@ -172,8 +166,9 @@ export const CartDrawer: React.FC = () => {
                       </button>
                     </div>
                   </div>
-                </div>
-              ))
+                </motion.div>
+                ))}
+              </AnimatePresence>
             )}
           </div>
 
@@ -210,8 +205,10 @@ export const CartDrawer: React.FC = () => {
               </div>
             </div>
           )}
+            </motion.div>
+          </div>
         </div>
-      </div>
-    </div>
+      )}
+    </AnimatePresence>
   );
 };

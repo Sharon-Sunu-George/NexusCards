@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable react-hooks/refs, react-hooks/immutability */
 
 /**
  * @author: @dorianbaffier

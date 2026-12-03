@@ -2,11 +2,12 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Eye, Plus } from "lucide-react";
+import { Eye } from "lucide-react";
 import { Product } from "@/data/products";
 import { useStore } from "@/context/StoreContext";
 import { CardVisual } from "@/components/CardVisual";
 import { NfcTagVisual } from "@/components/NfcTagVisual";
+import { AddToCartButton } from "@/components/kokonutui/cart-button";
 
 interface ProductCardProps {
   product: Product;
@@ -15,8 +16,21 @@ interface ProductCardProps {
 const MAX_VISIBLE_SWATCHES = 4;
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
-  const { setActiveQuickView, addToCart } = useStore();
+  const { cart, setActiveQuickView, addToCart, updateQuantity } = useStore();
   const [selectedFinish, setSelectedFinish] = useState(product.defaultFinish);
+
+  const cartItem = cart.find(
+    (item) => item.product.id === product.id && item.finish === selectedFinish
+  );
+  const currentQty = cartItem?.quantity ?? 0;
+
+  const handleQuantityChange = (nextQty: number) => {
+    if (currentQty === 0 && nextQty > 0) {
+      addToCart(product, selectedFinish, nextQty, { openCart: false });
+    } else {
+      updateQuantity(product.id, selectedFinish, nextQty);
+    }
+  };
 
   const isNfc = product.category === "NFC Technology";
   const isEcosystem = product.category === "Ecosystem";
@@ -88,14 +102,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             <span>Quick View</span>
           </button>
           <span className="h-3 w-px bg-[#1E1D1B]/15" aria-hidden="true" />
-          <button
-            type="button"
-            onClick={() => addToCart(product, selectedFinish, 1)}
-            className="flex items-center gap-1 rounded-full bg-[#1E1D1B] px-3 py-1 text-[11px] font-medium text-[#F9F7F2] transition-colors hover:bg-[#B8502D]"
-          >
-            <Plus className="h-3 w-3" />
-            <span>Add</span>
-          </button>
+          <AddToCartButton
+            quantity={currentQty}
+            max={99}
+            name={product.name}
+            label="Add"
+            onQuantityChange={handleQuantityChange}
+          />
         </div>
       </div>
 

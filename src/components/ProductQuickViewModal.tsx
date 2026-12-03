@@ -3,10 +3,12 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
 import { useStore } from "@/context/StoreContext";
 import { ArrowRight, X, Check, ShoppingBag, ShieldCheck, Zap } from "lucide-react";
 import { CardVisual } from "./CardVisual";
 import { NfcTagVisual } from "./NfcTagVisual";
+import { Stepper } from "@/components/watermelon/stepper";
 
 export const ProductQuickViewModal: React.FC = () => {
   const router = useRouter();
@@ -36,9 +38,18 @@ export const ProductQuickViewModal: React.FC = () => {
     }
   }
 
-  if (!activeQuickView) return null;
+  const handleBuyNow = () => {
+    if (!activeQuickView) return;
+    addToCart(activeQuickView, selectedFinish, quantity, {
+      openCart: false,
+      replaceQuantity: true,
+    });
+    setActiveQuickView(null);
+    router.push("/checkout");
+  };
 
   const handleAddToCart = () => {
+    if (!activeQuickView) return;
     addToCart(activeQuickView, selectedFinish, quantity, { openCart: false });
     setAddedNotice(true);
     setTimeout(() => {
@@ -48,24 +59,27 @@ export const ProductQuickViewModal: React.FC = () => {
     }, 450);
   };
 
-  const handleBuyNow = () => {
-    addToCart(activeQuickView, selectedFinish, quantity, {
-      openCart: false,
-      replaceQuantity: true,
-    });
-    setActiveQuickView(null);
-    router.push("/checkout");
-  };
-
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto p-4 sm:p-6 md:p-12 flex items-center justify-center">
-      {/* Backdrop */}
-      <div
-        className="fixed inset-0 bg-nexus-navy/50 backdrop-blur-sm transition-opacity"
-        onClick={() => setActiveQuickView(null)}
-      />
+    <AnimatePresence>
+      {activeQuickView && (
+        <div className="fixed inset-0 z-50 overflow-y-auto p-4 sm:p-6 md:p-12 flex items-center justify-center">
+          {/* Backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            className="fixed inset-0 bg-nexus-navy/50 backdrop-blur-sm"
+            onClick={() => setActiveQuickView(null)}
+          />
 
-      <div className="relative w-full max-w-4xl bg-nexus-bg border border-nexus-border rounded-3xl shadow-nx-lg overflow-hidden z-10 grid grid-cols-1 md:grid-cols-2">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 12 }}
+            transition={{ type: "spring", stiffness: 380, damping: 30 }}
+            className="relative w-full max-w-4xl bg-nexus-bg border border-nexus-border rounded-3xl shadow-nx-lg overflow-hidden z-10 grid grid-cols-1 md:grid-cols-2"
+          >
         {/* Close Button */}
         <button
           onClick={() => setActiveQuickView(null)}
@@ -195,23 +209,12 @@ export const ProductQuickViewModal: React.FC = () => {
           <div className="pt-4 border-t border-nexus-border">
             <div className="flex items-center gap-3">
               {/* Quantity */}
-              <div className="nx-input flex items-center overflow-hidden h-12 px-2">
-                <button
-                  onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="px-2 py-1 text-sm font-medium text-nexus-muted hover:text-nexus-navy"
-                >
-                  -
-                </button>
-                <span className="px-3 text-sm font-mono font-medium text-nexus-navy">
-                  {quantity}
-                </span>
-                <button
-                  onClick={() => setQuantity(quantity + 1)}
-                  className="px-2 py-1 text-sm font-medium text-nexus-muted hover:text-nexus-navy"
-                >
-                  +
-                </button>
-              </div>
+              <Stepper
+                value={quantity}
+                min={1}
+                max={99}
+                onChange={setQuantity}
+              />
 
               {/* Add to Bag CTA */}
               <button
@@ -254,7 +257,9 @@ export const ProductQuickViewModal: React.FC = () => {
             </div>
           </div>
         </div>
-      </div>
-    </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
   );
 };

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { PRODUCTS, Product } from "@/data/products";
 import { ProductCard } from "@/components/ProductCard";
 
@@ -61,37 +62,59 @@ export const FeaturedProductsSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-1.5 self-start rounded-full border border-nexus-border bg-white p-1.5 md:self-auto">
-            {["All", "Cards", "NFC"].map((tab) => (
-              <button
-                key={tab}
-                type="button"
-                onClick={() => setFilter(tab)}
-                className={`rounded-full px-4 py-1.5 text-xs font-medium transition-all ${
-                  filter === tab
-                    ? "bg-nexus-red text-white shadow-sm"
-                    : "text-nexus-muted hover:bg-nexus-navy/5 hover:text-nexus-navy"
-                }`}
-              >
-                {tab}
-              </button>
-            ))}
+          <div className="flex items-center gap-1 self-start rounded-full border border-nexus-border bg-white p-1.5 md:self-auto">
+            {["All", "Cards", "NFC"].map((tab) => {
+              const isActive = filter === tab;
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setFilter(tab)}
+                  className={`relative rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
+                    isActive
+                      ? "text-white"
+                      : "text-nexus-muted hover:text-nexus-navy"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="featured-filter-pill"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-nexus-red shadow-sm"
+                    />
+                  )}
+                  <span className="relative z-10">{tab}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredProducts.map((product: Product, idx) => (
-            <div
-              key={product.id}
-              style={{ transitionDelay: `${idx * 75}ms` }}
-              className={`transition-all duration-500 ease-out ${
-                visible ? "translate-y-0 opacity-100" : "translate-y-3.5 opacity-0"
-              }`}
-            >
-              <ProductCard product={product} />
-            </div>
-          ))}
-        </div>
+        <motion.div
+          layout
+          className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          <AnimatePresence mode="popLayout">
+            {filteredProducts.map((product: Product, idx) => (
+              <motion.div
+                layout
+                key={product.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={
+                  visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }
+                }
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{
+                  duration: 0.28,
+                  delay: visible ? idx * 0.04 : 0,
+                  ease: [0.2, 0.8, 0.2, 1],
+                }}
+              >
+                <ProductCard product={product} />
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   );

@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
 import { useStore } from "@/context/StoreContext";
 import { Search, ShoppingBag, Menu, X, ArrowUpRight } from "lucide-react";
 
@@ -147,11 +148,20 @@ export const Navbar: React.FC = () => {
               aria-label="Shopping bag"
             >
               <ShoppingBag className="w-4 h-4 text-nexus-muted group-hover:text-nexus-navy transition-colors" />
-              {cartCount > 0 && (
-                <span className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-nexus-red text-white text-[10px] font-mono font-medium tabular-nums flex items-center justify-center border border-nexus-bg shadow-nx-xs">
-                  {cartCount}
-                </span>
-              )}
+              <AnimatePresence mode="popLayout">
+                {cartCount > 0 && (
+                  <motion.span
+                    key={cartCount}
+                    initial={{ scale: 0.6, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0.6, opacity: 0 }}
+                    transition={{ type: "spring", stiffness: 450, damping: 22 }}
+                    className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-nexus-red text-white text-[10px] font-mono font-medium tabular-nums flex items-center justify-center border border-nexus-bg shadow-nx-xs"
+                  >
+                    {cartCount}
+                  </motion.span>
+                )}
+              </AnimatePresence>
             </button>
 
             <button
@@ -171,8 +181,15 @@ export const Navbar: React.FC = () => {
       </header>
 
       {/* Mobile Navigation Drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-x-0 top-20 z-40 bg-nexus-bg border-b border-nexus-border shadow-nx-lg p-6 animate-in slide-in-from-top duration-200">
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.18, ease: [0.2, 0.8, 0.2, 1] }}
+            className="md:hidden fixed inset-x-0 top-20 z-40 bg-nexus-bg border-b border-nexus-border shadow-nx-lg p-6"
+          >
           <nav className="flex flex-col space-y-4">
             {navLinks.map((link) => {
               const isActive =
@@ -203,8 +220,9 @@ export const Navbar: React.FC = () => {
               <span className="w-2 h-2 rounded-full bg-nexus-red" />
             </div>
           </nav>
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 };

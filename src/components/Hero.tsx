@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
-import { ArrowRight, QrCode, RefreshCw, Smartphone, Wifi, Zap } from "lucide-react";
+import { QrCode, RefreshCw, Smartphone, Wifi, Zap } from "lucide-react";
+import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import CardFlip from "@/components/kokonutui/card-flip";
+import TopoBackground from "@/components/kokonutui/topo-background";
+import SlideTextButton from "@/components/kokonutui/slide-text-button";
 
 const HEADLINE_WORDS = ["Physical", "cards", "and", "NFC,", "built", "for"];
 
@@ -17,14 +19,30 @@ const MARQUEE_ITEMS = [
 
 export const Hero: React.FC = () => {
   const [sheen, setSheen] = useState({ x: 50, y: 30, active: false });
+  const tiltXRaw = useMotionValue(0);
+  const tiltYRaw = useMotionValue(0);
+  const tiltX = useSpring(tiltXRaw, { stiffness: 220, damping: 24 });
+  const tiltY = useSpring(tiltYRaw, { stiffness: 220, damping: 24 });
+  const rotateX = useTransform(tiltY, [-0.5, 0.5], [6, -6]);
+  const rotateY = useTransform(tiltX, [-0.5, 0.5], [-8, 8]);
 
   const handleStageMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width;
+    const ny = (e.clientY - rect.top) / rect.height;
+    tiltXRaw.set(nx - 0.5);
+    tiltYRaw.set(ny - 0.5);
     setSheen({
-      x: ((e.clientX - rect.left) / rect.width) * 100,
-      y: ((e.clientY - rect.top) / rect.height) * 100,
+      x: nx * 100,
+      y: ny * 100,
       active: true,
     });
+  };
+
+  const handleStageLeave = () => {
+    tiltXRaw.set(0);
+    tiltYRaw.set(0);
+    setSheen((s) => ({ ...s, active: false }));
   };
 
   return (
@@ -73,19 +91,21 @@ export const Hero: React.FC = () => {
                 </p>
 
                 <div className="mt-7 flex flex-wrap items-center gap-4">
-                  <Link
+                  <SlideTextButton
                     href="/cards"
-                    className="nx-btn nx-btn-accent group px-6 py-3.5 text-xs"
-                  >
-                    <span>Shop Business Cards</span>
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </Link>
-                  <Link
+                    text="Shop Business Cards"
+                    hoverText="Shop Business Cards →"
+                    animateIn={false}
+                    className="h-11 rounded-nx bg-[#B8502D] px-6 text-xs font-medium uppercase tracking-[0.08em] text-[#F9F7F2] hover:bg-[#9B4123] md:min-w-0"
+                  />
+                  <SlideTextButton
                     href="/nfc"
-                    className="nx-btn border border-nexus-navy bg-transparent px-6 py-3.5 text-xs text-nexus-navy hover:bg-nexus-navy hover:text-nexus-bg"
-                  >
-                    <span>Explore NFC Chips</span>
-                  </Link>
+                    text="Explore NFC Chips"
+                    hoverText="Explore NFC Chips →"
+                    variant="ghost"
+                    animateIn={false}
+                    className="h-11 rounded-nx border border-[#1E1D1B] bg-transparent px-6 text-xs font-medium uppercase tracking-[0.08em] text-[#1E1D1B] hover:bg-[#1E1D1B] hover:text-[#F9F7F2] md:min-w-0"
+                  />
                 </div>
               </div>
             </div>
@@ -94,9 +114,23 @@ export const Hero: React.FC = () => {
             <div className="lg:col-span-7 lg:pl-4">
               <div
                 onMouseMove={handleStageMove}
-                onMouseLeave={() => setSheen((s) => ({ ...s, active: false }))}
-                className="ml-auto flex w-full max-w-[560px] flex-col items-center justify-center rounded-2xl border border-[rgba(30,29,27,0.08)] bg-[#EFECE6] p-6 sm:p-10 lg:p-12"
+                onMouseLeave={handleStageLeave}
+                style={{ perspective: 1000 }}
+                className="relative ml-auto flex w-full max-w-[560px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-[rgba(30,29,27,0.08)] bg-[#EFECE6] p-6 sm:p-10 lg:p-12"
               >
+                <TopoBackground
+                  className="pointer-events-none absolute inset-0 opacity-[0.22]"
+                  speed={0.12}
+                  interval={14}
+                  interactive={false}
+                >
+                  {null}
+                </TopoBackground>
+
+                <motion.div
+                  style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+                  className="relative z-10 w-full max-w-[420px]"
+                >
                 <CardFlip
                   axis="y"
                   defaultFlipped={false}
@@ -168,8 +202,9 @@ export const Hero: React.FC = () => {
                     </div>
                   }
                 />
+                </motion.div>
 
-                <p className="mt-5 text-center font-mono text-[11px] text-[#736E66]">
+                <p className="relative z-10 mt-5 text-center font-mono text-[11px] text-[#736E66]">
                   Click or drag card to flip · Physical &amp; Digital Preview
                 </p>
               </div>
