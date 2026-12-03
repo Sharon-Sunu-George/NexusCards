@@ -3,12 +3,17 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowLeft,
   ArrowRight,
   Check,
+  ChevronDown,
+  QrCode,
+  RotateCw,
   ShoppingBag,
   Star,
+  Wifi,
 } from "lucide-react";
 import { Product } from "@/data/products";
 import { useStore } from "@/context/StoreContext";
@@ -33,6 +38,8 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
   const router = useRouter();
   const [selectedFinish, setSelectedFinish] = useState(product.defaultFinish);
   const [quantity, setQuantity] = useState(1);
+  const [isFlipped, setIsFlipped] = useState(false);
+  const [openSpec, setOpenSpec] = useState<string | null>("Dimensions");
   const { addToCart } = useStore();
 
   const [reviews, setReviews] = useState<ReviewItem[]>([
@@ -126,28 +133,76 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-16 items-start">
           <div className="relative max-h-[220px] sm:max-h-none sm:min-h-[480px] bg-[#EFECE6] rounded-nx-lg border border-[#1E1D1B]/10 flex items-center justify-center overflow-hidden py-4 px-4 sm:p-10">
-            {product.category === "NFC Technology" ? (
-              <div className="scale-[0.78] sm:scale-100">
-                <NfcTagVisual
-                  size="lg"
-                  formFactor={product.nfcFormFactor}
-                  finish={selectedFinish}
-                />
-              </div>
-            ) : (
-              <div className="w-full max-w-[270px] sm:max-w-[440px]">
-                <CardVisual
-                  finish={selectedFinish}
-                  variant={product.visualVariant}
-                  size="hero"
-                  elevation="high"
-                  className="mx-auto"
-                />
-              </div>
-            )}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`${selectedFinish}-${isFlipped ? "back" : "front"}`}
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
+                className="flex w-full items-center justify-center"
+              >
+                {product.category === "NFC Technology" ? (
+                  <div className="scale-[0.78] sm:scale-100">
+                    <NfcTagVisual
+                      size="lg"
+                      formFactor={product.nfcFormFactor}
+                      finish={selectedFinish}
+                    />
+                  </div>
+                ) : isFlipped ? (
+                  <div className="w-full max-w-[270px] sm:max-w-[440px]">
+                    <div className="relative mx-auto flex aspect-[1.586/1] w-full flex-col justify-between overflow-hidden rounded-[14px] border border-white/15 bg-[#1E1D1B] p-6 text-[#F9F7F2] shadow-nx-lg">
+                      <div className="pointer-events-none absolute inset-[6px] rounded-[9px] border border-white/10" />
+                      <div className="relative z-10 flex items-center justify-between">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F9F7F2]/55">
+                          LASER-ETCHED QR FALLBACK
+                        </span>
+                        <Wifi className="h-4 w-4 rotate-90 text-[#B8502D]" />
+                      </div>
+                      <div className="relative z-10 flex items-end justify-between">
+                        <div>
+                          <div className="font-mono text-xs tracking-wide text-[#F9F7F2]/85">
+                            nexuscards.co/profile
+                          </div>
+                          <div className="mt-0.5 font-mono text-[10px] text-[#F9F7F2]/50">
+                            {selectedFinish}
+                          </div>
+                        </div>
+                        <div className="rounded-md border border-white/15 bg-white/[0.06] p-2">
+                          <QrCode className="h-10 w-10 text-[#F9F7F2]/85" strokeWidth={1.5} />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="w-full max-w-[270px] sm:max-w-[440px]">
+                    <CardVisual
+                      finish={selectedFinish}
+                      variant={product.visualVariant}
+                      size="hero"
+                      elevation="high"
+                      className="mx-auto"
+                    />
+                  </div>
+                )}
+              </motion.div>
+            </AnimatePresence>
+
             <span className="absolute bottom-3 left-3 sm:bottom-5 sm:left-5 px-3 py-1 rounded-full bg-[#F9F7F2]/90 border border-[#1E1D1B]/10 text-[10px] font-mono text-[#1E1D1B]">
               {selectedFinish}
             </span>
+
+            {product.category !== "NFC Technology" && (
+              <button
+                type="button"
+                onClick={() => setIsFlipped((prev) => !prev)}
+                className="absolute bottom-3 right-3 sm:bottom-5 sm:right-5 inline-flex items-center gap-1.5 rounded-full border border-[#1E1D1B]/12 bg-[#F9F7F2]/95 px-3 py-1 font-mono text-[10px] font-medium text-[#1E1D1B] transition-colors hover:border-[#1E1D1B]"
+              >
+                <RotateCw className="h-3 w-3 text-[#B8502D]" />
+                <span>{isFlipped ? "Front" : "Back"}</span>
+              </button>
+            )}
           </div>
 
           <section className="space-y-3.5 sm:space-y-6 py-1 lg:py-8">
@@ -235,19 +290,90 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
                   </button>
                 </div>
               </div>
-              <dl className="mt-6 border-t border-nexus-border pt-5 space-y-2.5">
-                {product.specs.map((spec) => (
-                  <div
-                    key={spec.label}
-                    className="flex items-baseline justify-between gap-4 text-xs"
-                  >
-                    <dt className="text-nexus-muted">{spec.label}</dt>
-                    <dd className="font-mono font-medium text-nexus-navy text-right">
-                      {spec.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+              <div className="mt-6 border-t border-[#1E1D1B]/10 divide-y divide-[#1E1D1B]/10">
+                {[
+                  {
+                    id: "Dimensions",
+                    title: "Dimensions",
+                    summary:
+                      product.specs.find((s) =>
+                        s.label.toLowerCase().includes("dimension")
+                      )?.value ??
+                      (product.category === "NFC Technology"
+                        ? "30mm diameter × 0.8mm profile"
+                        : "85.6 × 54.0 mm (ISO/IEC 7810 ID-1)"),
+                    detail:
+                      product.category === "NFC Technology"
+                        ? "Compact architectural footprint with 3M™ industrial adhesive or tabletop weighting."
+                        : "Standard credit-card pocket dimensions with precision-chamfered edges.",
+                  },
+                  {
+                    id: "NFC Chip",
+                    title: "NFC Chip",
+                    summary:
+                      product.specs.find((s) =>
+                        s.label.toLowerCase().includes("chip")
+                      )?.value ?? "NTAG216 · 13.56MHz",
+                    detail:
+                      "888 bytes user memory, anti-metal ferrite shielding, and instant sub-second read range.",
+                  },
+                  {
+                    id: "Compatibility",
+                    title: "Compatibility",
+                    summary: "iOS & Android · No App Required",
+                    detail:
+                      "Works natively with iPhone XS+ (background NFC) and Android devices, plus laser-etched QR fallback.",
+                  },
+                  {
+                    id: "Care & Engraving",
+                    title: "Care & Engraving",
+                    summary: product.material,
+                    detail:
+                      "Wipe clean with a dry microfiber cloth. Laser-etched marks are permanent and resistant to everyday pocket wear.",
+                  },
+                ].map((item) => {
+                  const isOpen = openSpec === item.id;
+                  return (
+                    <div key={item.id}>
+                      <button
+                        type="button"
+                        onClick={() => setOpenSpec(isOpen ? null : item.id)}
+                        aria-expanded={isOpen}
+                        className="flex w-full items-center justify-between gap-3 py-3.5 text-left"
+                      >
+                        <span className="text-xs font-medium text-[#1E1D1B]">
+                          {item.title}
+                        </span>
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono text-[11px] text-[#736E66]">
+                            {item.summary}
+                          </span>
+                          <ChevronDown
+                            className={`h-3.5 w-3.5 text-[#736E66] transition-transform duration-200 ${
+                              isOpen ? "rotate-180 text-[#B8502D]" : ""
+                            }`}
+                          />
+                        </div>
+                      </button>
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: "auto" }}
+                            exit={{ opacity: 0, height: 0 }}
+                            transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
+                            className="overflow-hidden"
+                          >
+                            <p className="pb-3.5 text-xs leading-relaxed text-[#736E66]">
+                              {item.detail}
+                            </p>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </section>
         </div>
