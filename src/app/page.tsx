@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { CategoriesSection } from "@/components/CategoriesSection";
+import { HardwareCraftSection } from "@/components/HardwareCraftSection";
 import { TapDemoSection } from "@/components/TapDemoSection";
 import { FeaturedProductsSection } from "@/components/FeaturedProductsSection";
 import { CtaSection } from "@/components/CtaSection";
@@ -14,6 +15,7 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <CategoriesSection />
+        <HardwareCraftSection />
         <TapDemoSection />
         <FeaturedProductsSection />
         <CtaSection />

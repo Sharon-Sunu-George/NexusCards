@@ -6,6 +6,7 @@ import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import CardFlip from "@/components/kokonutui/card-flip";
 import TopoBackground from "@/components/kokonutui/topo-background";
 import SlideTextButton from "@/components/kokonutui/slide-text-button";
+import { VelocityTicker } from "@/components/VelocityTicker";
 
 const HEADLINE_WORDS = ["Physical", "cards", "and", "NFC,", "built", "for"];
 
@@ -231,28 +232,8 @@ export const Hero: React.FC = () => {
         </div>
       </section>
 
-      {/* Thin Charcoal Marquee Band */}
-      <div className="nx-marquee-wrap overflow-hidden bg-nexus-navy py-2.5 text-nexus-bg">
-        <div className="nx-marquee-track">
-          {[0, 1].map((dup) => (
-            <div
-              key={dup}
-              aria-hidden={dup === 1}
-              className="flex shrink-0 items-center gap-6 pr-6 font-mono text-xs uppercase tracking-widest"
-            >
-              {MARQUEE_ITEMS.map((item) => (
-                <React.Fragment key={`${dup}-${item}`}>
-                  <span>{item}</span>
-                  <span
-                    aria-hidden="true"
-                    className="h-1.5 w-1.5 rounded-full bg-nexus-red"
-                  />
-                </React.Fragment>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
+      {/* Velocity-Reactive Charcoal Marquee Band */}
+      <VelocityTicker items={MARQUEE_ITEMS} />
     </>
   );
 };
