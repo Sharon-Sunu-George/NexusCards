@@ -234,9 +234,9 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
 
             <div className="border-t border-nexus-border pt-6">
               <div className="flex items-baseline justify-between gap-3 mb-3">
-                <h2 className="text-sm font-medium tracking-tight text-nexus-navy">
+                <p className="text-sm font-medium tracking-tight text-nexus-navy">
                   Finish
-                </h2>
+                </p>
                 <span className="text-xs text-nexus-muted">{selectedFinish}</span>
               </div>
               <div className="flex flex-wrap gap-2.5">
@@ -384,9 +384,9 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
             {/* Left Summary Panel */}
             <div className="lg:col-span-4">
               <div className="rounded-nx-lg border border-[#1E1D1B]/10 bg-[#EFECE6] p-6 sm:p-8">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-[#736E66]">
+                <h2 className="font-mono text-[10px] uppercase tracking-widest text-[#736E66]">
                   Reviews &amp; Impressions
-                </p>
+                </h2>
                 <div className="mt-3 flex items-baseline gap-2">
                   <span className="nx-display text-4xl font-medium text-[#1E1D1B]">
                     4.9

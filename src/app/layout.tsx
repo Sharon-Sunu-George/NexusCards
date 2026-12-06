@@ -1,34 +1,57 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono, Geist } from "next/font/google";
+import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { cn } from "@/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
-
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "NexusCards — Precision NFC Cards & Contactless Hardware",
+  metadataBase: new URL("https://nexuscards.vercel.app"),
+  title: {
+    default: "NexusCards — Precision NFC Business Cards & Smart Tags",
+    template: "%s",
+  },
   description:
-    "Precision-machined metal NFC cards, matte polymer editions, and smart tap hardware. Share your contact, portfolio, or studio links in one tap—no app required.",
+    "Discover premium NFC business cards and smart tags by NexusCards. Share your digital profile instantly with a single tap.",
   keywords: [
     "NFC business cards",
+    "digital business cards",
+    "NFC tags",
+    "smart networking",
     "metal NFC card",
-    "contactless business card",
-    "smart tap stand",
     "NexusCards",
   ],
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: "NexusCards",
+    title: "NexusCards — Precision NFC Business Cards & Smart Tags",
+    description:
+      "Discover premium NFC business cards and smart tags by NexusCards. Share your digital profile instantly with a single tap.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "NexusCards — Precision NFC Business Cards & Smart Tags",
+    description:
+      "Discover premium NFC business cards and smart tags by NexusCards. Share your digital profile instantly with a single tap.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
@@ -39,7 +62,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn("scroll-smooth", plusJakarta.variable, jetbrainsMono.variable, "font-sans", geist.variable)}
+      className={cn(
+        "scroll-smooth",
+        inter.variable,
+        manrope.variable,
+        "font-sans"
+      )}
     >
       <body className="min-h-screen bg-nexus-bg text-nexus-charcoal antialiased selection:bg-nexus-navy selection:text-white">
         <Providers>{children}</Providers>

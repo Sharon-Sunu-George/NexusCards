@@ -30,9 +30,9 @@ export const Footer: React.FC = () => {
 
           {/* Navigation Column */}
           <div className="md:col-span-3 space-y-3">
-            <h4 className="nx-eyebrow text-nexus-navy font-semibold">
+            <p className="nx-eyebrow text-nexus-navy font-semibold">
               Explore
-            </h4>
+            </p>
             <ul className="space-y-2.5 text-sm text-nexus-muted">
               <li>
                 <Link
@@ -71,9 +71,9 @@ export const Footer: React.FC = () => {
 
           {/* Placeholder Inquiries Column */}
           <div className="md:col-span-2 space-y-3">
-            <h4 className="nx-eyebrow text-nexus-navy font-semibold">
+            <p className="nx-eyebrow text-nexus-navy font-semibold">
               Inquiries
-            </h4>
+            </p>
             <ul className="space-y-2.5 text-sm text-nexus-muted">
               <li>
                 <span>Contact</span>
@@ -89,9 +89,9 @@ export const Footer: React.FC = () => {
 
           {/* Connect Column */}
           <div className="md:col-span-2 space-y-3">
-            <h4 className="nx-eyebrow text-nexus-navy font-semibold">
+            <p className="nx-eyebrow text-nexus-navy font-semibold">
               Connect
-            </h4>
+            </p>
             <ul className="space-y-2.5 text-sm text-nexus-muted">
               <li>
                 <span>Instagram</span>

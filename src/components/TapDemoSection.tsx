@@ -270,9 +270,9 @@ export const TapDemoSection: React.FC = () => {
                   <div className="border-b border-nexus-border pb-3">
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <h3 className="text-base font-semibold tracking-tight text-nexus-navy">
+                        <p className="text-base font-semibold tracking-tight text-nexus-navy">
                           {persona.name}
-                        </h3>
+                        </p>
                         <p className="text-xs font-medium text-nexus-red">
                           {persona.role}
                         </p>

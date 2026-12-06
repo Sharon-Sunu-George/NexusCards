@@ -62,7 +62,12 @@ export const ProductQuickViewModal: React.FC = () => {
   return (
     <AnimatePresence>
       {activeQuickView && (
-        <div className="fixed inset-0 z-50 overflow-y-auto p-4 sm:p-6 md:p-12 flex items-center justify-center">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeQuickView.name}
+          className="fixed inset-0 z-50 overflow-y-auto p-4 sm:p-6 md:p-12 flex items-center justify-center"
+        >
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -132,9 +137,9 @@ export const ProductQuickViewModal: React.FC = () => {
               )}
             </div>
 
-            <h3 className="nx-display text-2xl sm:text-3xl font-semibold text-nexus-navy">
+            <h2 className="nx-display text-2xl sm:text-3xl font-semibold text-nexus-navy">
               {activeQuickView.name}
-            </h3>
+            </h2>
 
             <div className="text-xl font-mono font-medium tabular-nums text-nexus-navy mt-1 mb-4">
               ${activeQuickView.price}{" "}
@@ -190,7 +195,7 @@ export const ProductQuickViewModal: React.FC = () => {
 
             {/* Specifications snapshot */}
             <div className="border-t border-nexus-border pt-4 mb-6 space-y-1.5">
-              <h5 className="nx-eyebrow mb-2">Design &amp; Intended Use</h5>
+              <p className="nx-eyebrow mb-2">Design &amp; Intended Use</p>
               {activeQuickView.specs.map((spec) => (
                 <div
                   key={spec.label}

@@ -6,9 +6,24 @@ import { CardsCollectionGrid } from "@/components/cards/CardsCollectionGrid";
 import { CardsCtaSection } from "@/components/cards/CardsCtaSection";
 
 export const metadata: Metadata = {
-  title: "Explore Cards — NexusCards",
+  title: "NFC Business Cards — Metal & Matte Polymer | NexusCards",
   description:
-    "Discover thoughtfully designed cards for modern connections.",
+    "Explore brushed metal and matte polymer NFC business cards by NexusCards. Built for instant contactless sharing and smart networking on iOS and Android.",
+  alternates: {
+    canonical: "https://nexuscards.vercel.app/cards",
+  },
+  openGraph: {
+    title: "NFC Business Cards — Metal & Matte Polymer | NexusCards",
+    description:
+      "Explore brushed metal and matte polymer NFC business cards by NexusCards. Built for instant contactless sharing and smart networking on iOS and Android.",
+    url: "https://nexuscards.vercel.app/cards",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "NFC Business Cards — Metal & Matte Polymer | NexusCards",
+    description:
+      "Explore brushed metal and matte polymer NFC business cards by NexusCards. Built for instant contactless sharing and smart networking on iOS and Android.",
+  },
 };
 
 export default function CardsPage() {

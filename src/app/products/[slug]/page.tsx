@@ -6,10 +6,45 @@ import { Footer } from "@/components/Footer";
 import { ProductDetails } from "@/components/ProductDetails";
 import { ALL_CATALOG_PRODUCTS } from "@/data/products";
 
-export const metadata: Metadata = {
-  title: "Product Details — NexusCards",
-  description: "Explore a NexusCards product concept.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const product = ALL_CATALOG_PRODUCTS.find((item) => item.id === slug);
+
+  if (!product) {
+    return {
+      title: "Product Unavailable — NexusCards",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const title = `${product.name} — ${product.category} | NexusCards`;
+  const rawDesc = `${product.name} crafted in ${product.material}. ${product.tagline} Share your digital business card in one tap with NexusCards.`;
+  const description =
+    rawDesc.length > 160 ? `${rawDesc.slice(0, 157).trimEnd()}...` : rawDesc;
+  const canonicalUrl = `https://nexuscards.vercel.app/products/${product.id}`;
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonicalUrl,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
+  };
+}
 
 export function generateStaticParams() {
   return ALL_CATALOG_PRODUCTS.map((product) => ({ slug: product.id }));

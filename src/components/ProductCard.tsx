@@ -157,9 +157,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
       {/* Title & Price on One Clean Row */}
       <div className="flex items-baseline justify-between gap-2">
-        <h3 className="text-sm font-medium tracking-tight text-nexus-navy transition-colors group-hover:text-nexus-red sm:text-base">
+        <p className="text-sm font-medium tracking-tight text-nexus-navy transition-colors group-hover:text-nexus-red sm:text-base">
           <Link href={`/products/${product.id}`}>{product.name}</Link>
-        </h3>
+        </p>
         <span className="shrink-0 font-mono text-sm font-medium tabular-nums text-nexus-charcoal">
           ${product.price}
         </span>

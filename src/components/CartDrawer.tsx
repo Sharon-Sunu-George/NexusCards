@@ -27,7 +27,12 @@ export const CartDrawer: React.FC = () => {
   return (
     <AnimatePresence>
       {isCartOpen && (
-        <div className="fixed inset-0 z-50 overflow-hidden">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Shopping bag"
+          className="fixed inset-0 z-50 overflow-hidden"
+        >
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -72,9 +77,9 @@ export const CartDrawer: React.FC = () => {
                 <div className="w-16 h-16 rounded-full bg-white border border-nexus-border shadow-nx-xs flex items-center justify-center mb-4">
                   <ShoppingBag className="w-7 h-7 text-nexus-muted" />
                 </div>
-                <h3 className="text-base font-medium text-nexus-navy mb-1">
+                <p className="text-base font-medium text-nexus-navy mb-1">
                   Your bag is empty
-                </h3>
+                </p>
                 <p className="text-sm text-nexus-muted max-w-xs mb-6">
                   Explore our collection of thoughtfully designed cards and NFC concepts.
                 </p>
@@ -126,14 +131,14 @@ export const CartDrawer: React.FC = () => {
                   <div className="flex-1 flex flex-col justify-between">
                     <div>
                       <div className="flex justify-between items-start gap-2">
-                        <h4 className="text-sm font-medium text-nexus-navy">
+                        <p className="text-sm font-medium text-nexus-navy">
                           <Link
                             href={`/products/${item.product.id}`}
                             onClick={handleClose}
                           >
                             {item.product.name}
                           </Link>
-                        </h4>
+                        </p>
                         <span className="text-sm font-mono font-medium tabular-nums text-nexus-navy">
                           ${item.product.price * item.quantity}
                         </span>

@@ -6,9 +6,24 @@ import { Footer } from "@/components/Footer";
 import { NfcCollectionGrid } from "@/components/nfc/NfcCollectionGrid";
 
 export const metadata: Metadata = {
-  title: "Explore NFC Technology — NexusCards",
+  title: "NFC Smart Tags, Discs & Studio Kits | NexusCards",
   description:
-    "Explore smart tags and studio kits in the NexusCards NFC collection.",
+    "Shop minimalist NFC tags, adhesive smart discs, and studio kits by NexusCards. Share digital business cards and links in one tap with no app required.",
+  alternates: {
+    canonical: "https://nexuscards.vercel.app/nfc",
+  },
+  openGraph: {
+    title: "NFC Smart Tags, Discs & Studio Kits | NexusCards",
+    description:
+      "Shop minimalist NFC tags, adhesive smart discs, and studio kits by NexusCards. Share digital business cards and links in one tap with no app required.",
+    url: "https://nexuscards.vercel.app/nfc",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "NFC Smart Tags, Discs & Studio Kits | NexusCards",
+    description:
+      "Shop minimalist NFC tags, adhesive smart discs, and studio kits by NexusCards. Share digital business cards and links in one tap with no app required.",
+  },
 };
 
 export default function NfcPage() {

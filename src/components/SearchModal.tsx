@@ -219,9 +219,9 @@ export const SearchModal: React.FC = () => {
               ) : (
                 groupedItems.map((group) => (
                   <div key={group.section}>
-                    <h4 className="mb-2 px-2 font-mono text-[10px] uppercase tracking-widest text-[#736E66]">
+                    <p className="mb-2 px-2 font-mono text-[10px] uppercase tracking-widest text-[#736E66]">
                       {group.section}
-                    </h4>
+                    </p>
                     <div className="space-y-1">
                       {group.items.map((item) => {
                         const itemIndex = flatItems.findIndex(
