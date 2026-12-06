@@ -86,7 +86,7 @@ export const PRODUCTS: Product[] = [
     description:
       "Built for daily carry in a standard wallet slot. Features a fingerprint-resistant matte polymer body, 13.56 MHz dual-core NFC antenna, and laser-etched QR fallback on the reverse.",
     price: 39,
-    currency: "USD",
+    currency: "INR",
     defaultFinish: "Space Black",
     finishes: CARD_FINISH_SETS.dark,
     material: "Matte Recycled PVC (0.84 mm)",
@@ -110,7 +110,7 @@ export const PRODUCTS: Product[] = [
     description:
       "24 grams of precision-machined stainless steel with a directional brushed grain and diamond-cut bevels. Engineered with an acoustic-shielded rear NFC window for reliable single-tap reads.",
     price: 89,
-    currency: "USD",
+    currency: "INR",
     defaultFinish: "Brushed Silver",
     finishes: CARD_FINISH_SETS.metal,
     material: "316L Stainless Steel + Polymer Core",
@@ -134,7 +134,7 @@ export const PRODUCTS: Product[] = [
     description:
       "An ultra-thin 1.2 mm matte disc with industrial 3M VHB backing. Stick it to a phone case, studio table, or equipment case for instant Wi-Fi sharing, portfolio links, or check-in flows.",
     price: 24,
-    currency: "USD",
+    currency: "INR",
     defaultFinish: "Obsidian Matte",
     finishes: NFC_FINISH_SETS.obsidian,
     material: "Anodized Polycarbonate + 3M VHB",
@@ -157,7 +157,7 @@ export const PRODUCTS: Product[] = [
     description:
       "Everything needed to unify in-person networking and studio reception. Pairs one custom-engraved Steel Card with two Smart Discs and a CNC aluminum Desk Stand synced to one profile.",
     price: 139,
-    currency: "USD",
+    currency: "INR",
     defaultFinish: "Space Black",
     finishes: CARD_FINISH_SETS.dark,
     material: "316L Steel + Anodized Aluminum",
@@ -186,7 +186,7 @@ export const CARDS_COLLECTION: Product[] = [
     description:
       "Designed for creatives and architects who prefer quiet geometry. Features a dual-finish satin/matte split face and hidden rear QR code.",
     price: 49,
-    currency: "USD",
+    currency: "INR",
     defaultFinish: "Midnight Grey",
     finishes: CARD_FINISH_SETS.dark,
     material: "Dual-Finish Matte Polymer",
@@ -208,7 +208,7 @@ export const CARDS_COLLECTION: Product[] = [
     description:
       "Upload your vector SVG mark and customize alignment. Each card is individually fiber-laser engraved and pre-programmed to your team directory before shipping.",
     price: 95,
-    currency: "USD",
+    currency: "INR",
     defaultFinish: "Matte Gold",
     finishes: CARD_FINISH_SETS.gold,
     material: "PVD-Coated Stainless Steel",
@@ -231,7 +231,7 @@ export const CARDS_COLLECTION: Product[] = [
     description:
       "Lighter than stainless steel with the same rigid metal feel. Bead-blasted anodized finish resists pocket scratches and daily wear.",
     price: 69,
-    currency: "USD",
+    currency: "INR",
     defaultFinish: "Midnight Navy",
     finishes: CARD_FINISH_SETS.metal,
     material: "Bead-Blasted 6061 Aluminum",
@@ -253,7 +253,7 @@ export const CARDS_COLLECTION: Product[] = [
     description:
       "Our most durable card. Milled from Grade-5 titanium alloy with a satin directional grain and recessed rear NFC inlay.",
     price: 129,
-    currency: "USD",
+    currency: "INR",
     defaultFinish: "Brushed Silver",
     finishes: CARD_FINISH_SETS.metal,
     material: "Grade-5 Titanium Alloy",
@@ -276,7 +276,7 @@ export const CARDS_COLLECTION: Product[] = [
     description:
       "Rigid, ultra-light, and naturally RF-transparent—allowing 360-degree NFC read range without a rear cutout.",
     price: 75,
-    currency: "USD",
+    currency: "INR",
     defaultFinish: "Space Black",
     finishes: CARD_FINISH_SETS.dark,
     material: "3K Matte Carbon Fiber",
@@ -298,7 +298,7 @@ export const CARDS_COLLECTION: Product[] = [
     description:
       "Equip your founding team or sales reps. Update titles, phone numbers, and CRM routing from one dashboard without reprinting cards.",
     price: 159,
-    currency: "USD",
+    currency: "INR",
     defaultFinish: "Space Black",
     finishes: CARD_FINISH_SETS.dark,
     material: "Matte Polymer or Anodized Metal",
@@ -321,7 +321,7 @@ export const CARDS_COLLECTION: Product[] = [
     description:
       "Clean typographic balance with a 3×3 tactile dot mark indicating the NFC sweet spot for effortless first-time taps.",
     price: 44,
-    currency: "USD",
+    currency: "INR",
     defaultFinish: "Midnight Navy",
     finishes: CARD_FINISH_SETS.dark,
     material: "Matte Polymer (0.84 mm)",
@@ -343,7 +343,7 @@ export const CARDS_COLLECTION: Product[] = [
     description:
       "A warm metallic alternative to silver steel. Coated in scratch-resistant satin gold PVD with chamfered edges.",
     price: 99,
-    currency: "USD",
+    currency: "INR",
     defaultFinish: "Matte Gold",
     finishes: CARD_FINISH_SETS.gold,
     material: "PVD Satin Brass",
@@ -365,7 +365,7 @@ export const CARDS_COLLECTION: Product[] = [
     description:
       "Built for trade shows and conferences. Works as a reusable smart badge that captures leads directly into your phone.",
     price: 34,
-    currency: "USD",
+    currency: "INR",
     defaultFinish: "Space Black",
     finishes: CARD_FINISH_SETS.dark,
     material: "Heavyweight Matte PVC",
@@ -387,7 +387,7 @@ export const CARDS_COLLECTION: Product[] = [
     description:
       "Our cleanest entry-level smart card. Pair with any Nexus digital profile and update your links anytime.",
     price: 35,
-    currency: "USD",
+    currency: "INR",
     defaultFinish: "Midnight Grey",
     finishes: CARD_FINISH_SETS.dark,
     material: "Matte Recycled PVC",
@@ -413,7 +413,7 @@ export const NFC_COLLECTION: Product[] = [
     description:
       "Machined aluminum upright stand with a non-slip silicone base. Ideal for studio desks, retail checkouts, and hospitality counters.",
     price: 58,
-    currency: "USD",
+    currency: "INR",
     defaultFinish: "Midnight Navy",
     finishes: NFC_FINISH_SETS.navy,
     material: "Anodized Aluminum + Silicone Base",
@@ -436,7 +436,7 @@ export const NFC_COLLECTION: Product[] = [
     description:
       "Always-on-you NFC sharing without carrying a wallet. IP68 sealed against rain and daily pocket wear.",
     price: 29,
-    currency: "USD",
+    currency: "INR",
     defaultFinish: "Obsidian Matte",
     finishes: NFC_FINISH_SETS.obsidian,
     material: "Glass-Filled Nylon + Steel Ring",
@@ -458,7 +458,7 @@ export const NFC_COLLECTION: Product[] = [
     description:
       "Built for studios, salons, and cafes. Place the stand at reception and stick the discs on meeting tables.",
     price: 84,
-    currency: "USD",
+    currency: "INR",
     defaultFinish: "Obsidian Matte",
     finishes: NFC_FINISH_SETS.obsidian,
     material: "Anodized Aluminum + Polycarbonate",
@@ -481,7 +481,7 @@ export const NFC_COLLECTION: Product[] = [
     description:
       "Substantial enough to sit unmounted on conference tables or coffee counters for effortless guest Wi-Fi or contact sharing.",
     price: 36,
-    currency: "USD",
+    currency: "INR",
     defaultFinish: "Chalk Ivory",
     finishes: NFC_FINISH_SETS.ivory,
     material: "Weighted Composite + Silicone Ring",
@@ -503,7 +503,7 @@ export const NFC_COLLECTION: Product[] = [
     description:
       "Sweatproof, swim-proof, and comfortable for all-day wear at conferences, festivals, or gym check-ins.",
     price: 34,
-    currency: "USD",
+    currency: "INR",
     defaultFinish: "Midnight Navy",
     finishes: NFC_FINISH_SETS.navy,
     material: "Matte Fluoroelastomer",
@@ -525,7 +525,7 @@ export const NFC_COLLECTION: Product[] = [
     description:
       "Turn checkout moments into verified reviews in 3 seconds. Customers tap their phone—no QR scanning needed.",
     price: 64,
-    currency: "USD",
+    currency: "INR",
     defaultFinish: "Obsidian Matte",
     finishes: NFC_FINISH_SETS.obsidian,
     material: "Solid Bead-Blasted Aluminum",
@@ -547,7 +547,7 @@ export const NFC_COLLECTION: Product[] = [
     description:
       "Equip every meeting room, reception desk, and shared device with instant tap links managed from one team account.",
     price: 145,
-    currency: "USD",
+    currency: "INR",
     defaultFinish: "Midnight Navy",
     finishes: NFC_FINISH_SETS.navy,
     material: "Aluminum & Polycarbonate",
@@ -570,7 +570,7 @@ export const NFC_COLLECTION: Product[] = [
     description:
       "Engineered with a ferrite shielding layer so NFC signals read cleanly when mounted directly onto aluminum laptops, metal desks, or steel enclosures.",
     price: 28,
-    currency: "USD",
+    currency: "INR",
     defaultFinish: "Obsidian Matte",
     finishes: NFC_FINISH_SETS.obsidian,
     material: "Ferrite-Shielded Polycarbonate",
@@ -593,7 +593,7 @@ export const NFC_COLLECTION: Product[] = [
     description:
       "Low-profile clear adhesive stickers that blend into phone cases, packaging, or printed studio collateral without visual clutter.",
     price: 35,
-    currency: "USD",
+    currency: "INR",
     defaultFinish: "Chalk Ivory",
     finishes: NFC_FINISH_SETS.ivory,
     material: "Transparent PET + Copper Coil",
@@ -615,7 +615,7 @@ export const NFC_COLLECTION: Product[] = [
     description:
       "Bare copper-etched NFC inlay ready for lamination inside custom cards, leather goods, or studio prototypes.",
     price: 19,
-    currency: "USD",
+    currency: "INR",
     defaultFinish: "Obsidian Matte",
     finishes: NFC_FINISH_SETS.obsidian,
     material: "PET Inlay + Etched Copper Antenna",
@@ -637,7 +637,7 @@ export const NFC_COLLECTION: Product[] = [
     description:
       "Clean matte polycarbonate tag with a subtle tactile finish and industrial 3M backing for quick link sharing.",
     price: 26,
-    currency: "USD",
+    currency: "INR",
     defaultFinish: "Midnight Navy",
     finishes: NFC_FINISH_SETS.navy,
     material: "Matte Polycarbonate + 3M VHB",
@@ -659,7 +659,7 @@ export const NFC_COLLECTION: Product[] = [
     description:
       "Built for studios and teams deploying tap-to-connect touchpoints across client spaces, devices, and event kits.",
     price: 119,
-    currency: "USD",
+    currency: "INR",
     defaultFinish: "Obsidian Matte",
     finishes: NFC_FINISH_SETS.obsidian,
     material: "Anodized Polycarbonate + 3M VHB",

@@ -255,7 +255,7 @@ export const SearchModal: React.FC = () => {
                             <div className="flex shrink-0 items-center gap-2">
                               {item.price !== undefined && (
                                 <span className="font-mono text-xs font-medium tabular-nums text-[#1E1D1B]">
-                                  ${item.price}
+                                  ₹{item.price}
                                 </span>
                               )}
                               <ArrowRight

@@ -196,7 +196,7 @@ export default function CheckoutPage() {
                       </div>
                     </div>
                     <span className="font-mono font-medium tabular-nums text-[#1E1D1B]">
-                      ${item.product.price * item.quantity}
+                      ₹{item.product.price * item.quantity}
                     </span>
                   </div>
                 ))}
@@ -207,7 +207,7 @@ export default function CheckoutPage() {
                   Total Paid
                 </span>
                 <span className="font-mono tabular-nums">
-                  ${orderSnapshot.subtotal} USD
+                  ₹{orderSnapshot.subtotal} INR
                 </span>
               </div>
 
@@ -561,7 +561,7 @@ export default function CheckoutPage() {
                         </div>
                       </div>
                       <span className="font-mono text-sm font-medium tabular-nums text-[#1E1D1B]">
-                        ${item.product.price * item.quantity}
+                        ₹{item.product.price * item.quantity}
                       </span>
                     </div>
                   ))}
@@ -570,12 +570,12 @@ export default function CheckoutPage() {
                 <div className="mt-4 space-y-2 border-t border-[#1E1D1B]/10 pt-4 text-sm">
                   <div className="flex justify-between text-[#736E66]">
                     <span>Subtotal</span>
-                    <span className="font-mono tabular-nums">${cartSubtotal}</span>
+                    <span className="font-mono tabular-nums">₹{cartSubtotal}</span>
                   </div>
                   <div className="flex justify-between text-base font-medium text-[#1E1D1B]">
                     <span>Total</span>
                     <span className="font-mono tabular-nums">
-                      ${cartSubtotal} USD
+                      ₹{cartSubtotal} INR
                     </span>
                   </div>
                 </div>

@@ -40,7 +40,7 @@ export const CategoriesSection: React.FC = () => {
               Two formats, one digital profile.
             </h2>
           </div>
-          <p className="max-w-sm text-sm leading-relaxed text-nexus-muted">
+          <p className="max-w-sm text-[15px] leading-relaxed text-nexus-muted">
             Choose between credit-card-format business cards or compact NFC
             tags and chips.
           </p>
@@ -66,13 +66,18 @@ export const CategoriesSection: React.FC = () => {
 
             <div className="mt-5 flex items-baseline justify-between gap-4">
               <div>
-                <span className="font-mono text-xs font-medium text-nexus-red">01</span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-mono text-xs font-medium text-nexus-red">01</span>
+                  <span className="font-mono text-xs uppercase tracking-widest text-nexus-muted">
+                    FROM ₹39 · FOR FOUNDERS &amp; TEAMS
+                  </span>
+                </div>
                 <h3 className="mt-1 text-2xl font-medium tracking-tight text-nexus-navy transition-colors group-hover:text-nexus-red">
                   Business Cards
                 </h3>
-                <p className="mt-1.5 max-w-md text-sm leading-relaxed text-nexus-muted">
-                  Brushed metal, anodized aluminum, and matte polymer cards in
-                  standard pocket dimensions.
+                <p className="mt-1.5 max-w-md text-[15px] leading-relaxed text-nexus-muted">
+                  Brushed metal and matte polymer cards in standard wallet
+                  proportions.
                 </p>
               </div>
               <span className="nx-link shrink-0 text-xs font-medium uppercase tracking-wider text-nexus-navy group-hover:text-nexus-red">
@@ -101,13 +106,17 @@ export const CategoriesSection: React.FC = () => {
 
             <div className="mt-5 flex items-baseline justify-between gap-4">
               <div>
-                <span className="font-mono text-xs font-medium text-nexus-red">02</span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-mono text-xs font-medium text-nexus-red">02</span>
+                  <span className="font-mono text-xs uppercase tracking-widest text-nexus-muted">
+                    FROM ₹24 · FOR DESKS &amp; STUDIOS
+                  </span>
+                </div>
                 <h3 className="mt-1 text-2xl font-medium tracking-tight text-nexus-navy transition-colors group-hover:text-nexus-red">
                   NFC Tags &amp; Chips
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-nexus-muted">
-                  Adhesive smart discs, tabletop pucks, and multi-tag studio
-                  packs.
+                <p className="mt-1.5 text-[15px] leading-relaxed text-nexus-muted">
+                  Adhesive smart discs and multi-tag studio kits for any surface.
                 </p>
               </div>
               <span className="nx-link shrink-0 text-xs font-medium uppercase tracking-wider text-nexus-navy group-hover:text-nexus-red">

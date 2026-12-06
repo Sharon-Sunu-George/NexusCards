@@ -51,14 +51,14 @@ export const FeaturedProductsSection: React.FC = () => {
         <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="mb-3 font-mono text-xs uppercase tracking-widest text-nexus-red">
-              Flagship Lineup
+              03 — Best Sellers
             </p>
             <h2 className="nx-display mb-2 text-3xl font-semibold tracking-tight text-nexus-navy sm:text-4xl">
-              Curated essentials.
+              Ready to ship finishes.
             </h2>
-            <p className="max-w-lg text-sm text-nexus-muted sm:text-base">
-              Core business cards and NFC tags ready to configure for your
-              finish.
+            <p className="max-w-lg text-[15px] text-nexus-muted">
+              Core cards and NFC discs—select a finish and add directly to your
+              bag.
             </p>
           </div>
 

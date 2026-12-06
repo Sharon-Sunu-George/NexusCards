@@ -143,9 +143,9 @@ export const SmartToolbar: React.FC<SmartToolbarProps> = ({
                 className="nx-input appearance-none pl-8 pr-7 py-2 text-xs font-medium text-nexus-navy hover:border-nexus-navy/50 cursor-pointer"
               >
                 <option value="all">All Prices</option>
-                <option value="under-75">Under $75</option>
-                <option value="75-120">$75 – $120</option>
-                <option value="over-120">$120+</option>
+                <option value="under-75">Under ₹75</option>
+                <option value="75-120">₹75 – ₹120</option>
+                <option value="over-120">₹120+</option>
               </select>
               <ChevronDown className="pointer-events-none absolute right-2.5 w-3 h-3 text-nexus-muted" />
             </div>

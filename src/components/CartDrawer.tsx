@@ -140,7 +140,7 @@ export const CartDrawer: React.FC = () => {
                           </Link>
                         </p>
                         <span className="text-sm font-mono font-medium tabular-nums text-nexus-navy">
-                          ${item.product.price * item.quantity}
+                          ₹{item.product.price * item.quantity}
                         </span>
                       </div>
                       <p className="text-xs text-nexus-muted mt-0.5">
@@ -183,7 +183,7 @@ export const CartDrawer: React.FC = () => {
               <div className="space-y-1.5 text-xs">
                 <div className="flex justify-between text-sm font-medium text-[#1E1D1B]">
                   <span>Subtotal</span>
-                  <span className="font-mono tabular-nums">${cartSubtotal}</span>
+                  <span className="font-mono tabular-nums">₹{cartSubtotal}</span>
                 </div>
                 <p className="text-[11px] text-[#736E66]">
                   Prototype bag summary. No payment or order submission is enabled.

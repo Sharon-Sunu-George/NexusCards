@@ -161,7 +161,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           <Link href={`/products/${product.id}`}>{product.name}</Link>
         </p>
         <span className="shrink-0 font-mono text-sm font-medium tabular-nums text-nexus-charcoal">
-          ${product.price}
+          ₹{product.price}
         </span>
       </div>
 

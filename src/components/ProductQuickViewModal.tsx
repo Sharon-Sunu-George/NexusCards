@@ -142,9 +142,9 @@ export const ProductQuickViewModal: React.FC = () => {
             </h2>
 
             <div className="text-xl font-mono font-medium tabular-nums text-nexus-navy mt-1 mb-4">
-              ${activeQuickView.price}{" "}
+              ₹{activeQuickView.price}{" "}
               <span className="text-xs font-normal text-nexus-muted">
-                USD (Illustrative prototype pricing)
+                INR (Illustrative prototype pricing)
               </span>
             </div>
 
@@ -244,7 +244,7 @@ export const ProductQuickViewModal: React.FC = () => {
                 onClick={handleBuyNow}
                 className="nx-btn flex-1 h-12 border border-[#B8502D] bg-[#B8502D] text-[#F9F7F2] hover:border-[#9B4123] hover:bg-[#9B4123]"
               >
-                <span>Buy Now · ${activeQuickView.price * quantity}</span>
+                <span>Buy Now · ₹{activeQuickView.price * quantity}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>

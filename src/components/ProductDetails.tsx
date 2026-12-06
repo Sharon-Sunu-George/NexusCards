@@ -225,7 +225,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
 
             <div className="mt-6 mb-8">
               <p className="text-2xl font-mono font-medium tabular-nums text-nexus-navy">
-                ${product.price} {product.currency}
+                ₹{product.price} {product.currency}
               </p>
               <p className="text-xs text-nexus-muted mt-1">
                 {product.material}
@@ -557,7 +557,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
             onClick={handleBuyNow}
             className="nx-btn h-11 border border-[#B8502D] bg-[#B8502D] text-[#F9F7F2]"
           >
-            <span>Buy Now · ${product.price * quantity}</span>
+            <span>Buy Now · ₹{product.price * quantity}</span>
           </button>
         </div>
       </div>

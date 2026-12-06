@@ -16,6 +16,15 @@ export const CtaSection: React.FC = () => {
             <h2 className="nx-display text-3xl font-medium tracking-tight text-nexus-bg sm:text-4xl">
               Explore the full card and NFC collection.
             </h2>
+            <p className="mt-3 text-xs text-nexus-bg/70">
+              Ordering for a team of 5+?{" "}
+              <Link
+                href="/products/team-pack-5"
+                className="font-medium text-nexus-bg underline underline-offset-4 hover:text-nexus-red transition-colors"
+              >
+                Explore Team Packs →
+              </Link>
+            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-4">

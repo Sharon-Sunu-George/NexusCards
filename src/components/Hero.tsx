@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { QrCode, RefreshCw, Smartphone, Wifi, Zap } from "lucide-react";
+import { QrCode, Wifi } from "lucide-react";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import CardFlip from "@/components/kokonutui/card-flip";
 import TopoBackground from "@/components/kokonutui/topo-background";
@@ -54,13 +54,13 @@ export const Hero: React.FC = () => {
       >
         <div className="mx-auto my-auto w-full max-w-7xl px-6 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-            {/* Left 5 cols: Larger Editorial Headline & CTAs */}
+            {/* Left 5 cols: Balanced Editorial Headline & CTAs */}
             <div className="nx-scroll-headline lg:col-span-5">
               <p className="mb-3 font-mono text-xs uppercase tracking-widest text-nexus-red">
-                Business Cards &amp; NFC Hardware
+                NFC Business Cards &amp; Smart Tags
               </p>
 
-              <h1 className="nx-display text-[clamp(2.25rem,4vw,3.75rem)] font-medium leading-[1.04] tracking-[-0.035em] text-nexus-navy">
+              <h1 className="nx-display text-[36px] font-medium leading-[1.06] tracking-[-0.025em] text-nexus-navy sm:text-[40px] lg:text-[48px]">
                 {HEADLINE_WORDS.map((word, idx) => (
                   <React.Fragment key={word}>
                     <span
@@ -86,23 +86,22 @@ export const Hero: React.FC = () => {
               </h1>
 
               <div className="nx-fade-up">
-                <p className="mt-5 max-w-md text-base leading-relaxed text-nexus-charcoal/80">
-                  Hand over brushed metal or matte polymer. One tap opens your
-                  contact card, portfolio, or studio links on iOS and Android.
+                <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-nexus-charcoal/80">
+                  Brushed metal &amp; matte polymer—tap to share on iOS &amp; Android.
                 </p>
 
-                <div className="mt-7 flex flex-wrap items-center gap-4">
+                <div className="mt-7 flex flex-wrap items-center gap-3.5">
                   <SlideTextButton
                     href="/cards"
-                    text="Shop Business Cards"
-                    hoverText="Shop Business Cards →"
+                    text="Shop Cards"
+                    hoverText="Shop Cards →"
                     animateIn={false}
                     className="h-11 rounded-nx bg-[#B8502D] px-6 text-xs font-medium uppercase tracking-[0.08em] text-[#F9F7F2] hover:bg-[#9B4123] md:min-w-0"
                   />
                   <SlideTextButton
                     href="/nfc"
-                    text="Explore NFC Chips"
-                    hoverText="Explore NFC Chips →"
+                    text="Explore NFC"
+                    hoverText="Explore NFC →"
                     variant="ghost"
                     animateIn={false}
                     className="h-11 rounded-nx border border-[#1E1D1B] bg-transparent px-6 text-xs font-medium uppercase tracking-[0.08em] text-[#1E1D1B] hover:bg-[#1E1D1B] hover:text-[#F9F7F2] md:min-w-0"
@@ -111,13 +110,13 @@ export const Hero: React.FC = () => {
               </div>
             </div>
 
-            {/* Right 7 cols: Stone Architectural Stage + CardFlip */}
+            {/* Right 7 cols: Oversized Stone Architectural Stage + CardFlip */}
             <div className="lg:col-span-7 lg:pl-4">
               <div
                 onMouseMove={handleStageMove}
                 onMouseLeave={handleStageLeave}
                 style={{ perspective: 1000 }}
-                className="relative ml-auto flex w-full max-w-[560px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-[rgba(30,29,27,0.08)] bg-[#EFECE6] p-6 sm:p-10 lg:p-12"
+                className="relative ml-auto flex w-full max-w-[660px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-[rgba(30,29,27,0.08)] bg-[#EFECE6] p-6 sm:p-10 lg:p-14"
               >
                 <TopoBackground
                   className="pointer-events-none absolute inset-0 opacity-[0.22]"
@@ -130,12 +129,12 @@ export const Hero: React.FC = () => {
 
                 <motion.div
                   style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-                  className="relative z-10 w-full max-w-[420px]"
+                  className="relative z-10 w-full max-w-[480px]"
                 >
                 <CardFlip
                   axis="y"
                   defaultFlipped={false}
-                  className="aspect-[1.586/1] w-full max-w-[420px]"
+                  className="aspect-[1.586/1] w-full max-w-[480px]"
                   front={
                     <div className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-xl border border-white/15 bg-[#1E1D1B] p-6 text-[#F9F7F2] shadow-sm">
                       {/* Inset hairline border & cursor-reactive matte sheen */}
@@ -205,7 +204,7 @@ export const Hero: React.FC = () => {
                 />
                 </motion.div>
 
-                <p className="relative z-10 mt-5 text-center font-mono text-[11px] text-[#736E66]">
+                <p className="relative z-10 mt-5 text-center font-mono text-xs text-[#736E66]">
                   Click or drag card to flip · Physical &amp; Digital Preview
                 </p>
               </div>
@@ -213,21 +212,13 @@ export const Hero: React.FC = () => {
           </div>
         </div>
 
-        {/* Readable 3-Column Benefits Strip */}
-        <div className="mx-auto mt-6 w-full max-w-7xl border-t border-nexus-border px-6 pt-4 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 gap-3 text-sm text-nexus-charcoal sm:grid-cols-3 sm:gap-6">
-            <div className="flex items-center gap-2">
-              <Smartphone className="h-4 w-4 shrink-0 text-nexus-red" />
-              <span>Works on iPhone &amp; Android</span>
-            </div>
-            <div className="flex items-center gap-2 sm:justify-center">
-              <Zap className="h-4 w-4 shrink-0 text-nexus-red" />
-              <span>No app needed</span>
-            </div>
-            <div className="flex items-center gap-2 sm:justify-end">
-              <RefreshCw className="h-4 w-4 shrink-0 text-nexus-red" />
-              <span>Update links anytime</span>
-            </div>
+        {/* Compact Single-Line Trust & Proof Strip */}
+        <div className="mx-auto mt-6 w-full max-w-7xl px-6 sm:px-8 lg:px-12">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-[#1E1D1B]/10 py-3.5 font-mono text-xs text-[#736E66]">
+            <span>One-time purchase · No monthly fees</span>
+            <span>Lifetime NTAG216 chip</span>
+            <span>iOS &amp; Android · No app</span>
+            <span>Ships in 48 hours</span>
           </div>
         </div>
       </section>
