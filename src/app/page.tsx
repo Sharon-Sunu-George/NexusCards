@@ -9,23 +9,23 @@ import { CtaSection } from "@/components/CtaSection";
 import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "NexusCards — Precision NFC Business Cards & Smart Tags",
+  title: "NexusCards — Precision Custom Business Cards",
   description:
-    "Discover premium NFC business cards and smart tags by NexusCards. Share your digital profile instantly with a single tap.",
+    "Discover precision-crafted custom business cards by NexusCards. Brushed metal and matte polymer finishes tailored for lasting impressions.",
   alternates: {
     canonical: "https://nexuscards.vercel.app/",
   },
   openGraph: {
-    title: "NexusCards — Precision NFC Business Cards & Smart Tags",
+    title: "NexusCards — Precision Custom Business Cards",
     description:
-      "Discover premium NFC business cards and smart tags by NexusCards. Share your digital profile instantly with a single tap.",
+      "Discover precision-crafted custom business cards by NexusCards. Brushed metal and matte polymer finishes tailored for lasting impressions.",
     url: "https://nexuscards.vercel.app/",
   },
   twitter: {
     card: "summary_large_image",
-    title: "NexusCards — Precision NFC Business Cards & Smart Tags",
+    title: "NexusCards — Precision Custom Business Cards",
     description:
-      "Discover premium NFC business cards and smart tags by NexusCards. Share your digital profile instantly with a single tap.",
+      "Discover precision-crafted custom business cards by NexusCards. Brushed metal and matte polymer finishes tailored for lasting impressions.",
   },
 };
 

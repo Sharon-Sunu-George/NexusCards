@@ -7,7 +7,6 @@ import { AnimatePresence, motion } from "motion/react";
 import { useStore } from "@/context/StoreContext";
 import { ArrowRight, X, Check, ShoppingBag, ShieldCheck, Zap } from "lucide-react";
 import { CardVisual } from "./CardVisual";
-import { NfcTagVisual } from "./NfcTagVisual";
 import { Stepper } from "@/components/watermelon/stepper";
 
 export const ProductQuickViewModal: React.FC = () => {
@@ -97,25 +96,15 @@ export const ProductQuickViewModal: React.FC = () => {
         {/* Product Visual Stage (Left) */}
         <div className="bg-[#EFECE6] p-8 md:p-12 flex flex-col items-center justify-center relative overflow-hidden min-h-[340px] border-b md:border-b-0 md:border-r border-[#1E1D1B]/8">
 
-          {activeQuickView.category === "NFC Technology" ? (
-            <div className="scale-110 sm:scale-125 transition-transform">
-              <NfcTagVisual
-                size="lg"
-                formFactor={activeQuickView.nfcFormFactor}
-                finish={selectedFinish || activeQuickView.defaultFinish}
-              />
-            </div>
-          ) : (
-            <div className="w-full max-w-[320px] sm:max-w-[360px] transition-transform duration-500">
-              <CardVisual
-                finish={selectedFinish || activeQuickView.defaultFinish}
-                variant={activeQuickView.visualVariant}
-                size="md"
-                elevation="high"
-                className="mx-auto"
-              />
-            </div>
-          )}
+          <div className="w-full max-w-[320px] sm:max-w-[360px] transition-transform duration-500">
+            <CardVisual
+              finish={selectedFinish || activeQuickView.defaultFinish}
+              variant={activeQuickView.visualVariant}
+              size="md"
+              elevation="high"
+              className="mx-auto"
+            />
+          </div>
 
           {/* Finish badge indicator */}
           <div className="mt-8 px-3 py-1 rounded-full bg-[#F9F7F2] border border-[#1E1D1B]/10 text-[11px] font-mono text-[#1E1D1B]">
@@ -257,7 +246,7 @@ export const ProductQuickViewModal: React.FC = () => {
               <span>&bull;</span>
               <span className="flex items-center gap-1">
                 <Zap className="w-3.5 h-3.5 text-nexus-navy" />
-                Contactless Sharing
+                Archival Print &amp; Finish
               </span>
             </div>
           </div>

@@ -37,12 +37,11 @@ export const CategoriesSection: React.FC = () => {
               01 — Collections
             </p>
             <h2 className="nx-display text-3xl font-medium tracking-tight text-nexus-navy sm:text-4xl">
-              Two formats, one digital profile.
+              Two formats, one studio standard.
             </h2>
           </div>
           <p className="max-w-sm text-[15px] leading-relaxed text-nexus-muted">
-            Choose between credit-card-format business cards or compact NFC
-            tags and chips.
+            Choose between individual custom cards or personalized team packs.
           </p>
         </div>
 
@@ -59,7 +58,7 @@ export const CategoriesSection: React.FC = () => {
             <div className="overflow-hidden rounded-nx bg-nexus-bg">
               <img
                 src="/images/cards-metal-studio.jpg"
-                alt="Brushed stainless steel and deep navy matte NFC cards"
+                alt="Brushed stainless steel and deep navy matte custom business cards"
                 className="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-[var(--nx-ease)] group-hover:scale-[1.03]"
               />
             </div>
@@ -87,10 +86,10 @@ export const CategoriesSection: React.FC = () => {
             </div>
           </Link>
 
-          {/* 02: NFC Tags & Chips */}
+          {/* 02: Team & Bulk Packs */}
           <Link
-            id="nfc"
-            href="/nfc"
+            id="packs"
+            href="/products/team-pack-5"
             style={{ transitionDelay: "90ms" }}
             className={`group block scroll-mt-24 transition-all duration-500 ease-out ${
               visible ? "translate-y-0 opacity-100" : "translate-y-3.5 opacity-0"
@@ -99,7 +98,7 @@ export const CategoriesSection: React.FC = () => {
             <div className="overflow-hidden rounded-nx bg-nexus-bg">
               <img
                 src="/images/nfc-hardware-set.jpg"
-                alt="Minimalist matte NFC smart discs and hardware"
+                alt="Custom printed business card studio packs and finishes"
                 className="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-[var(--nx-ease)] group-hover:scale-[1.03]"
               />
             </div>
@@ -109,18 +108,19 @@ export const CategoriesSection: React.FC = () => {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-mono text-xs font-medium text-nexus-red">02</span>
                   <span className="font-mono text-xs uppercase tracking-widest text-nexus-muted">
-                    FROM ₹24 · FOR DESKS &amp; STUDIOS
+                    FROM ₹165 · FOR STUDIOS &amp; TEAMS
                   </span>
                 </div>
                 <h3 className="mt-1 text-2xl font-medium tracking-tight text-nexus-navy transition-colors group-hover:text-nexus-red">
-                  NFC Tags &amp; Chips
+                  Team &amp; Bulk Packs
                 </h3>
                 <p className="mt-1.5 text-[15px] leading-relaxed text-nexus-muted">
-                  Adhesive smart discs and multi-tag studio kits for any surface.
+                  Individually personalized card sets for studios, founders, and
+                  growing teams.
                 </p>
               </div>
               <span className="nx-link shrink-0 text-xs font-medium uppercase tracking-wider text-nexus-navy group-hover:text-nexus-red">
-                <span>Browse NFC</span>
+                <span>Browse Packs</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </span>
             </div>

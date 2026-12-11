@@ -3,11 +3,11 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, Cpu, CreditCard, Search, X } from "lucide-react";
+import { ArrowRight, CreditCard, Search, X } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { ALL_CATALOG_PRODUCTS } from "@/data/products";
 
-type SearchSection = "Collections" | "Cards" | "NFC";
+type SearchSection = "Collections" | "Cards";
 
 interface SearchCommandItem {
   id: string;
@@ -19,7 +19,7 @@ interface SearchCommandItem {
   icon: React.ReactNode;
 }
 
-const SECTIONS: SearchSection[] = ["Collections", "Cards", "NFC"];
+const SECTIONS: SearchSection[] = ["Collections", "Cards"];
 
 export const SearchModal: React.FC = () => {
   const router = useRouter();
@@ -64,38 +64,24 @@ export const SearchModal: React.FC = () => {
         icon: <CreditCard className="h-4 w-4 text-nexus-red" />,
       },
       {
-        id: "col-nfc",
-        title: "NFC Technology",
-        subtitle: "Smart discs, tabletop pucks & studio kits",
+        id: "col-packs",
+        title: "Studio Team Pack (5×)",
+        subtitle: "Individually personalized cards for studios & teams",
         section: "Collections",
-        href: "/nfc",
-        icon: <Cpu className="h-4 w-4 text-nexus-red" />,
+        href: "/products/team-pack-5",
+        icon: <CreditCard className="h-4 w-4 text-nexus-red" />,
       },
     ];
 
-    const activeProducts = ALL_CATALOG_PRODUCTS.filter(
-      (p) =>
-        p.nfcFormFactor !== "stand" &&
-        p.nfcFormFactor !== "band" &&
-        (p.nfcFormFactor as string) !== "fob"
-    );
-
-    const productItems: SearchCommandItem[] = activeProducts.map((p) => {
-      const isNfc = p.category === "NFC Technology";
-      return {
-        id: p.id,
-        title: p.name,
-        subtitle: `${p.material} · ${p.defaultFinish}`,
-        section: isNfc ? "NFC" : "Cards",
-        href: `/products/${p.id}`,
-        price: p.price,
-        icon: isNfc ? (
-          <Cpu className="h-4 w-4 text-nexus-muted" />
-        ) : (
-          <CreditCard className="h-4 w-4 text-nexus-muted" />
-        ),
-      };
-    });
+    const productItems: SearchCommandItem[] = ALL_CATALOG_PRODUCTS.map((p) => ({
+      id: p.id,
+      title: p.name,
+      subtitle: `${p.material} · ${p.defaultFinish}`,
+      section: "Cards",
+      href: `/products/${p.id}`,
+      price: p.price,
+      icon: <CreditCard className="h-4 w-4 text-nexus-muted" />,
+    }));
 
     return [...collections, ...productItems];
   }, []);
@@ -184,7 +170,7 @@ export const SearchModal: React.FC = () => {
                   setActiveIndex(0);
                 }}
                 onKeyDown={handleInputKeyDown}
-                placeholder="Search cards, finishes, NFC tags, collections..."
+                placeholder="Search cards, finishes, materials, collections..."
                 className="w-full bg-transparent text-sm text-[#1E1D1B] placeholder:text-[#736E66] focus:outline-none sm:text-base"
               />
               {query && (

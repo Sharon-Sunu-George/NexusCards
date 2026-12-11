@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, QrCode, RotateCw, ShoppingBag, Wifi } from "lucide-react";
+import { ArrowRight, QrCode, RotateCw, ShoppingBag } from "lucide-react";
 import { ALL_CATALOG_PRODUCTS, Product } from "@/data/products";
 import { useStore } from "@/context/StoreContext";
 
@@ -21,9 +21,9 @@ const STUDIO_FINISHES = [
 ] as const;
 
 const PROOF_PILLS = [
-  "NTAG216 13.56MHz",
-  "Laser-Etched QR",
-  "No App Required",
+  "Custom Print",
+  "Laser Engraved",
+  "Matte & Metal",
 ];
 
 function getFinishSurface(finish: string) {
@@ -122,7 +122,7 @@ export const StudioPreviewSection: React.FC = () => {
                           </span>
                           <span className="h-1.5 w-1.5 rounded-full bg-[#B8502D]" />
                         </div>
-                        <Wifi className="h-5 w-5 rotate-90 text-[#B8502D]" />
+                        <span className="h-2 w-2 rounded-full bg-[#B8502D]" />
                       </div>
 
                       <div className="relative z-10 flex items-end justify-between gap-4">
@@ -160,9 +160,9 @@ export const StudioPreviewSection: React.FC = () => {
                         <span
                           className={`font-mono text-[10px] uppercase tracking-[0.2em] ${surface.muted}`}
                         >
-                          TAP OR SCAN TO CONNECT
+                          CUSTOM PRINTED REVERSE
                         </span>
-                        <Wifi className="h-4 w-4 rotate-90 text-[#B8502D]" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#B8502D]" />
                       </div>
 
                       <div className="relative z-10 flex items-end justify-between gap-4">
@@ -201,7 +201,7 @@ export const StudioPreviewSection: React.FC = () => {
                   className="inline-flex items-center gap-1.5 rounded-full border border-[#1E1D1B]/12 bg-[#F9F7F2] px-3 py-1 font-mono text-xs font-medium text-[#1E1D1B] transition-colors hover:border-[#1E1D1B]"
                 >
                   <RotateCw className="h-3 w-3 text-[#B8502D]" />
-                  <span>{showBack ? "Show Front" : "QR Back"}</span>
+                  <span>{showBack ? "Show Front" : "Back Preview"}</span>
                 </button>
               </div>
             </div>

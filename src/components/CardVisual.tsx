@@ -95,18 +95,10 @@ export const CardVisual: React.FC<CardVisualProps> = ({
   );
 
   const renderWaveIcon = () => (
-    <svg
-      className={`${size === "hero" ? "w-5 h-5" : "w-4 h-4"} ${current.accent} opacity-80`}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-    >
-      <path d="M8.5 16.5a5 5 0 0 1 0-9" />
-      <path d="M12 19a8.5 8.5 0 0 1 0-14" />
-      <path d="M15.5 21.5a12 12 0 0 1 0-19" />
-    </svg>
+    <span
+      aria-hidden="true"
+      className="inline-block h-2 w-2 rounded-full bg-nexus-red"
+    />
   );
 
   return (

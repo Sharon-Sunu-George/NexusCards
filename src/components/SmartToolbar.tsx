@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import {
   X,
@@ -10,7 +10,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import ActionSearchBar, { type CommandItem } from "@/components/kokonutui/action-search-bar";
-import { CARDS_COLLECTION, NFC_COLLECTION } from "@/data/products";
+import { CARDS_COLLECTION } from "@/data/products";
 
 export type PriceRangeFilter = "all" | "under-75" | "75-120" | "over-120";
 export type MarketplaceSort = "featured" | "price-asc" | "price-desc" | "name-asc";
@@ -45,27 +45,19 @@ export const SmartToolbar: React.FC<SmartToolbarProps> = ({
   visibleCount,
 }) => {
   const router = useRouter();
-  const pathname = usePathname();
   const [navHidden, setNavHidden] = useState(false);
   const lastScrollY = useRef(0);
   const ticking = useRef(false);
 
   const searchItems: CommandItem[] = useMemo(() => {
-    const source =
-      pathname === "/nfc"
-        ? NFC_COLLECTION.filter(
-            (p) => p.nfcFormFactor !== "stand" && p.nfcFormFactor !== "band"
-          )
-        : CARDS_COLLECTION;
-
-    return source.map((p) => ({
+    return CARDS_COLLECTION.map((p) => ({
       id: p.id,
       label: p.name,
       group: p.collectionTag || p.category,
       keywords: [p.tagline, p.material, p.defaultFinish],
       href: `/products/${p.id}`,
     }));
-  }, [pathname]);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {

@@ -13,12 +13,10 @@ import {
   RotateCw,
   ShoppingBag,
   Star,
-  Wifi,
 } from "lucide-react";
 import { Product } from "@/data/products";
 import { useStore } from "@/context/StoreContext";
 import { CardVisual } from "@/components/CardVisual";
-import { NfcTagVisual } from "@/components/NfcTagVisual";
 import { Stepper } from "@/components/watermelon/stepper";
 
 interface ProductDetailsProps {
@@ -50,7 +48,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
       finish: product.defaultFinish,
       rating: 5,
       comment:
-        "The matte finish feels substantial in hand and reads reliably on both iPhone and Android without needing any app.",
+        "The matte finish feels substantial in hand and the printed typography is razor sharp.",
     },
     {
       id: "rev-2",
@@ -59,7 +57,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
       finish: product.finishes[1]?.name ?? product.defaultFinish,
       rating: 5,
       comment:
-        "Clean typography and zero clutter. Clients immediately ask about it when I tap to share my portfolio.",
+        "Clean typography and zero clutter. Clients immediately ask about the card stock when I hand it over.",
     },
     {
       id: "rev-3",
@@ -68,7 +66,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
       finish: product.defaultFinish,
       rating: 5,
       comment:
-        "Instant tap response and crisp edges. Updating links after conferences has been effortless.",
+        "Substantial weight and crisp chamfered edges. Small-batch reordering for new hires has been effortless.",
     },
   ]);
   const [showReviewForm, setShowReviewForm] = useState(false);
@@ -107,18 +105,8 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
     setShowReviewForm(false);
   };
 
-  const collectionHref =
-    product.category === "NFC Technology"
-      ? "/nfc"
-      : product.category === "Cards"
-        ? "/cards"
-        : "/";
-  const collectionLabel =
-    product.category === "NFC Technology"
-      ? "Back to NFC Collection"
-      : product.category === "Cards"
-        ? "Back to Cards Collection"
-        : "Back to NexusCards";
+  const collectionHref = "/cards";
+  const collectionLabel = "Back to Cards Collection";
 
   return (
     <main className="flex-1 pb-20 sm:pb-12">
@@ -142,28 +130,20 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
                 transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
                 className="flex w-full items-center justify-center"
               >
-                {product.category === "NFC Technology" ? (
-                  <div className="scale-[0.78] sm:scale-100">
-                    <NfcTagVisual
-                      size="lg"
-                      formFactor={product.nfcFormFactor}
-                      finish={selectedFinish}
-                    />
-                  </div>
-                ) : isFlipped ? (
+                {isFlipped ? (
                   <div className="w-full max-w-[270px] sm:max-w-[440px]">
                     <div className="relative mx-auto flex aspect-[1.586/1] w-full flex-col justify-between overflow-hidden rounded-[14px] border border-white/15 bg-[#1E1D1B] p-6 text-[#F9F7F2] shadow-nx-lg">
                       <div className="pointer-events-none absolute inset-[6px] rounded-[9px] border border-white/10" />
                       <div className="relative z-10 flex items-center justify-between">
                         <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F9F7F2]/55">
-                          LASER-ETCHED QR FALLBACK
+                          CUSTOM PRINTED REVERSE
                         </span>
-                        <Wifi className="h-4 w-4 rotate-90 text-[#B8502D]" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#B8502D]" />
                       </div>
                       <div className="relative z-10 flex items-end justify-between">
                         <div>
                           <div className="font-mono text-xs tracking-wide text-[#F9F7F2]/85">
-                            nexuscards.co/profile
+                            nexuscards.co/studio
                           </div>
                           <div className="mt-0.5 font-mono text-[10px] text-[#F9F7F2]/50">
                             {selectedFinish}
@@ -193,16 +173,14 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
               {selectedFinish}
             </span>
 
-            {product.category !== "NFC Technology" && (
-              <button
-                type="button"
-                onClick={() => setIsFlipped((prev) => !prev)}
-                className="absolute bottom-3 right-3 sm:bottom-5 sm:right-5 inline-flex items-center gap-1.5 rounded-full border border-[#1E1D1B]/12 bg-[#F9F7F2]/95 px-3 py-1 font-mono text-[10px] font-medium text-[#1E1D1B] transition-colors hover:border-[#1E1D1B]"
-              >
-                <RotateCw className="h-3 w-3 text-[#B8502D]" />
-                <span>{isFlipped ? "Front" : "Back"}</span>
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => setIsFlipped((prev) => !prev)}
+              className="absolute bottom-3 right-3 sm:bottom-5 sm:right-5 inline-flex items-center gap-1.5 rounded-full border border-[#1E1D1B]/12 bg-[#F9F7F2]/95 px-3 py-1 font-mono text-[10px] font-medium text-[#1E1D1B] transition-colors hover:border-[#1E1D1B]"
+            >
+              <RotateCw className="h-3 w-3 text-[#B8502D]" />
+              <span>{isFlipped ? "Front" : "Back"}</span>
+            </button>
           </div>
 
           <section className="space-y-3.5 sm:space-y-6 py-1 lg:py-8">
@@ -298,31 +276,26 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
                     summary:
                       product.specs.find((s) =>
                         s.label.toLowerCase().includes("dimension")
-                      )?.value ??
-                      (product.category === "NFC Technology"
-                        ? "30mm diameter × 0.8mm profile"
-                        : "85.6 × 54.0 mm (ISO/IEC 7810 ID-1)"),
+                      )?.value ?? "85.6 × 54.0 mm (ISO/IEC 7810 ID-1)",
                     detail:
-                      product.category === "NFC Technology"
-                        ? "Compact architectural footprint with 3M™ industrial adhesive or tabletop weighting."
-                        : "Standard credit-card pocket dimensions with precision-chamfered edges.",
+                      "Standard credit-card pocket dimensions with precision-chamfered edges.",
                   },
                   {
-                    id: "NFC Chip",
-                    title: "NFC Chip",
+                    id: "Print Method",
+                    title: "Print Method",
                     summary:
                       product.specs.find((s) =>
-                        s.label.toLowerCase().includes("chip")
-                      )?.value ?? "NTAG216 · 13.56MHz",
+                        s.label.toLowerCase().includes("print")
+                      )?.value ?? "Double-Sided UV / Laser Etch",
                     detail:
-                      "888 bytes user memory, anti-metal ferrite shielding, and instant sub-second read range.",
+                      "High-contrast UV ink or permanent fiber-laser engraving engineered for crisp typography.",
                   },
                   {
-                    id: "Compatibility",
-                    title: "Compatibility",
-                    summary: "iOS & Android · No App Required",
+                    id: "Turnaround",
+                    title: "Turnaround",
+                    summary: "Ships in 48 Hours",
                     detail:
-                      "Works natively with iPhone XS+ (background NFC) and Android devices, plus laser-etched QR fallback.",
+                      "Small-batch studio production with tracked delivery and protective packaging.",
                   },
                   {
                     id: "Care & Engraving",
@@ -495,7 +468,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
                       rows={3}
                       value={revComment}
                       onChange={(e) => setRevComment(e.target.value)}
-                      placeholder="Share your thoughts on finish quality and tap experience..."
+                      placeholder="Share your thoughts on finish quality and print detail..."
                       className="nx-input w-full px-3 py-2 text-sm"
                     />
                   </div>

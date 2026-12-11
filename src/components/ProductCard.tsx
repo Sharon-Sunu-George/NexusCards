@@ -6,7 +6,6 @@ import { Eye } from "lucide-react";
 import { Product } from "@/data/products";
 import { useStore } from "@/context/StoreContext";
 import { CardVisual } from "@/components/CardVisual";
-import { NfcTagVisual } from "@/components/NfcTagVisual";
 import { AddToCartButton } from "@/components/kokonutui/cart-button";
 
 interface ProductCardProps {
@@ -32,8 +31,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     }
   };
 
-  const isNfc = product.category === "NFC Technology";
-  const isEcosystem = product.category === "Ecosystem";
   const visibleFinishes = product.finishes.slice(0, MAX_VISIBLE_SWATCHES);
   const extraFinishCount = Math.max(0, product.finishes.length - MAX_VISIBLE_SWATCHES);
 
@@ -58,37 +55,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           aria-label={`View ${product.name}`}
           className="flex h-full w-full items-center justify-center drop-shadow-[0_14px_20px_rgba(30,29,27,0.14)] transition-transform duration-300 ease-[var(--nx-ease)] group-hover:-translate-y-1"
         >
-          {isNfc ? (
-            <div className="scale-[0.94]">
-              <NfcTagVisual
-                size="sm"
-                formFactor={product.nfcFormFactor}
-                finish={selectedFinish}
-              />
-            </div>
-          ) : isEcosystem ? (
-            <div className="relative flex w-full items-center justify-center">
-              <div className="-mr-8 -rotate-6 scale-[0.58]">
-                <CardVisual finish={selectedFinish} size="sm" />
-              </div>
-              <div className="z-10 -ml-4 scale-[0.62]">
-                <NfcTagVisual
-                  size="sm"
-                  finish="Obsidian Matte"
-                  formFactor="disc"
-                />
-              </div>
-            </div>
-          ) : (
-            <div className="flex w-full items-center justify-center scale-[0.88] sm:scale-[0.86]">
-              <CardVisual
-                finish={selectedFinish}
-                variant={product.visualVariant}
-                size="sm"
-                elevation="subtle"
-              />
-            </div>
-          )}
+          <div className="flex w-full items-center justify-center scale-[0.88] sm:scale-[0.86]">
+            <CardVisual
+              finish={selectedFinish}
+              variant={product.visualVariant}
+              size="sm"
+              elevation="subtle"
+            />
+          </div>
         </Link>
 
         {/* Compact Floating Action Bar (visible on mobile, hover-revealed on desktop) */}

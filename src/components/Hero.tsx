@@ -1,21 +1,21 @@
 "use client";
 
 import React, { useState } from "react";
-import { QrCode, Wifi } from "lucide-react";
+import { QrCode } from "lucide-react";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import CardFlip from "@/components/kokonutui/card-flip";
 import TopoBackground from "@/components/kokonutui/topo-background";
 import SlideTextButton from "@/components/kokonutui/slide-text-button";
 import { VelocityTicker } from "@/components/VelocityTicker";
 
-const HEADLINE_WORDS = ["Physical", "cards", "and", "NFC,", "built", "for"];
+const HEADLINE_WORDS = ["Physical", "cards,", "built", "for"];
 
 const MARQUEE_ITEMS = [
   "Space Black",
   "Brushed Silver",
   "Midnight Navy",
   "Obsidian Matte",
-  "NFC Discs",
+  "Matte Gold",
 ];
 
 export const Hero: React.FC = () => {
@@ -57,7 +57,7 @@ export const Hero: React.FC = () => {
             {/* Left 5 cols: Balanced Editorial Headline & CTAs */}
             <div className="nx-scroll-headline lg:col-span-5">
               <p className="mb-3 font-mono text-xs uppercase tracking-widest text-nexus-red">
-                NFC Business Cards &amp; Smart Tags
+                Custom Printed Business Cards
               </p>
 
               <h1 className="nx-display text-[36px] font-medium leading-[1.06] tracking-[-0.025em] text-nexus-navy sm:text-[40px] lg:text-[48px]">
@@ -76,7 +76,7 @@ export const Hero: React.FC = () => {
                     className="nx-word-in"
                     style={{ animationDelay: `${HEADLINE_WORDS.length * 55}ms` }}
                   >
-                    one-tap sharing.
+                    lasting impressions.
                   </span>
                   <span
                     aria-hidden="true"
@@ -87,21 +87,22 @@ export const Hero: React.FC = () => {
 
               <div className="nx-fade-up">
                 <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-nexus-charcoal/80">
-                  Brushed metal &amp; matte polymer—tap to share on iOS &amp; Android.
+                  Brushed metal &amp; matte polymer—precision printed and
+                  personalized for modern studios.
                 </p>
 
                 <div className="mt-7 flex flex-wrap items-center gap-3.5">
                   <SlideTextButton
-                    href="/cards"
-                    text="Shop Cards"
-                    hoverText="Shop Cards →"
+                    href="/#story"
+                    text="Customize Your Card"
+                    hoverText="Customize Your Card →"
                     animateIn={false}
                     className="h-11 rounded-nx bg-[#B8502D] px-6 text-xs font-medium uppercase tracking-[0.08em] text-[#F9F7F2] hover:bg-[#9B4123] md:min-w-0"
                   />
                   <SlideTextButton
-                    href="/nfc"
-                    text="Explore NFC"
-                    hoverText="Explore NFC →"
+                    href="/cards"
+                    text="Explore Finishes"
+                    hoverText="Explore Finishes →"
                     variant="ghost"
                     animateIn={false}
                     className="h-11 rounded-nx border border-[#1E1D1B] bg-transparent px-6 text-xs font-medium uppercase tracking-[0.08em] text-[#1E1D1B] hover:bg-[#1E1D1B] hover:text-[#F9F7F2] md:min-w-0"
@@ -162,7 +163,7 @@ export const Hero: React.FC = () => {
                             NEXUS
                           </span>
                         </div>
-                        <Wifi className="h-5 w-5 rotate-90 text-[#B8502D]" />
+                        <span className="h-2 w-2 rounded-full bg-[#B8502D]" />
                       </div>
 
                       <div className="relative z-10 flex items-end justify-between gap-2">
@@ -175,7 +176,7 @@ export const Hero: React.FC = () => {
                           </div>
                         </div>
                         <span className="font-mono text-[9px] uppercase tracking-widest text-[#F9F7F2]/45">
-                          NTAG216 · STAINLESS / MATTE
+                          STAINLESS / MATTE UV
                         </span>
                       </div>
                     </div>
@@ -186,9 +187,9 @@ export const Hero: React.FC = () => {
 
                       <div className="relative z-10 flex items-center justify-between">
                         <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F9F7F2]/55">
-                          TAP OR SCAN TO CONNECT
+                          CUSTOM REVERSE PRINT
                         </span>
-                        <Wifi className="h-4 w-4 rotate-90 text-[#B8502D]" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#B8502D]" />
                       </div>
 
                       <div className="relative z-10 flex items-end justify-between">
@@ -205,7 +206,7 @@ export const Hero: React.FC = () => {
                 </motion.div>
 
                 <p className="relative z-10 mt-5 text-center font-mono text-xs text-[#736E66]">
-                  Click or drag card to flip · Physical &amp; Digital Preview
+                  Click or drag card to flip · Front &amp; Back Preview
                 </p>
               </div>
             </div>
@@ -216,8 +217,8 @@ export const Hero: React.FC = () => {
         <div className="mx-auto mt-6 w-full max-w-7xl px-6 sm:px-8 lg:px-12">
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-[#1E1D1B]/10 py-3.5 font-mono text-xs text-[#736E66]">
             <span>One-time purchase · No monthly fees</span>
-            <span>Lifetime NTAG216 chip</span>
-            <span>iOS &amp; Android · No app</span>
+            <span>Archival print &amp; engraving</span>
+            <span>Matte &amp; brushed metal finishes</span>
             <span>Ships in 48 hours</span>
           </div>
         </div>

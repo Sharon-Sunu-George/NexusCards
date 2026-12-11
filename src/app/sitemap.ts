@@ -15,20 +15,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
-    {
-      url: `${BASE_URL}/nfc`,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
   ];
 
-  const productRoutes: MetadataRoute.Sitemap = ALL_CATALOG_PRODUCTS.filter(
-    (p) => p.nfcFormFactor !== "stand" && p.nfcFormFactor !== "band"
-  ).map((product) => ({
-    url: `${BASE_URL}/products/${product.id}`,
-    changeFrequency: "monthly",
-    priority: 0.8,
-  }));
+  const productRoutes: MetadataRoute.Sitemap = ALL_CATALOG_PRODUCTS.map(
+    (product) => ({
+      url: `${BASE_URL}/products/${product.id}`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    })
+  );
 
   return [...staticRoutes, ...productRoutes];
 }

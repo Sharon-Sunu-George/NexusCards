@@ -18,8 +18,8 @@ export const CardsHero: React.FC = () => {
             </h1>
 
             <p className="max-w-lg text-sm leading-relaxed text-[#1E1D1B]/70 text-pretty sm:text-base">
-              Credit-card-format smart business cards in matte polymer and
-              brushed metal finishes, built for instant contactless sharing.
+              Credit-card-format custom business cards in matte polymer and
+              brushed metal finishes, built for lasting studio impressions.
             </p>
           </div>
 
@@ -35,18 +35,18 @@ export const CardsHero: React.FC = () => {
               </div>
               <div className="py-2.5 sm:px-5 sm:py-0">
                 <div className="font-mono text-[10px] uppercase tracking-widest text-[#1E1D1B]/50">
-                  Chip
+                  Print &amp; Etch
                 </div>
                 <div className="mt-1 font-mono text-xs font-medium text-[#1E1D1B]">
-                  NTAG216 13.56MHz
+                  UV Print · Fiber Laser
                 </div>
               </div>
               <div className="py-2.5 sm:py-0 sm:pl-5">
                 <div className="font-mono text-[10px] uppercase tracking-widest text-[#1E1D1B]/50">
-                  Compatibility
+                  Turnaround
                 </div>
                 <div className="mt-1 text-xs font-medium text-[#1E1D1B]">
-                  iOS &amp; Android
+                  Ships in 48 Hours
                 </div>
               </div>
             </div>

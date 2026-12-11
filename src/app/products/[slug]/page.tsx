@@ -21,8 +21,8 @@ export async function generateMetadata({
     };
   }
 
-  const title = `${product.name} — ${product.category} | NexusCards`;
-  const rawDesc = `${product.name} crafted in ${product.material}. ${product.tagline} Share your digital business card in one tap with NexusCards.`;
+  const title = `${product.name} — ${product.collectionTag} | NexusCards`;
+  const rawDesc = `${product.name} crafted in ${product.material}. ${product.tagline} Custom printed business cards by NexusCards.`;
   const description =
     rawDesc.length > 160 ? `${rawDesc.slice(0, 157).trimEnd()}...` : rawDesc;
   const canonicalUrl = `https://nexuscards.vercel.app/products/${product.id}`;

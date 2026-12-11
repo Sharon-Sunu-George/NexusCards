@@ -20,8 +20,9 @@ export const Footer: React.FC = () => {
               <span className="w-1.5 h-1.5 rounded-full bg-nexus-red ml-2" />
             </div>
             <p className="text-sm text-nexus-muted leading-relaxed max-w-sm">
-              Thoughtfully designed physical cards and smart NFC technology products,
-              crafted for modern personal and professional connection.
+              Thoughtfully designed custom business cards in brushed metal and
+              matte polymer, crafted for modern personal and studio
+              introductions.
             </p>
             <div className="text-xs font-mono text-nexus-muted pt-2">
               Make Every Connection Count.
@@ -44,10 +45,10 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link
-                  href="/nfc"
+                  href="/products/team-pack-5"
                   className="hover:text-nexus-navy transition-colors"
                 >
-                  NFC Technology
+                  Team Packs
                 </Link>
               </li>
               <li>
@@ -114,8 +115,8 @@ export const Footer: React.FC = () => {
               Cards
             </Link>
             <span>&bull;</span>
-            <Link href="/nfc" className="hover:text-nexus-navy transition-colors">
-              NFC Hardware
+            <Link href="/products/team-pack-5" className="hover:text-nexus-navy transition-colors">
+              Team Packs
             </Link>
           </div>
         </div>

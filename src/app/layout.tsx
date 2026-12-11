@@ -21,32 +21,31 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL("https://nexuscards.vercel.app"),
   title: {
-    default: "NexusCards — Precision NFC Business Cards & Smart Tags",
+    default: "NexusCards — Precision Custom Business Cards",
     template: "%s",
   },
   description:
-    "Discover premium NFC business cards and smart tags by NexusCards. Share your digital profile instantly with a single tap.",
+    "Discover precision-crafted custom business cards by NexusCards. Brushed metal and matte polymer finishes tailored for lasting impressions.",
   keywords: [
-    "NFC business cards",
-    "digital business cards",
-    "NFC tags",
-    "smart networking",
-    "metal NFC card",
+    "custom business cards",
+    "metal business cards",
+    "matte polymer business cards",
+    "personalized business cards",
     "NexusCards",
   ],
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "NexusCards",
-    title: "NexusCards — Precision NFC Business Cards & Smart Tags",
+    title: "NexusCards — Precision Custom Business Cards",
     description:
-      "Discover premium NFC business cards and smart tags by NexusCards. Share your digital profile instantly with a single tap.",
+      "Discover precision-crafted custom business cards by NexusCards. Brushed metal and matte polymer finishes tailored for lasting impressions.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "NexusCards — Precision NFC Business Cards & Smart Tags",
+    title: "NexusCards — Precision Custom Business Cards",
     description:
-      "Discover premium NFC business cards and smart tags by NexusCards. Share your digital profile instantly with a single tap.",
+      "Discover precision-crafted custom business cards by NexusCards. Brushed metal and matte polymer finishes tailored for lasting impressions.",
   },
   robots: {
     index: true,

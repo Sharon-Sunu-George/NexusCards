@@ -542,14 +542,6 @@
   animation: nx-float 4.5s ease-in-out infinite;
 }
 
-.nx-nfc-ripple {
-  animation: nx-ripple 2.4s var(--nx-ease) infinite;
-}
-
-.nx-nfc-ripple-delay {
-  animation: nx-ripple 2.4s var(--nx-ease) 1.2s infinite;
-}
-
 .nx-saved-chip {
   opacity: 0;
   animation: nx-chip-in 450ms var(--nx-ease) 1.2s forwards;
@@ -740,8 +732,6 @@
     animation: none;
   }
   .nx-hero-float,
-  .nx-nfc-ripple,
-  .nx-nfc-ripple-delay,
   .nx-sheen,
   .nx-hero-zoom,
   .nx-tap-ripple,

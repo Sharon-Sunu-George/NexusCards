@@ -15,7 +15,7 @@ export const Navbar: React.FC = () => {
   const lastScrollY = useRef(0);
   const ticking = useRef(false);
   const pathname = usePathname();
-  const hideTopbarSearch = pathname === "/cards" || pathname === "/nfc";
+  const hideTopbarSearch = pathname === "/cards";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -45,8 +45,8 @@ export const Navbar: React.FC = () => {
   const navLinks = [
     { label: "Home", href: "/", activeMatch: "/" },
     { label: "Cards", href: "/cards", activeMatch: "/cards" },
-    { label: "NFC", href: "/nfc", activeMatch: "/nfc" },
-    { label: "How It Works", href: "/#story", activeMatch: null },
+    { label: "Collections", href: "/#categories", activeMatch: null },
+    { label: "Studio Preview", href: "/#story", activeMatch: null },
   ];
 
   return (

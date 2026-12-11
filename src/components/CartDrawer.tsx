@@ -6,7 +6,6 @@ import { AnimatePresence, motion } from "motion/react";
 import { useStore } from "@/context/StoreContext";
 import { X, Trash2, ArrowRight, ShoppingBag } from "lucide-react";
 import { CardVisual } from "./CardVisual";
-import { NfcTagVisual } from "./NfcTagVisual";
 import { Stepper } from "@/components/watermelon/stepper";
 
 export const CartDrawer: React.FC = () => {
@@ -81,7 +80,7 @@ export const CartDrawer: React.FC = () => {
                   Your bag is empty
                 </p>
                 <p className="text-sm text-nexus-muted max-w-xs mb-6">
-                  Explore our collection of thoughtfully designed cards and NFC concepts.
+                  Explore our collection of thoughtfully designed custom business cards.
                 </p>
                 <Link
                   href="/cards"
@@ -110,21 +109,12 @@ export const CartDrawer: React.FC = () => {
                     aria-label={`View ${item.product.name}`}
                     className="w-20 h-20 rounded-lg bg-nexus-navy overflow-hidden flex items-center justify-center shrink-0 p-1 border border-nexus-navy/10"
                   >
-                    {item.product.category === "NFC Technology" ? (
-                      <NfcTagVisual
-                        size="sm"
-                        formFactor={item.product.nfcFormFactor}
-                        finish={item.finish}
-                        className="scale-[0.55]"
-                      />
-                    ) : (
-                      <CardVisual
-                        finish={item.finish}
-                        variant={item.product.visualVariant}
-                        size="sm"
-                        className="scale-[0.38] -my-10 -mx-10"
-                      />
-                    )}
+                    <CardVisual
+                      finish={item.finish}
+                      variant={item.product.visualVariant}
+                      size="sm"
+                      className="scale-[0.38] -my-10 -mx-10"
+                    />
                   </Link>
 
                   {/* Details */}

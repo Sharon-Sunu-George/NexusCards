@@ -11,18 +11,18 @@ export const CardsCtaSection: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
             <h2 className="nx-display text-2xl sm:text-3xl font-medium text-nexus-navy mb-1.5">
-              Explore More Ways to Connect.
+              Ordering for a Studio or Team?
             </h2>
             <p className="text-sm text-nexus-muted text-pretty">
-              Continue exploring our NFC technology concepts and accessories.
+              Explore our personalized 5-card team pack with individual names and roles.
             </p>
           </div>
 
           <Link
-            href="/nfc"
+            href="/products/team-pack-5"
             className="nx-btn nx-btn-primary shrink-0 px-6 py-3.5 group"
           >
-            <span>Explore NFC Marketplace</span>
+            <span>Explore Team Packs</span>
             <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>

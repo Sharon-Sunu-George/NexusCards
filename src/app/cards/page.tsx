@@ -6,23 +6,23 @@ import { CardsCollectionGrid } from "@/components/cards/CardsCollectionGrid";
 import { CardsCtaSection } from "@/components/cards/CardsCtaSection";
 
 export const metadata: Metadata = {
-  title: "NFC Business Cards — Metal & Matte Polymer | NexusCards",
+  title: "Custom Business Cards — Metal & Matte Polymer | NexusCards",
   description:
-    "Explore brushed metal and matte polymer NFC business cards by NexusCards. Built for instant contactless sharing and smart networking on iOS and Android.",
+    "Explore brushed metal and matte polymer custom business cards by NexusCards. Precision-printed and laser-engraved finishes built for lasting impressions.",
   alternates: {
     canonical: "https://nexuscards.vercel.app/cards",
   },
   openGraph: {
-    title: "NFC Business Cards — Metal & Matte Polymer | NexusCards",
+    title: "Custom Business Cards — Metal & Matte Polymer | NexusCards",
     description:
-      "Explore brushed metal and matte polymer NFC business cards by NexusCards. Built for instant contactless sharing and smart networking on iOS and Android.",
+      "Explore brushed metal and matte polymer custom business cards by NexusCards. Precision-printed and laser-engraved finishes built for lasting impressions.",
     url: "https://nexuscards.vercel.app/cards",
   },
   twitter: {
     card: "summary_large_image",
-    title: "NFC Business Cards — Metal & Matte Polymer | NexusCards",
+    title: "Custom Business Cards — Metal & Matte Polymer | NexusCards",
     description:
-      "Explore brushed metal and matte polymer NFC business cards by NexusCards. Built for instant contactless sharing and smart networking on iOS and Android.",
+      "Explore brushed metal and matte polymer custom business cards by NexusCards. Precision-printed and laser-engraved finishes built for lasting impressions.",
   },
 };
 

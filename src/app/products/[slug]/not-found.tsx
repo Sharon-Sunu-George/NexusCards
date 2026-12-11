@@ -19,8 +19,8 @@ export default function ProductNotFound() {
             <Link href="/cards" className="nx-btn nx-btn-primary px-5 py-3">
               Explore Cards
             </Link>
-            <Link href="/nfc" className="nx-btn nx-btn-secondary px-5 py-3">
-              Explore NFC
+            <Link href="/" className="nx-btn nx-btn-secondary px-5 py-3">
+              Back to Home
             </Link>
           </div>
         </div>

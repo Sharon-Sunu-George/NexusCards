@@ -262,7 +262,7 @@ export default function CheckoutPage() {
               Your bag is empty
             </h1>
             <p className="mt-2 text-sm text-[#736E66]">
-              Add a business card or NFC tag to preview the simulated checkout
+              Add a custom business card to preview the simulated checkout
               flow.
             </p>
             <Link

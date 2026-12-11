@@ -26,20 +26,12 @@ export const FeaturedProductsSection: React.FC = () => {
     return () => observer.disconnect();
   }, []);
 
-  const visibleProducts = PRODUCTS.filter(
-    (p) => p.id !== "contactless-collection"
-  );
+  const visibleProducts = PRODUCTS;
 
   const filteredProducts =
     filter === "All"
       ? visibleProducts
-      : visibleProducts.filter((p) =>
-          filter === "Cards"
-            ? p.category === "Cards"
-            : filter === "NFC"
-            ? p.category === "NFC Technology"
-            : p.category === "Ecosystem"
-        );
+      : visibleProducts.filter((p) => p.collectionTag === filter);
 
   return (
     <section
@@ -57,13 +49,12 @@ export const FeaturedProductsSection: React.FC = () => {
               Ready to ship finishes.
             </h2>
             <p className="max-w-lg text-[15px] text-nexus-muted">
-              Core cards and NFC discs—select a finish and add directly to your
-              bag.
+              Core custom cards—select a finish and add directly to your bag.
             </p>
           </div>
 
           <div className="flex items-center gap-1 self-start rounded-full border border-nexus-border bg-white p-1.5 md:self-auto">
-            {["All", "Cards", "NFC"].map((tab) => {
+            {["All", "Signature", "Metal"].map((tab) => {
               const isActive = filter === tab;
               return (
                 <button

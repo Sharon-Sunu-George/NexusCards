@@ -7,27 +7,27 @@ import { ChevronDown } from "lucide-react";
 const FAQ_ITEMS = [
   {
     id: "subscription",
-    question: "Is there any monthly subscription fee?",
+    question: "Is there any recurring or hidden fee?",
     answer:
-      "No—every NexusCard is a one-time hardware purchase with unlimited profile and link updates included forever.",
+      "No—every NexusCard is a one-time custom print or metal engraving purchase with zero ongoing fees.",
   },
   {
-    id: "app-required",
-    question: "Does the other person need an app to scan my card?",
+    id: "materials",
+    question: "What materials and finishes do you offer?",
     answer:
-      "No—it works natively with iPhone and Android browsers, plus a permanent laser-etched QR fallback on the reverse.",
+      "We craft cards in 0.84mm matte recycled polymer, 304 brushed stainless steel, anodized aluminum, solid brass, and Grade-5 titanium.",
   },
   {
-    id: "update-links",
-    question: "Can I update my contact details or links after ordering?",
+    id: "customization",
+    question: "Can I customize names and roles for my whole team?",
     answer:
-      "Yes—edit your live profile, links, or role anytime without ever reprinting your physical card.",
+      "Yes—with our Studio Team Pack, each card is individually personalized with each team member's name, title, and contact details.",
   },
   {
     id: "shipping",
     question: "How quickly does my order ship?",
     answer:
-      "Custom-engraved and standard cards ship within 48 hours with tracked delivery.",
+      "Custom-engraved and standard printed cards ship within 48 hours with tracked delivery.",
   },
 ];
 

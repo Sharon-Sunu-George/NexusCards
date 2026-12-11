@@ -14,7 +14,7 @@ export const CtaSection: React.FC = () => {
               Ready When You Are
             </p>
             <h2 className="nx-display text-3xl font-medium tracking-tight text-nexus-bg sm:text-4xl">
-              Explore the full card and NFC collection.
+              Explore the full custom card collection.
             </h2>
             <p className="mt-3 text-xs text-nexus-bg/70">
               Ordering for a team of 5+?{" "}
@@ -32,14 +32,14 @@ export const CtaSection: React.FC = () => {
               href="/cards"
               className="nx-btn bg-nexus-bg text-nexus-navy hover:bg-nexus-soft group px-7 py-4 text-xs"
             >
-              <span>Shop Business Cards</span>
+              <span>Customize Your Card</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <Link
-              href="/nfc"
+              href="/products/team-pack-5"
               className="nx-btn border border-nexus-bg/35 bg-transparent text-nexus-bg hover:bg-nexus-bg/10 px-7 py-4 text-xs"
             >
-              <span>Browse NFC Tags</span>
+              <span>View Team Packs</span>
             </Link>
           </div>
         </div>
