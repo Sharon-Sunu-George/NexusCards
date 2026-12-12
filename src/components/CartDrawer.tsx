@@ -5,7 +5,6 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { useStore } from "@/context/StoreContext";
 import { X, Trash2, ArrowRight, ShoppingBag } from "lucide-react";
-import { CardVisual } from "./CardVisual";
 import { Stepper } from "@/components/watermelon/stepper";
 
 export const CartDrawer: React.FC = () => {
@@ -102,18 +101,17 @@ export const CartDrawer: React.FC = () => {
                     key={`${item.product.id}-${item.finish}`}
                     className="nx-card p-4 flex gap-4 hover:border-nexus-navy/30"
                   >
-                  {/* Micro Visual representation */}
+                  {/* Product Thumbnail */}
                   <Link
                     href={`/products/${item.product.id}`}
                     onClick={handleClose}
                     aria-label={`View ${item.product.name}`}
-                    className="w-20 h-20 rounded-lg bg-nexus-navy overflow-hidden flex items-center justify-center shrink-0 p-1 border border-nexus-navy/10"
+                    className="w-20 h-20 rounded-lg bg-[#EFECE6] overflow-hidden flex items-center justify-center shrink-0 border border-nexus-navy/10"
                   >
-                    <CardVisual
-                      finish={item.finish}
-                      variant={item.product.visualVariant}
-                      size="sm"
-                      className="scale-[0.38] -my-10 -mx-10"
+                    <img
+                      src={item.product.image}
+                      alt={`${item.product.name} in ${item.finish}`}
+                      className="h-full w-full object-cover"
                     />
                   </Link>
 

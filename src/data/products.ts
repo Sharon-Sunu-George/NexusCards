@@ -19,6 +19,8 @@ export interface Product {
   defaultFinish: string;
   finishes: ProductFinish[];
   material: string;
+  image: string;
+  gallery: string[];
   specs: { label: string; value: string }[];
   badge?: string;
   featured?: boolean;
@@ -62,6 +64,8 @@ export const CARDS_COLLECTION: Product[] = [
     defaultFinish: "Space Black",
     finishes: CARD_FINISH_SETS.dark,
     material: "Matte Recycled PVC (0.84 mm)",
+    image: "/images/card3.png",
+    gallery: ["/images/card3.png", "/images/card1.png", "/images/hero-card.jpg"],
     specs: [
       { label: "Dimensions", value: "85.6 × 54.0 × 0.84 mm" },
       { label: "Print Method", value: "Double-Sided UV Print" },
@@ -86,6 +90,8 @@ export const CARDS_COLLECTION: Product[] = [
     defaultFinish: "Brushed Silver",
     finishes: CARD_FINISH_SETS.metal,
     material: "304 Brushed Stainless Steel (0.8 mm)",
+    image: "/images/card5.png",
+    gallery: ["/images/card5.png", "/images/cards-metal-studio.jpg", "/images/hero-card.jpg"],
     specs: [
       { label: "Dimensions", value: "85.6 × 54.0 × 0.80 mm" },
       { label: "Print Method", value: "Deep Fiber-Laser Etching" },
@@ -110,6 +116,8 @@ export const CARDS_COLLECTION: Product[] = [
     defaultFinish: "Midnight Grey",
     finishes: CARD_FINISH_SETS.dark,
     material: "Carbon-Filled Matte Polymer",
+    image: "/images/card11.png",
+    gallery: ["/images/card11.png", "/images/hero-card.jpg", "/images/card3.png"],
     specs: [
       { label: "Dimensions", value: "85.6 × 54.0 × 0.84 mm" },
       { label: "Print Method", value: "Spot-Gloss + Matte UV" },
@@ -133,6 +141,8 @@ export const CARDS_COLLECTION: Product[] = [
     defaultFinish: "Midnight Navy",
     finishes: CARD_FINISH_SETS.dark,
     material: "Archival Matte Polymer (0.84 mm)",
+    image: "/images/card1.png",
+    gallery: ["/images/card1.png", "/images/card7.png", "/images/card2.png"],
     specs: [
       { label: "Dimensions", value: "85.6 × 54.0 × 0.84 mm" },
       { label: "Print Method", value: "Full-Bleed Custom UV" },
@@ -157,6 +167,8 @@ export const CARDS_COLLECTION: Product[] = [
     defaultFinish: "Space Black",
     finishes: CARD_FINISH_SETS.metal,
     material: "6061 Anodized Aluminum (0.8 mm)",
+    image: "/images/card10.png",
+    gallery: ["/images/card10.png", "/images/card5.png", "/images/cards-metal-studio.jpg"],
     specs: [
       { label: "Dimensions", value: "85.6 × 54.0 × 0.80 mm" },
       { label: "Print Method", value: "High-Contrast Laser Etch" },
@@ -179,6 +191,8 @@ export const CARDS_COLLECTION: Product[] = [
     defaultFinish: "Brushed Silver",
     finishes: CARD_FINISH_SETS.metal,
     material: "Grade-5 Titanium Alloy (0.8 mm)",
+    image: "/images/card6.png",
+    gallery: ["/images/card6.png", "/images/cards-metal-studio.jpg", "/images/hero-card.jpg"],
     specs: [
       { label: "Dimensions", value: "85.6 × 54.0 × 0.80 mm" },
       { label: "Print Method", value: "Precision Micro-Engraving" },
@@ -202,6 +216,8 @@ export const CARDS_COLLECTION: Product[] = [
     defaultFinish: "Space Black",
     finishes: CARD_FINISH_SETS.dark,
     material: "3K Carbon Composite (0.76 mm)",
+    image: "/images/card10.png",
+    gallery: ["/images/card10.png", "/images/card11.png", "/images/hero-card.jpg"],
     specs: [
       { label: "Dimensions", value: "85.6 × 54.0 × 0.76 mm" },
       { label: "Print Method", value: "Metallic Ink + Matte Coat" },
@@ -224,6 +240,8 @@ export const CARDS_COLLECTION: Product[] = [
     defaultFinish: "Space Black",
     finishes: CARD_FINISH_SETS.dark,
     material: "Matte Recycled PVC (5× Pack)",
+    image: "/images/card8.png",
+    gallery: ["/images/card8.png", "/images/card9.png", "/images/card1.png"],
     specs: [
       { label: "Contents", value: "5× Personalized Cards" },
       { label: "Print Method", value: "Double-Sided UV Print" },
@@ -247,6 +265,8 @@ export const CARDS_COLLECTION: Product[] = [
     defaultFinish: "Space Black",
     finishes: CARD_FINISH_SETS.dark,
     material: "Heavy Matte Polymer (0.84 mm)",
+    image: "/images/card2.png",
+    gallery: ["/images/card2.png", "/images/card7.png", "/images/hero-card.jpg"],
     specs: [
       { label: "Dimensions", value: "85.6 × 54.0 × 0.84 mm" },
       { label: "Print Method", value: "High-Density Matte UV" },
@@ -269,6 +289,8 @@ export const CARDS_COLLECTION: Product[] = [
     defaultFinish: "Matte Gold",
     finishes: CARD_FINISH_SETS.gold,
     material: "Solid C260 Brushed Brass (0.8 mm)",
+    image: "/images/card4.png",
+    gallery: ["/images/card4.png", "/images/cards-metal-studio.jpg", "/images/card5.png"],
     specs: [
       { label: "Dimensions", value: "85.6 × 54.0 × 0.80 mm" },
       { label: "Print Method", value: "Deep-Cut Dark Engraving" },
@@ -291,6 +313,8 @@ export const CARDS_COLLECTION: Product[] = [
     defaultFinish: "Midnight Navy",
     finishes: CARD_FINISH_SETS.dark,
     material: "Matte Polymer Stock (0.84 mm)",
+    image: "/images/card7.png",
+    gallery: ["/images/card7.png", "/images/card1.png", "/images/card8.png"],
     specs: [
       { label: "Dimensions", value: "85.6 × 54.0 × 0.84 mm" },
       { label: "Print Method", value: "Full-Color UV Print" },
@@ -313,6 +337,8 @@ export const CARDS_COLLECTION: Product[] = [
     defaultFinish: "Midnight Grey",
     finishes: CARD_FINISH_SETS.dark,
     material: "Matte Polymer + Spot Varnish",
+    image: "/images/card9.png",
+    gallery: ["/images/card9.png", "/images/card8.png", "/images/card3.png"],
     specs: [
       { label: "Dimensions", value: "85.6 × 54.0 × 0.84 mm" },
       { label: "Print Method", value: "Tactile Raised Spot-UV" },

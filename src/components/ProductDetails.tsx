@@ -9,14 +9,11 @@ import {
   ArrowRight,
   Check,
   ChevronDown,
-  QrCode,
-  RotateCw,
   ShoppingBag,
   Star,
 } from "lucide-react";
 import { Product } from "@/data/products";
 import { useStore } from "@/context/StoreContext";
-import { CardVisual } from "@/components/CardVisual";
 import { Stepper } from "@/components/watermelon/stepper";
 
 interface ProductDetailsProps {
@@ -36,7 +33,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
   const router = useRouter();
   const [selectedFinish, setSelectedFinish] = useState(product.defaultFinish);
   const [quantity, setQuantity] = useState(1);
-  const [isFlipped, setIsFlipped] = useState(false);
+  const [activeImage, setActiveImage] = useState(product.image);
   const [openSpec, setOpenSpec] = useState<string | null>("Dimensions");
   const { addToCart } = useStore();
 
@@ -120,67 +117,52 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({ product }) => {
         </Link>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-16 items-start">
-          <div className="relative max-h-[220px] sm:max-h-none sm:min-h-[480px] bg-[#EFECE6] rounded-nx-lg border border-[#1E1D1B]/10 flex items-center justify-center overflow-hidden py-4 px-4 sm:p-10">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={`${selectedFinish}-${isFlipped ? "back" : "front"}`}
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
-                className="flex w-full items-center justify-center"
-              >
-                {isFlipped ? (
-                  <div className="w-full max-w-[270px] sm:max-w-[440px]">
-                    <div className="relative mx-auto flex aspect-[1.586/1] w-full flex-col justify-between overflow-hidden rounded-[14px] border border-white/15 bg-[#1E1D1B] p-6 text-[#F9F7F2] shadow-nx-lg">
-                      <div className="pointer-events-none absolute inset-[6px] rounded-[9px] border border-white/10" />
-                      <div className="relative z-10 flex items-center justify-between">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F9F7F2]/55">
-                          CUSTOM PRINTED REVERSE
-                        </span>
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#B8502D]" />
-                      </div>
-                      <div className="relative z-10 flex items-end justify-between">
-                        <div>
-                          <div className="font-mono text-xs tracking-wide text-[#F9F7F2]/85">
-                            nexuscards.co/studio
-                          </div>
-                          <div className="mt-0.5 font-mono text-[10px] text-[#F9F7F2]/50">
-                            {selectedFinish}
-                          </div>
-                        </div>
-                        <div className="rounded-md border border-white/15 bg-white/[0.06] p-2">
-                          <QrCode className="h-10 w-10 text-[#F9F7F2]/85" strokeWidth={1.5} />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="w-full max-w-[270px] sm:max-w-[440px]">
-                    <CardVisual
-                      finish={selectedFinish}
-                      variant={product.visualVariant}
-                      size="hero"
-                      elevation="high"
-                      className="mx-auto"
-                    />
-                  </div>
-                )}
-              </motion.div>
-            </AnimatePresence>
+          <div className="space-y-3">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-nx-lg border border-[#1E1D1B]/10 bg-[#EFECE6]">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={activeImage}
+                  src={activeImage}
+                  alt={`${product.name} in ${selectedFinish}`}
+                  initial={{ opacity: 0, scale: 0.985 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.985 }}
+                  transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
+                  className="h-full w-full object-cover"
+                />
+              </AnimatePresence>
 
-            <span className="absolute bottom-3 left-3 sm:bottom-5 sm:left-5 px-3 py-1 rounded-full bg-[#F9F7F2]/90 border border-[#1E1D1B]/10 text-[10px] font-mono text-[#1E1D1B]">
-              {selectedFinish}
-            </span>
+              <span className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 px-3 py-1 rounded-full bg-[#F9F7F2]/92 border border-[#1E1D1B]/10 text-[10px] font-mono text-[#1E1D1B]">
+                {selectedFinish}
+              </span>
+            </div>
 
-            <button
-              type="button"
-              onClick={() => setIsFlipped((prev) => !prev)}
-              className="absolute bottom-3 right-3 sm:bottom-5 sm:right-5 inline-flex items-center gap-1.5 rounded-full border border-[#1E1D1B]/12 bg-[#F9F7F2]/95 px-3 py-1 font-mono text-[10px] font-medium text-[#1E1D1B] transition-colors hover:border-[#1E1D1B]"
-            >
-              <RotateCw className="h-3 w-3 text-[#B8502D]" />
-              <span>{isFlipped ? "Front" : "Back"}</span>
-            </button>
+            {product.gallery.length > 1 && (
+              <div className="grid grid-cols-3 gap-3">
+                {product.gallery.map((imgUrl, idx) => {
+                  const isCurrent = activeImage === imgUrl;
+                  return (
+                    <button
+                      key={imgUrl}
+                      type="button"
+                      onClick={() => setActiveImage(imgUrl)}
+                      aria-label={`View ${product.name} angle ${idx + 1}`}
+                      className={`relative aspect-[4/3] overflow-hidden rounded-nx border transition-all ${
+                        isCurrent
+                          ? "border-[#1E1D1B] ring-1 ring-[#1E1D1B]"
+                          : "border-[#1E1D1B]/12 opacity-75 hover:opacity-100"
+                      }`}
+                    >
+                      <img
+                        src={imgUrl}
+                        alt={`${product.name} view ${idx + 1}`}
+                        className="h-full w-full object-cover"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           <section className="space-y-3.5 sm:space-y-6 py-1 lg:py-8">

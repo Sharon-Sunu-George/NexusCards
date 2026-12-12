@@ -97,7 +97,7 @@ export const CategoriesSection: React.FC = () => {
           >
             <div className="overflow-hidden rounded-nx bg-nexus-bg">
               <img
-                src="/images/nfc-hardware-set.jpg"
+                src="/images/card8.png"
                 alt="Custom printed business card studio packs and finishes"
                 className="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-[var(--nx-ease)] group-hover:scale-[1.03]"
               />

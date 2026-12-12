@@ -5,7 +5,6 @@ import Link from "next/link";
 import { Eye } from "lucide-react";
 import { Product } from "@/data/products";
 import { useStore } from "@/context/StoreContext";
-import { CardVisual } from "@/components/CardVisual";
 import { AddToCartButton } from "@/components/kokonutui/cart-button";
 
 interface ProductCardProps {
@@ -36,33 +35,18 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
   return (
     <article className="group flex flex-col">
-      {/* Borderless Stone Stage with Studio Lighting */}
-      <div
-        className="relative mb-4 flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-nx border border-[rgba(30,29,27,0.10)] p-5"
-        style={{
-          background:
-            "radial-gradient(circle at 50% 42%, #F6F4EE 0%, #E7E3DA 100%)",
-        }}
-      >
-        {/* Soft specular light reflection sweep on hover */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[150%]"
-        />
-
+      {/* Studio Product Photography Stage */}
+      <div className="relative mb-4 aspect-[4/3] w-full overflow-hidden rounded-nx border border-[rgba(30,29,27,0.10)] bg-[#EFECE6]">
         <Link
           href={`/products/${product.id}`}
           aria-label={`View ${product.name}`}
-          className="flex h-full w-full items-center justify-center drop-shadow-[0_14px_20px_rgba(30,29,27,0.14)] transition-transform duration-300 ease-[var(--nx-ease)] group-hover:-translate-y-1"
+          className="block h-full w-full"
         >
-          <div className="flex w-full items-center justify-center scale-[0.88] sm:scale-[0.86]">
-            <CardVisual
-              finish={selectedFinish}
-              variant={product.visualVariant}
-              size="sm"
-              elevation="subtle"
-            />
-          </div>
+          <img
+            src={product.image}
+            alt={`${product.name} in ${selectedFinish}`}
+            className="h-full w-full object-cover transition-transform duration-500 ease-[var(--nx-ease)] group-hover:scale-[1.03]"
+          />
         </Link>
 
         {/* Compact Floating Action Bar (visible on mobile, hover-revealed on desktop) */}

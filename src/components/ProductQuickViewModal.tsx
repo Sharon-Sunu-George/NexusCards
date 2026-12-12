@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useStore } from "@/context/StoreContext";
 import { ArrowRight, X, Check, ShoppingBag, ShieldCheck, Zap } from "lucide-react";
-import { CardVisual } from "./CardVisual";
 import { Stepper } from "@/components/watermelon/stepper";
 
 export const ProductQuickViewModal: React.FC = () => {
@@ -94,20 +93,17 @@ export const ProductQuickViewModal: React.FC = () => {
         </button>
 
         {/* Product Visual Stage (Left) */}
-        <div className="bg-[#EFECE6] p-8 md:p-12 flex flex-col items-center justify-center relative overflow-hidden min-h-[340px] border-b md:border-b-0 md:border-r border-[#1E1D1B]/8">
-
-          <div className="w-full max-w-[320px] sm:max-w-[360px] transition-transform duration-500">
-            <CardVisual
-              finish={selectedFinish || activeQuickView.defaultFinish}
-              variant={activeQuickView.visualVariant}
-              size="md"
-              elevation="high"
-              className="mx-auto"
+        <div className="bg-[#EFECE6] p-6 md:p-8 flex flex-col items-center justify-center relative overflow-hidden min-h-[320px] border-b md:border-b-0 md:border-r border-[#1E1D1B]/8">
+          <div className="w-full aspect-[4/3] overflow-hidden rounded-xl border border-[#1E1D1B]/10 bg-[#E8E4DC]">
+            <img
+              src={activeQuickView.image}
+              alt={`${activeQuickView.name} in ${selectedFinish || activeQuickView.defaultFinish}`}
+              className="h-full w-full object-cover"
             />
           </div>
 
           {/* Finish badge indicator */}
-          <div className="mt-8 px-3 py-1 rounded-full bg-[#F9F7F2] border border-[#1E1D1B]/10 text-[11px] font-mono text-[#1E1D1B]">
+          <div className="mt-5 px-3 py-1 rounded-full bg-[#F9F7F2] border border-[#1E1D1B]/10 text-[11px] font-mono text-[#1E1D1B]">
             {selectedFinish || activeQuickView.defaultFinish}
           </div>
         </div>
